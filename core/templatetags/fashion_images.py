@@ -5,8 +5,15 @@ from core.image_registry import (
     load_image_registry,
     is_approved_image,
 )
+from products.demo_catalogue import PREVIEW_PHOTOS
 
 register = template.Library()
+
+
+@register.simple_tag
+def demo_product_photo(product):
+    photo = PREVIEW_PHOTOS.get((product.sku, product.slug))
+    return static(photo) if photo else ""
 
 
 @register.simple_tag(takes_context=True)
@@ -28,6 +35,6 @@ def fashion_image(context, product):
 
         return product.image.url
 
-    return static(
+    return demo_product_photo(product) or static(
         "images/luxury-placeholder.svg"
     )

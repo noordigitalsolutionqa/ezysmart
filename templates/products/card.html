@@ -1,3 +1,5 @@
+{% load fashion_images %}
+{% demo_product_photo product as demo_photo %}
 <a class="card" href="{% url 'products:detail' product.slug %}">
 
     {% if product.discount_percentage %}
@@ -9,6 +11,8 @@
     {% if product.image %}
     <img src="{{ product.image.url }}"
          alt="{{ product.name }}" loading="lazy">
+    {% elif demo_photo %}
+    <img src="{{ demo_photo }}" alt="{{ product.name }}" loading="lazy">
     {% else %}
     <div class="placeholder">EZY</div>
     {% endif %}
