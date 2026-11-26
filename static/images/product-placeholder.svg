@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+width="800" height="1000"
+viewBox="0 0 800 1000">
+
+<rect width="800" height="1000"
+fill="#FAF0F4"/>
+
+<rect x="290" y="345"
+width="220" height="220"
+rx="35"
+fill="none"
+stroke="#B76E79"
+stroke-width="9"/>
+
+<path d="M350 350V310
+Q400 235 450 310V350"
+fill="none"
+stroke="#B76E79"
+stroke-width="9"/>
+
+<text x="400" y="660"
+text-anchor="middle"
+font-family="Arial,sans-serif"
+font-size="38"
+font-weight="bold"
+fill="#B76E79">
+EZY SMART SHOP
+</text>
+
+<text x="400" y="710"
+text-anchor="middle"
+font-family="Arial,sans-serif"
+font-size="22"
+fill="#737373">
+Image coming soon
+</text>
+
+</svg>

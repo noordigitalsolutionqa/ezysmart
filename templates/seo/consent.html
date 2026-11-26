@@ -1,0 +1,61 @@
+{% if traffic_analytics_enabled %}
+
+{% if not traffic_consent_set %}
+
+<section class="ezy-privacy-banner">
+
+<strong>Your Privacy Matters</strong>
+
+<p>
+We use optional first-party analytics to understand
+website traffic and improve your shopping experience.
+</p>
+
+<p>
+Declining analytics will not prevent you from shopping.
+</p>
+
+<form method="post"
+action="{% url 'seo:consent' %}">
+
+{% csrf_token %}
+
+<button name="choice" value="accept">
+Accept Analytics
+</button>
+
+<button name="choice" value="decline">
+Decline
+</button>
+
+</form>
+
+</section>
+
+{% else %}
+
+<form class="ezy-privacy-preferences"
+method="post"
+action="{% url 'seo:consent' %}">
+
+{% csrf_token %}
+
+{% if traffic_consent %}
+
+<button name="choice" value="decline">
+Disable optional analytics
+</button>
+
+{% else %}
+
+<button name="choice" value="accept">
+Enable optional analytics
+</button>
+
+{% endif %}
+
+</form>
+
+{% endif %}
+
+{% endif %}

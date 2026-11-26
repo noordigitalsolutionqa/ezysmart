@@ -1,0 +1,95 @@
+
+.ezy-fashion-hero {
+    margin: 12px 0 20px;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.ezy-fashion-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.ezy-fashion-track::-webkit-scrollbar {
+    display: none;
+}
+
+.ezy-fashion-slide {
+    position: relative;
+    flex: 0 0 100%;
+    min-width: 0;
+    aspect-ratio: 16 / 7;
+    overflow: hidden;
+    scroll-snap-align: start;
+    background: #EAD4D9;
+}
+
+.ezy-fashion-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.ezy-fashion-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px;
+    color: white;
+    background: linear-gradient(
+        90deg,
+        rgba(30,15,20,.78),
+        rgba(30,15,20,.20) 70%,
+        transparent
+    );
+}
+
+.ezy-fashion-overlay span {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.ezy-fashion-overlay h2 {
+    font-size: clamp(24px,4vw,46px);
+    line-height: 1.1;
+    max-width: 55%;
+    margin: 12px 0;
+    color: white;
+}
+
+.ezy-fashion-overlay p {
+    font-size: 13px;
+    margin: 0 0 14px;
+}
+
+.ezy-fashion-overlay a {
+    padding: 10px 16px;
+    background: white;
+    color: #C92D58;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+@media(max-width:767px) {
+
+    .ezy-fashion-slide {
+        aspect-ratio: 16 / 10;
+    }
+
+    .ezy-fashion-overlay {
+        padding: 18px;
+    }
+
+    .ezy-fashion-overlay h2 {
+        font-size: 24px;
+    }
+
+}

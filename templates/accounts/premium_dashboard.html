@@ -1,0 +1,539 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+My Account | EZY Smart Shop
+{% endblock %}
+
+{% block content %}
+
+<div class="ezy-container luxe-account">
+
+    <section class="luxe-account-hero">
+
+        <div class="luxe-account-avatar">
+
+            {{ avatar_letter }}
+
+        </div>
+
+        <span class="luxe-account-eyebrow">
+
+            YOUR PERSONAL STYLE SPACE
+
+        </span>
+
+        <h1>Hello, {{ display_name }}.</h1>
+
+        <p>
+            Welcome to your EZY collection.
+        </p>
+
+        <span class="luxe-account-arabic"
+              lang="ar"
+              dir="rtl">
+
+            أهلاً بك
+
+        </span>
+
+        {% if links.profile %}
+
+        <a class="luxe-account-edit"
+           href="{{ links.profile }}">
+
+            Edit Profile
+
+        </a>
+
+        {% endif %}
+
+    </section>
+
+    <section class="luxe-account-stats"
+             aria-label="Order statistics">
+
+        <div>
+
+            <strong>{{ statistics.total }}</strong>
+
+            <span>Total Orders</span>
+
+        </div>
+
+        <div>
+
+            <strong>{{ statistics.active }}</strong>
+
+            <span>Active Orders</span>
+
+        </div>
+
+        <div>
+
+            <strong>{{ statistics.delivered }}</strong>
+
+            <span>Delivered</span>
+
+        </div>
+
+    </section>
+
+    <div class="luxe-account-layout">
+
+        <main class="luxe-account-main">
+
+            <section class="luxe-account-panel">
+
+                <div class="luxe-account-heading">
+
+                    <h2>My Shopping</h2>
+
+                </div>
+
+                <div class="luxe-account-menu">
+
+                    {% if links.orders %}
+
+                    <a href="{{ links.orders }}">
+
+                        <span class="luxe-account-icon">
+
+                            {% include 'components/icon.html' with name='box' %}
+
+                        </span>
+
+                        <span class="luxe-account-menu-text">
+
+                            <strong>My Orders</strong>
+
+                            <small>
+                                Track and manage purchases
+                            </small>
+
+                        </span>
+
+                        <span class="luxe-account-arrow">›</span>
+
+                    </a>
+
+                    {% endif %}
+
+                    <a href="{% url 'wishlist:detail' %}">
+
+                        <span class="luxe-account-icon">
+
+                            {% include 'components/icon.html' with name='heart' %}
+
+                        </span>
+
+                        <span class="luxe-account-menu-text">
+
+                            <strong>My Favourites</strong>
+
+                            <small>
+                                {{ favourite_count }} saved items
+                            </small>
+
+                        </span>
+
+                        <span class="luxe-account-arrow">›</span>
+
+                    </a>
+
+                    <a href="{% url 'cart:detail' %}">
+
+                        <span class="luxe-account-icon">
+
+                            {% include 'components/icon.html' with name='bag' %}
+
+                        </span>
+
+                        <span class="luxe-account-menu-text">
+
+                            <strong>Shopping Bag</strong>
+
+                            <small>
+                                Review your selected products
+                            </small>
+
+                        </span>
+
+                        <span class="luxe-account-arrow">›</span>
+
+                    </a>
+
+                    {% if links.loyalty %}
+
+                    <a href="{{ links.loyalty }}">
+
+                        <span class="luxe-account-icon">
+
+                            <span aria-hidden="true">☆</span>
+
+                        </span>
+
+                        <span class="luxe-account-menu-text">
+
+                            <strong>EZY Rewards</strong>
+
+                            <small>
+                                View your loyalty account
+                            </small>
+
+                        </span>
+
+                        <span class="luxe-account-arrow">›</span>
+
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+            <section class="luxe-account-panel">
+
+                <div class="luxe-account-heading">
+
+                    <h2>Account Settings</h2>
+
+                </div>
+
+                <div class="luxe-account-menu">
+
+                    {% if links.profile %}
+
+                    <a href="{{ links.profile }}">
+
+                        <span class="luxe-account-icon">
+
+                            {% include 'components/icon.html' with name='user' %}
+
+                        </span>
+
+                        <span class="luxe-account-menu-text">
+
+                            <strong>Personal Information</strong>
+
+                            <small>
+                                Manage your profile details
+                            </small>
+
+                        </span>
+
+                        <span class="luxe-account-arrow">›</span>
+
+                    </a>
+
+                    {% endif %}
+
+                    {% if links.addresses or links.address_add %}
+
+                    <a href="{% firstof links.addresses links.address_add %}">
+
+                        <span class="luxe-account-icon">
+
+                            <span aria-hidden="true">⌂</span>
+
+                        </span>
+
+                        <span class="luxe-account-menu-text">
+
+                            <strong>Address Book</strong>
+
+                            <small>
+                                {{ address_count }} saved addresses
+                            </small>
+
+                        </span>
+
+                        <span class="luxe-account-arrow">›</span>
+
+                    </a>
+
+                    {% endif %}
+
+                    {% if links.password %}
+
+                    <a href="{{ links.password }}">
+
+                        <span class="luxe-account-icon">
+
+                            <span aria-hidden="true">⚿</span>
+
+                        </span>
+
+                        <span class="luxe-account-menu-text">
+
+                            <strong>Account Security</strong>
+
+                            <small>
+                                Change your password
+                            </small>
+
+                        </span>
+
+                        <span class="luxe-account-arrow">›</span>
+
+                    </a>
+
+                    {% endif %}
+
+                    {% if links.preferences %}
+
+                    <a href="{{ links.preferences }}">
+
+                        <span class="luxe-account-icon">
+
+                            <span aria-hidden="true">⚙</span>
+
+                        </span>
+
+                        <span class="luxe-account-menu-text">
+
+                            <strong>Preferences</strong>
+
+                            <small>
+                                Manage notification settings
+                            </small>
+
+                        </span>
+
+                        <span class="luxe-account-arrow">›</span>
+
+                    </a>
+
+                    {% endif %}
+
+                    {% if links.support %}
+
+                    <a href="{{ links.support }}">
+
+                        <span class="luxe-account-icon">
+
+                            <span aria-hidden="true">?</span>
+
+                        </span>
+
+                        <span class="luxe-account-menu-text">
+
+                            <strong>Help & Support</strong>
+
+                            <small>
+                                Get assistance with your account
+                            </small>
+
+                        </span>
+
+                        <span class="luxe-account-arrow">›</span>
+
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <aside class="luxe-account-sidebar">
+
+            <section class="luxe-account-panel">
+
+                <div class="luxe-account-heading">
+
+                    <h2>Recent Orders</h2>
+
+                    {% if links.orders %}
+
+                    <a href="{{ links.orders }}">
+
+                        View All →
+
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+                {% for order in recent_orders %}
+
+                <a class="luxe-account-order"
+                   href="{% url 'orders:detail' order.order_number %}">
+
+                    <div class="luxe-account-order-top">
+
+                        <strong>
+                            #{{ order.order_number }}
+                        </strong>
+
+                        <span class="luxe-order-status
+                                     status-{{ order.status }}">
+
+                            {{ order.get_status_display }}
+
+                        </span>
+
+                    </div>
+
+                    <div class="luxe-account-order-bottom">
+
+                        <small>
+                            {{ order.created_at|date:"d M Y" }}
+                        </small>
+
+                        <strong>₹{{ order.total }}</strong>
+
+                    </div>
+
+                </a>
+
+                {% empty %}
+
+                <div class="luxe-account-empty">
+
+                    <p>No orders yet.</p>
+
+                    <a href="{% url 'products:list' %}">
+
+                        Discover Collection →
+
+                    </a>
+
+                </div>
+
+                {% endfor %}
+
+            </section>
+
+            <section class="luxe-account-panel">
+
+                <div class="luxe-account-heading">
+
+                    <h2>Delivery Address</h2>
+
+                </div>
+
+                {% if default_address %}
+
+                <span class="luxe-address-label">
+
+                    DEFAULT ADDRESS
+
+                </span>
+
+                <div class="luxe-account-address">
+
+                    <strong>
+                        {{ default_address.full_name }}
+                    </strong>
+
+                    <p>
+
+                        {{ default_address.address_line1 }}
+
+                        {% if default_address.address_line2 %}
+
+                            <br>
+                            {{ default_address.address_line2 }}
+
+                        {% endif %}
+
+                        <br>
+                        {{ default_address.city }},
+                        {{ default_address.state }}
+
+                        <br>
+                        {{ default_address.pincode }}
+
+                    </p>
+
+                </div>
+
+                {% else %}
+
+                <p class="luxe-account-muted">
+
+                    No default delivery address selected.
+
+                </p>
+
+                {% endif %}
+
+                {% if links.addresses %}
+
+                <a class="luxe-account-outline"
+                   href="{{ links.addresses }}">
+
+                    Manage Addresses
+
+                </a>
+
+                {% elif links.address_add %}
+
+                <a class="luxe-account-outline"
+                   href="{{ links.address_add }}">
+
+                    Add Address
+
+                </a>
+
+                {% endif %}
+
+            </section>
+
+            <section class="luxe-account-panel">
+
+                <div class="luxe-account-heading">
+
+                    <h2>My Account</h2>
+
+                </div>
+
+                <p class="luxe-account-muted">
+
+                    {{ request.user.email|default:"Email not provided" }}
+
+                </p>
+
+                <p class="luxe-account-muted">
+
+                    Member since
+                    {{ request.user.date_joined|date:"F Y" }}
+
+                </p>
+
+                <form method="post"
+                      action="{% url 'accounts:logout' %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="luxe-account-logout">
+
+                        Sign Out
+
+                    </button>
+
+                </form>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+    <footer class="luxe-account-footer">
+
+        <strong>EZY SMART SHOP</strong>
+
+        <p>Your style. Your space.</p>
+
+    </footer>
+
+</div>
+
+{% endblock %}

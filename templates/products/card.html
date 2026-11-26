@@ -1,0 +1,27 @@
+<a class="card" href="{% url 'products:detail' product.slug %}">
+
+    {% if product.discount_percentage %}
+    <span class="badge">
+        {{ product.discount_percentage }}% OFF
+    </span>
+    {% endif %}
+
+    {% if product.image %}
+    <img src="{{ product.image.url }}"
+         alt="{{ product.name }}" loading="lazy">
+    {% else %}
+    <div class="placeholder">EZY</div>
+    {% endif %}
+
+    <div class="card-body">
+        <small>{{ product.category.name }}</small>
+        <h3>{{ product.name }}</h3>
+
+        <span class="price">₹{{ product.price }}</span>
+
+        {% if product.discount_percentage %}
+        <span class="old-price">₹{{ product.mrp }}</span>
+        {% endif %}
+    </div>
+
+</a>

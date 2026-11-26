@@ -1,0 +1,60 @@
+{% load static %}
+
+<section id="ezy-install-banner" hidden>
+
+<img
+src="{% static 'pwa/icons/icon-192.png' %}"
+alt="EZY Shop">
+
+<div class="ezy-install-info">
+
+<strong>Install EZY Smart Shop</strong>
+
+<small>Enjoy an app-like shopping experience.</small>
+
+</div>
+
+<button id="ezy-install-button" type="button">
+INSTALL
+</button>
+
+<button id="ezy-install-dismiss"
+type="button"
+aria-label="Dismiss installation banner">
+
+×
+</button>
+
+</section>
+
+<div id="ezy-network-status"
+role="status"
+hidden>
+
+You are offline. Reconnect to continue shopping.
+
+</div>
+
+<div id="ezy-update-banner" hidden>
+
+<span>A new version of EZY Shop is available.</span>
+
+<button id="ezy-update-button" type="button">
+UPDATE
+</button>
+
+</div>
+
+<dialog id="ezy-ios-install">
+
+<h2>Install EZY Shop</h2>
+
+<p>Open this website in Safari.</p>
+
+<p>Tap Share, then select Add to Home Screen.</p>
+
+<button id="ezy-ios-close" type="button">
+CLOSE
+</button>
+
+</dialog>

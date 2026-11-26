@@ -1,0 +1,42 @@
+
+{% if active_banners %}
+
+<section class="campaign-container">
+
+{% for banner in active_banners %}
+
+<article class="campaign-banner"
+style="background-color:{{ banner.background_color }}">
+
+<div class="campaign-content">
+
+<div class="eyebrow">
+EXCLUSIVE COLLECTION
+</div>
+
+<h2>{{ banner.title }}</h2>
+
+<p>{{ banner.subtitle }}</p>
+
+<a class="btn" href="{{ banner.target_path }}">
+{{ banner.button_text }}
+</a>
+
+</div>
+
+{% if banner.image %}
+
+<img src="{{ banner.image.url }}"
+alt="{{ banner.title }}"
+loading="lazy">
+
+{% endif %}
+
+</article>
+
+{% endfor %}
+
+</section>
+
+{% endif %}
+

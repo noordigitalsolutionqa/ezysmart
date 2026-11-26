@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shop | EZY Smart Shop{% endblock %}
+
+{% block content %}
+
+<div class="ezy-container ezy-catalogue">
+
+{% include 'components/premium_search.html' %}
+
+<div class="ezy-catalogue-heading">
+
+<div>
+
+<small class="ezy-eyebrow">
+THE EZY COLLECTION
+</small>
+
+<h1>Explore Products</h1>
+
+<p>Discover your everyday favourites.</p>
+
+</div>
+
+<button type="button"
+class="ezy-filter-button"
+data-open-filters
+aria-label="Open filters">
+
+{% include 'components/icon.html' with name='filter' %}
+
+</button>
+
+</div>
+
+<div class="ezy-catalogue-toolbar">
+
+<span>
+
+{% if page_obj %}
+{{ page_obj.paginator.count }} products
+{% endif %}
+
+</span>
+
+<form method="get" class="ezy-sort-form">
+
+{% for key, value in request.GET.items %}
+
+{% if key != 'sort' and key != 'page' %}
+
+<input type="hidden"
+name="{{ key }}"
+value="{{ value }}">
+
+{% endif %}
+
+{% endfor %}
+
+<label for="catalogue-sort">Sort by</label>
+
+<select id="catalogue-sort" name="sort">
+
+<option value="">Recommended</option>
+
+<option value="newest"
+{% if request.GET.sort == 'newest' %}selected{% endif %}>
+Newest
+</option>
+
+<option value="price_low"
+{% if request.GET.sort == 'price_low' %}selected{% endif %}>
+Price: Low to High
+</option>
+
+<option value="price_high"
+{% if request.GET.sort == 'price_high' %}selected{% endif %}>
+Price: High to Low
+</option>
+
+</select>
+
+<button type="submit" class="ezy-small-button">
+Apply
+</button>
+
+</form>
+
+</div>
+
+<div class="ezy-grid">
+
+{% for product in products %}
+
+{% include 'components/premium_product.html' %}
+
+{% empty %}
+
+<div class="ezy-empty-state">
+
+<div class="ezy-empty-icon">
+
+{% include 'components/icon.html' with name='bag' %}
+
+</div>
+
+<h2>No products found</h2>
+
+<p>Try another category or search term.</p>
+
+<a class="ezy-button"
+href="{% url 'products:list' %}">
+Browse All Products
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% if page_obj.has_other_pages %}
+
+<nav class="ezy-pagination"
+aria-label="Product pages">
+
+{% if page_obj.has_previous %}
+
+<a href="?{% for key,value in request.GET.items %}{% if key != 'page' %}{{ key|urlencode }}={{ value|urlencode }}&amp;{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}">
+Previous
+</a>
+
+{% endif %}
+
+<span>
+{{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+</span>
+
+{% if page_obj.has_next %}
+
+<a href="?{% for key,value in request.GET.items %}{% if key != 'page' %}{{ key|urlencode }}={{ value|urlencode }}&amp;{% endif %}{% endfor %}page={{ page_obj.next_page_number }}">
+Next
+</a>
+
+{% endif %}
+
+</nav>
+
+{% endif %}
+
+</div>
+
+{% include 'components/filter_sheet.html' %}
+
+{% endblock %}

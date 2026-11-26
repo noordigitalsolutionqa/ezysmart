@@ -1,0 +1,38 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+
+{% if request.user.is_superuser %}
+
+<div style="
+    padding:25px;
+    background:#252b36;
+    color:white;
+    border-radius:10px;
+    margin-bottom:25px;
+">
+
+<h1 style="color:white;">EZY SMART SHOP</h1>
+
+<p>Premium Business Management Dashboard</p>
+
+<a href="{% url 'dashboard:index' %}"
+   style="
+       display:inline-block;
+       padding:12px 20px;
+       background:#b88770;
+       color:white;
+       border-radius:5px;
+   ">
+
+OPEN BUSINESS DASHBOARD →
+
+</a>
+
+</div>
+
+{% endif %}
+
+{{ block.super }}
+
+{% endblock %}

@@ -1,0 +1,229 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Business Accounting{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+<div>
+<div class="eyebrow">FINANCE & ACCOUNTING</div>
+<h1>Financial Overview</h1>
+<p>Monitor sales, expenses, taxes and supplier balances.</p>
+</div>
+
+</div>
+
+<div class="stats-grid">
+
+<div class="stat-card featured-stat">
+<small>VERIFIED ORDER SALES</small>
+<h2>₹{{ verified_sales|floatformat:2 }}</h2>
+</div>
+
+<div class="stat-card">
+<small>RECORDED COST OF GOODS</small>
+<h2>₹{{ cost_of_goods|floatformat:2 }}</h2>
+</div>
+
+<div class="stat-card">
+<small>ESTIMATED MERCHANDISE MARGIN</small>
+<h2>₹{{ estimated_margin|floatformat:2 }}</h2>
+<p>Before GST adjustments and operating expenses</p>
+</div>
+
+<div class="stat-card">
+<small>OPERATING EXPENSES</small>
+<h2>₹{{ total_expenses|floatformat:2 }}</h2>
+</div>
+
+<div class="stat-card">
+<small>MONTHLY EXPENSES</small>
+<h2>₹{{ monthly_expenses|floatformat:2 }}</h2>
+</div>
+
+<div class="stat-card">
+<small>SUPPLIER BALANCE</small>
+<h2>₹{{ supplier_due|floatformat:2 }}</h2>
+</div>
+
+<div class="stat-card">
+<small>COMPLETED REFUNDS</small>
+<h2>₹{{ refunds|floatformat:2 }}</h2>
+</div>
+
+<div class="stat-card">
+<small>ISSUED INVOICES</small>
+<h2>{{ invoice_count }}</h2>
+</div>
+
+</div>
+
+{% if missing_cost_items %}
+
+<section class="panel" style="margin-top:20px">
+<strong>Accounting Notice</strong>
+<p>{{ missing_cost_items }} historical order lines have no recorded purchase cost.</p>
+<p>These lines are excluded from estimated merchandise margins.</p>
+</section>
+
+{% endif %}
+
+<section class="panel" style="margin-top:20px">
+
+<h2>GST Invoice Summary</h2>
+
+<div class="finance-row">
+<span>Taxable Value</span>
+<strong>₹{{ taxable_sales|floatformat:2 }}</strong>
+</div>
+
+<div class="finance-row">
+<span>CGST</span>
+<strong>₹{{ cgst_total|floatformat:2 }}</strong>
+</div>
+
+<div class="finance-row">
+<span>SGST</span>
+<strong>₹{{ sgst_total|floatformat:2 }}</strong>
+</div>
+
+<div class="finance-row">
+<span>IGST</span>
+<strong>₹{{ igst_total|floatformat:2 }}</strong>
+</div>
+
+<p>Issued invoice totals before credit notes or input tax credits.</p>
+
+<a class="button" href="{% url 'accounting:export' %}">
+EXPORT INVOICE REPORT
+</a>
+
+</section>
+
+<section class="panel">
+
+<h2>Financial Operations</h2>
+
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+
+<a class="button"
+href="{% url 'admin:accounting_expense_add' %}">
+Record Expense
+</a>
+
+<a class="button"
+href="{% url 'admin:accounting_expense_changelist' %}">
+Manage Expenses
+</a>
+
+<a class="button"
+href="{% url 'admin:accounting_invoice_changelist' %}">
+Invoices
+</a>
+
+<a class="button"
+href="{% url 'admin:accounting_businessprofile_changelist' %}">
+Business Tax Settings
+</a>
+
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>Recent Invoices</h2>
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+<tr>
+<th>Invoice</th>
+<th>Order</th>
+<th>Date</th>
+<th>Total</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for invoice in recent_invoices %}
+
+<tr>
+
+<td>
+<a href="{% url 'accounting:invoice' invoice.pk %}">
+{{ invoice.number }}
+</a>
+</td>
+
+<td>{{ invoice.order.order_number }}</td>
+<td>{{ invoice.issued_at|date:"d M Y" }}</td>
+<td>₹{{ invoice.grand_total }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="4">No invoices issued.</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>Recent Expenses</h2>
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+<tr>
+<th>Description</th>
+<th>Category</th>
+<th>Date</th>
+<th>Amount</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for expense in recent_expenses %}
+
+<tr>
+<td>{{ expense.description }}</td>
+<td>{{ expense.category.name }}</td>
+<td>{{ expense.expense_date }}</td>
+<td>₹{{ expense.amount }}</td>
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="4">No expenses recorded.</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,147 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Traffic Analytics{% endblock %}
+
+{% block content %}
+
+<h1>Website Intelligence</h1>
+
+<p>Reporting period: {{ start }} — {{ today }}</p>
+
+<div class="traffic-grid">
+
+<div class="traffic-card">
+<small>PAGE VIEWS</small>
+<h2>{{ totals.page_views }}</h2>
+</div>
+
+<div class="traffic-card">
+<small>DAILY SESSION COUNTS</small>
+<h2>{{ totals.sessions }}</h2>
+</div>
+
+<div class="traffic-card">
+<small>PRODUCT VIEWS</small>
+<h2>{{ totals.product_views }}</h2>
+</div>
+
+<div class="traffic-card">
+<small>SEARCH PAGE VIEWS</small>
+<h2>{{ totals.search_views }}</h2>
+</div>
+
+<div class="traffic-card">
+<small>ORDERS</small>
+<h2>{{ order_count }}</h2>
+</div>
+
+<div class="traffic-card">
+<small>PAID ORDERS</small>
+<h2>{{ paid_orders }}</h2>
+</div>
+
+<div class="traffic-card">
+<small>VERIFIED ORDER SALES</small>
+<h2>₹{{ revenue }}</h2>
+</div>
+
+<div class="traffic-card">
+<small>ORDERS / MEASURED SESSIONS</small>
+
+<h2>
+{% if conversion is not None %}
+{{ conversion }}%
+{% else %}
+N/A
+{% endif %}
+</h2>
+
+</div>
+
+</div>
+
+<p>
+Traffic statistics include consenting visitors only.
+The order-to-session ratio is not an attributed
+conversion rate.
+</p>
+
+<h2>Most Viewed Products</h2>
+
+<div class="traffic-table">
+
+<table>
+
+<thead>
+<tr>
+<th>Product</th>
+<th>Views</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for item in popular_products %}
+
+<tr>
+<td>{{ item.product__name }}</td>
+<td>{{ item.total_views }}</td>
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="2">No product traffic recorded.</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<h2>Daily Traffic</h2>
+
+<div class="traffic-table">
+
+<table>
+
+<thead>
+<tr>
+<th>Date</th>
+<th>Views</th>
+<th>Sessions</th>
+<th>Products</th>
+<th>Searches</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for day in daily_traffic %}
+
+<tr>
+<td>{{ day.date }}</td>
+<td>{{ day.page_views }}</td>
+<td>{{ day.sessions }}</td>
+<td>{{ day.product_views }}</td>
+<td>{{ day.search_views }}</td>
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="5">No traffic data recorded.</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

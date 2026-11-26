@@ -1,0 +1,244 @@
+
+{% if order %}
+
+<section class="luxe-tracking-panel">
+
+    <div class="luxe-tracking-heading">
+
+        <span class="luxe-tracking-eyebrow">
+
+            YOUR ORDER JOURNEY
+
+        </span>
+
+        <h2>Track Your Order.</h2>
+
+        <p>
+            Follow the progress of your purchase.
+        </p>
+
+    </div>
+
+    <div class="luxe-tracking-reference">
+
+        <div>
+
+            <small>Order Number</small>
+
+            <strong>
+                {{ order.order_number }}
+            </strong>
+
+        </div>
+
+        <span class="luxe-tracking-badge
+                     status-{{ order.status }}">
+
+            {{ order.get_status_display }}
+
+        </span>
+
+    </div>
+
+    {% if terminal %}
+
+    <div class="luxe-tracking-terminal">
+
+        {% if order.status == 'cancelled' %}
+
+        <h3>Order Cancelled</h3>
+
+        <p>
+            This order is no longer being processed.
+            Review your payment and refund information below.
+        </p>
+
+        {% elif order.status == 'returned' %}
+
+        <h3>Order Returned</h3>
+
+        <p>
+            This order has been marked as returned.
+            Review the payment and refund status separately.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+    {% elif unknown_status %}
+
+    <p class="luxe-tracking-muted">
+
+        Current status:
+        {{ order.get_status_display }}
+
+    </p>
+
+    {% else %}
+
+    <ol class="luxe-tracking-timeline">
+
+        {% for stage in timeline %}
+
+        <li class="luxe-tracking-stage {{ stage.state }}"
+            {% if stage.state == 'current' %}
+                aria-current="step"
+            {% endif %}>
+
+            <div class="luxe-tracking-marker">
+
+                {% if stage.state == 'completed' %}
+
+                    ✓
+
+                {% elif stage.state == 'current' and stage.code == 'delivered' %}
+
+                    ✓
+
+                {% else %}
+
+                    <span></span>
+
+                {% endif %}
+
+            </div>
+
+            <div class="luxe-tracking-stage-info">
+
+                <strong>
+                    {{ stage.title }}
+                </strong>
+
+                {% if stage.state != 'upcoming' %}
+
+                <p>
+                    {{ stage.description }}
+                </p>
+
+                {% endif %}
+
+                {% if stage.state == 'current' %}
+
+                <span class="luxe-tracking-current">
+
+                    CURRENT STATUS
+
+                </span>
+
+                {% endif %}
+
+            </div>
+
+        </li>
+
+        {% endfor %}
+
+    </ol>
+
+    {% endif %}
+
+    <div class="luxe-tracking-information">
+
+        <div>
+
+            <small>Order Date</small>
+
+            <strong>
+                {{ order.created_at|date:"d M Y" }}
+            </strong>
+
+        </div>
+
+        <div>
+
+            <small>Payment Method</small>
+
+            <strong>
+                {{ order.get_payment_method_display }}
+            </strong>
+
+        </div>
+
+        <div>
+
+            <small>Payment Status</small>
+
+            <strong class="payment-{{ order.payment_status }}">
+
+                {{ order.get_payment_status_display }}
+
+            </strong>
+
+        </div>
+
+        <div>
+
+            <small>Order Total</small>
+
+            <strong>
+                ₹{{ order.total }}
+            </strong>
+
+        </div>
+
+    </div>
+
+    {% if order.courier_name or order.tracking_number %}
+
+    <div class="luxe-tracking-courier">
+
+        <h3>Shipment Information</h3>
+
+        {% if order.courier_name %}
+
+        <div>
+
+            <small>Courier Partner</small>
+
+            <strong>
+                {{ order.courier_name }}
+            </strong>
+
+        </div>
+
+        {% endif %}
+
+        {% if order.tracking_number %}
+
+        <div>
+
+            <small>Tracking Number</small>
+
+            <strong class="luxe-tracking-number">
+
+                {{ order.tracking_number }}
+
+            </strong>
+
+        </div>
+
+        {% endif %}
+
+        <p>
+
+            Use the tracking number with the assigned
+            courier for additional shipment information.
+
+        </p>
+
+    </div>
+
+    {% endif %}
+
+    <div class="luxe-tracking-note">
+
+        Tracking reflects the latest status recorded
+        by EZY Smart Shop.
+
+    </div>
+
+</section>
+
+{% endif %}
+

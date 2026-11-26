@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+
+{% block title %}Secure Checkout | Ezy Smart Shop{% endblock %}
+
+{% block content %}
+<div class="luxe-checkout">
+{% include 'components/checkout_progress.html' %}
+
+
+<section class="container">
+{% if applied_coupon %}
+
+<div class="coupon-success">
+
+<strong>{{ applied_coupon.code }} APPLIED</strong>
+
+<p>Merchandise discount: ₹{{ coupon_discount }}</p>
+
+<p>Discounted subtotal: ₹{{ discounted_subtotal }}</p>
+
+<p>Subtract the coupon discount from the selected delivery option total.</p>
+
+</div>
+
+{% endif %}
+
+
+<div class="eyebrow">Secure Shopping</div>
+
+
+<div class="cart-layout">
+
+<div class="account-card">
+
+<form method="post">
+
+{% csrf_token %}
+
+<input type="hidden" name="token" value="{{ token }}">
+
+<h2>Delivery Address</h2>
+
+{% for option in options %}
+
+<label class="checkout-address">
+
+<input type="radio"
+       name="address"
+       value="{{ option.address.pk }}"
+       required
+       >
+
+<strong>{{ option.address.full_name }}</strong>
+
+<p>
+{{ option.address.address_line1 }}<br>
+{{ option.address.city }},
+{{ option.address.district }}<br>
+{{ option.address.state }} -
+{{ option.address.pincode }}
+</p>
+
+<p>Mobile: {{ option.address.phone }}</p>
+
+<p>Delivery: ₹{{ option.shipping.charge }}</p>
+
+<p>Estimated: {{ option.shipping.estimated_days }}</p>
+
+<strong>Total payable: ₹{{ option.total }}</strong>
+
+{% if not option.shipping.cod_available %}
+<p class="out-of-stock">COD unavailable</p>
+{% endif %}
+
+</label>
+
+{% empty %}
+
+<p>No eligible delivery addresses found.</p>
+
+{% endfor %}
+
+<a href="{% url 'accounts:address_add' %}">
++ Add New Address
+</a>
+
+<hr>
+
+<h2>Payment Method</h2>
+
+
+<label class="payment-option">
+    <input type="radio"
+           name="payment_method"
+           value="cod"
+           checked>
+    <strong>Cash on Delivery</strong>
+    <p>Pay when your order arrives.</p>
+</label>
+
+{% if upi_enabled %}
+<label class="payment-option">
+    <input type="radio"
+           name="payment_method"
+           value="upi">
+    <strong>UPI Payment</strong>
+    <p>Pay using your preferred UPI application.</p>
+</label>
+{% endif %}
+
+
+<h3>Delivery Instructions</h3>
+
+<textarea name="note"
+          maxlength="1000"
+          placeholder="Optional delivery instructions"></textarea>
+
+<button class="purchase-btn" type="submit">
+PLACE ORDER
+</button>
+
+</form>
+
+</div>
+
+<div class="order-summary">
+
+<h2>Your Order</h2>
+
+{% for item in items %}
+
+<div class="summary-row">
+<span>{{ item.product.name }} × {{ item.quantity }}</span>
+<span>₹{{ item.total }}</span>
+</div>
+
+{% endfor %}
+
+<hr>
+
+<div class="summary-row">
+<strong>Subtotal</strong>
+<strong>₹{{ subtotal }}</strong>
+</div>
+
+<p>Delivery charges depend on your selected address.</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<div class="luxe-checkout-notice">
+
+    <strong>Before placing your order</strong>
+
+    Please review your delivery address,
+    selected products, payment method and
+    final payable amount.
+
+</div>
+
+</div>
+{% endblock %}

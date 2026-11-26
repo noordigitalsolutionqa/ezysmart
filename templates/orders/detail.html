@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="luxe-orders-page">
+{% load premium_tracking %}
+{% premium_tracking order %}
+
+
+<section class="container">
+
+<h1 class="section-title">{{ order.order_number }}</h1>
+
+<div class="account-grid">
+
+<div class="account-card">
+
+<h2>Order Status</h2>
+
+<p class="status-label">
+{{ order.get_status_display }}
+</p>
+
+<p>Ordered: {{ order.created_at|date:"d M Y" }}</p>
+
+{% if order.tracking_number %}
+
+<p>Courier: {{ order.courier_name }}</p>
+<p>Tracking Number: {{ order.tracking_number }}</p>
+
+{% endif %}
+
+</div>
+
+<div class="account-card">
+
+<h2>Delivery Address</h2>
+
+<p>
+{{ order.full_name }}<br>
+{{ order.address_line1 }}<br>
+{{ order.address_line2 }}<br>
+{{ order.city }}, {{ order.district }}<br>
+{{ order.state }} - {{ order.pincode }}
+</p>
+
+<p>{{ order.phone }}</p>
+
+</div>
+
+</div>
+
+<div class="account-card">
+
+<h2>Purchased Products</h2>
+
+{% for item in order.items.all %}
+
+<div class="summary-row">
+
+<div>
+<strong>{{ item.product_name }}</strong>
+<p>{{ item.size }} {{ item.color }}</p>
+<p>Quantity: {{ item.quantity }}</p>
+</div>
+
+<strong>₹{{ item.total }}</strong>
+
+</div>
+
+<hr>
+
+{% endfor %}
+
+<div class="summary-row">
+<span>Subtotal</span>
+<span>₹{{ order.subtotal }}</span>
+</div>
+
+<div class="summary-row">
+<span>Shipping</span>
+<span>₹{{ order.shipping_charge }}</span>
+</div>
+
+<div class="summary-row">
+<strong>Total</strong>
+<strong>₹{{ order.total }}</strong>
+</div>
+
+<p>Payment Method: {{ order.payment_method|upper }}</p>
+
+<p>Payment Status: {{ order.get_payment_status_display }}</p>
+
+</div>
+
+{% include 'orders/timeline.html' %}
+
+{% if order.payment_method == 'upi' and order.payment_status == 'unpaid' and order.status == 'pending' %}
+
+<a class="btn" href="{% url 'payments:upi' order.order_number %}">
+COMPLETE PAYMENT
+</a>
+
+{% endif %}
+
+{% if order.tax_invoice %}
+
+<a class="btn"
+href="{% url 'accounting:invoice' order.tax_invoice.pk %}">
+VIEW TAX INVOICE
+</a>
+
+{% endif %}
+</section>
+
+
+</div>
+{% endblock %}

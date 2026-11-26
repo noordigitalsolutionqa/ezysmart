@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="120" height="120"
+     viewBox="0 0 120 120">
+
+<g fill="none"
+   stroke="#C6A76D"
+   stroke-width="0.8"
+   opacity="0.22">
+
+<path d="M60 8 L72 36 L100 20 L84 48
+L112 60 L84 72 L100 100 L72 84
+L60 112 L48 84 L20 100 L36 72
+L8 60 L36 48 L20 20 L48 36 Z"/>
+
+<rect x="36" y="36" width="48" height="48"
+transform="rotate(45 60 60)"/>
+
+<circle cx="60" cy="60" r="17"/>
+
+</g>
+</svg>

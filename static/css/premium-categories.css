@@ -1,0 +1,221 @@
+
+.ezy-collection-section {
+    margin: 24px 0;
+    min-width: 0;
+}
+
+.ezy-collection-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.ezy-collection-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.8px;
+    font-weight: 700;
+    color: #80654C;
+}
+
+.ezy-collection-heading h2 {
+    font-size: 22px;
+    letter-spacing: -.6px;
+    margin: 5px 0 0;
+    color: #171717;
+}
+
+.ezy-collection-heading a {
+    color: #74604A;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.ezy-collection-strip {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    padding: 5px 2px 12px;
+}
+
+.ezy-collection-strip::-webkit-scrollbar {
+    display: none;
+}
+
+.ezy-collection-item {
+    flex: 0 0 92px;
+    text-align: center;
+    color: #171717;
+    text-decoration: none;
+    scroll-snap-align: start;
+}
+
+.ezy-collection-thumbnail {
+    width: 86px;
+    height: 86px;
+    margin: 0 auto 9px;
+    border-radius: 50%;
+    background: #F0E5DA;
+    overflow: hidden;
+    border: 1px solid #E5D5C5;
+}
+
+.ezy-collection-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.ezy-collection-thumbnail.has-photo img {
+    object-fit: cover;
+}
+
+.ezy-collection-item strong {
+    display: block;
+    font-size: 11px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.ezy-collections-intro {
+    text-align: center;
+    padding: 36px 15px;
+    margin: 16px 0 24px;
+    background: #F0E5DA;
+    border-radius: 14px;
+}
+
+.ezy-collections-intro h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 400;
+    letter-spacing: -1px;
+    margin: 10px 0;
+    color: #171717;
+}
+
+.ezy-collections-intro span {
+    font-size: 11px;
+    color: #80654C;
+    letter-spacing: 1.5px;
+}
+
+.ezy-collections-intro p {
+    font-size: 13px;
+    color: #65584C;
+    line-height: 1.6;
+}
+
+.ezy-collection-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.ezy-collection-card {
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+    background: white;
+    border: 1px solid #EBE5DF;
+    text-decoration: none;
+    color: #171717;
+}
+
+.ezy-collection-card-photo {
+    aspect-ratio: 4 / 5;
+    background: #F0E5DA;
+}
+
+.ezy-collection-card-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.ezy-collection-card-photo.has-photo img {
+    object-fit: cover;
+}
+
+.ezy-collection-card-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 13px;
+}
+
+.ezy-collection-card-info h2 {
+    font-size: 15px;
+    margin: 0 0 5px;
+}
+
+.ezy-collection-card-info p {
+    font-size: 11px;
+    color: #746E68;
+    margin: 0;
+}
+
+.ezy-collection-card-info > span {
+    font-size: 18px;
+    color: #80654C;
+}
+
+@media(max-width:1024px) {
+
+    .ezy-collection-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+}
+
+@media(max-width:767px) {
+
+    .ezy-collection-heading h2 {
+        font-size: 19px;
+    }
+
+    .ezy-collection-strip {
+        gap: 12px;
+    }
+
+    .ezy-collection-item {
+        flex-basis: 70px;
+    }
+
+    .ezy-collection-thumbnail {
+        width: 64px;
+        height: 64px;
+    }
+
+    .ezy-collection-item strong {
+        font-size: 10px;
+    }
+
+    .ezy-collection-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+    }
+
+    .ezy-collection-card-info {
+        padding: 10px;
+    }
+
+    .ezy-collection-card-info h2 {
+        font-size: 13px;
+    }
+
+    .ezy-collections-intro {
+        padding: 25px 12px;
+    }
+
+}
+

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Account | Ezy Smart Shop{% endblock %}
+
+{% block content %}
+
+<section class="account-box">
+
+    <div class="eyebrow">Become a Member</div>
+
+    <h1>Create Your Account</h1>
+
+    <p>Discover your favourite collections and enjoy a personalized shopping experience.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">CREATE ACCOUNT</button>
+    </form>
+
+    <p>Already a member?
+        <a href="{% url 'accounts:login' %}">Sign In</a>
+    </p>
+
+</section>
+
+{% endblock %}

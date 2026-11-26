@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Image Credits | EZY Smart Shop
+{% endblock %}
+
+{% block content %}
+
+<div class="ezy-container">
+
+<section class="ezy-section">
+
+    <h1>Image Credits</h1>
+
+    <p>
+        We acknowledge the creators of licensed
+        photographs used throughout our store.
+    </p>
+
+    {% for credit in credits %}
+
+    <article class="ezy-panel ezy-credit-card">
+
+        <img src="{{ credit.product.image.url }}"
+             alt="{{ credit.product.name }}"
+             loading="lazy">
+
+        <div>
+
+            <h3>{{ credit.product.name }}</h3>
+
+            <p>
+                Original title:
+                {{ credit.title|default:"Not specified" }}
+            </p>
+
+            <p>
+                Creator:
+                {{ credit.creator|default:"Not specified" }}
+            </p>
+
+            <p>
+                Licence: {{ credit.license|upper }}
+            </p>
+
+            <p>{{ credit.modifications }}</p>
+
+            {% if credit.source_page %}
+
+            <a href="{{ credit.source_page }}"
+               target="_blank"
+               rel="noopener noreferrer">
+                Original photograph
+            </a>
+
+            {% endif %}
+
+            {% if credit.license_url %}
+
+            <a href="{{ credit.license_url }}"
+               target="_blank"
+               rel="noopener noreferrer">
+                Licence information
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </article>
+
+    {% empty %}
+
+    <p>No approved external photographs are registered.</p>
+
+    {% endfor %}
+
+</section>
+
+</div>
+
+{% endblock %}

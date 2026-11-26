@@ -1,0 +1,350 @@
+
+.luxe-wishlist-page {
+    padding-bottom: 35px;
+}
+
+.luxe-wishlist-heading {
+    text-align: center;
+    background: linear-gradient(
+        120deg,
+        #EADDD0,
+        #F6EFE8
+    );
+    border-radius: 14px;
+    padding: 35px 20px;
+    margin: 15px 0 20px;
+}
+
+.luxe-wishlist-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #80654C;
+}
+
+.luxe-wishlist-heading h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px,5vw,48px);
+    font-weight: 400;
+    letter-spacing: -1px;
+    margin: 12px 0;
+    color: #171717;
+}
+
+.luxe-wishlist-heading p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #65584C;
+}
+
+.luxe-wishlist-arabic {
+    font-size: 14px;
+    color: #80654C;
+}
+
+.luxe-wishlist-summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding: 14px;
+    background: #FFFFFF;
+    border: 1px solid #EBE5DF;
+    border-radius: 10px;
+}
+
+.luxe-wishlist-summary div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.luxe-wishlist-summary strong {
+    font-size: 22px;
+    color: #171717;
+}
+
+.luxe-wishlist-summary span {
+    font-size: 11px;
+    color: #746E68;
+}
+
+.luxe-wishlist-summary a {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #80654C;
+}
+
+.luxe-wishlist-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(4,minmax(0,1fr));
+    gap: 16px;
+}
+
+.luxe-saved-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #FFFFFF;
+    border: 1px solid #EBE5DF;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.luxe-saved-photo {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: #F3EEE8;
+}
+
+.luxe-saved-photo > a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.luxe-saved-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.luxe-remove-favourite {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    margin: 0;
+}
+
+.luxe-remove-favourite button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: #FFFFFF;
+    border: 1px solid #EBE5DF;
+    border-radius: 50%;
+    color: #171717;
+    cursor: pointer;
+}
+
+.luxe-remove-favourite svg {
+    width: 19px;
+    height: 19px;
+    fill: #171717;
+}
+
+.luxe-saved-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #171717;
+    color: #FFFFFF;
+    padding: 5px 7px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.luxe-saved-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 13px;
+}
+
+.luxe-saved-category {
+    display: block;
+    font-size: 10px;
+    color: #80654C;
+    margin-bottom: 6px;
+}
+
+.luxe-saved-name {
+    display: block;
+    min-height: 38px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #171717;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.luxe-saved-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 10px 0;
+}
+
+.luxe-saved-price strong {
+    font-size: 17px;
+    color: #171717;
+}
+
+.luxe-saved-price del,
+.luxe-saved-price small,
+.luxe-saved-price > span {
+    font-size: 11px;
+    color: #746E68;
+}
+
+.luxe-saved-stock {
+    display: block;
+    font-size: 11px;
+    color: #387056;
+    margin-bottom: 13px;
+}
+
+.luxe-saved-stock.unavailable {
+    color: #746E68;
+}
+
+.luxe-saved-info form {
+    margin-top: auto;
+    margin-bottom: 0;
+}
+
+.luxe-saved-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    margin-top: auto;
+    padding: 10px 7px;
+    border: 0;
+    border-radius: 7px;
+    background: #171717;
+    color: #FFFFFF;
+    text-decoration: none;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.luxe-saved-action svg {
+    width: 16px;
+    height: 16px;
+}
+
+.luxe-saved-action:disabled {
+    background: #EDE7E1;
+    color: #746E68;
+    cursor: not-allowed;
+}
+
+.luxe-wishlist-empty {
+    text-align: center;
+    background: #FFFFFF;
+    border: 1px solid #EBE5DF;
+    border-radius: 14px;
+    padding: 45px 20px;
+}
+
+.luxe-empty-heart {
+    display: grid;
+    place-items: center;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 25px;
+    background: #F0E5DA;
+    border-radius: 50%;
+    color: #80654C;
+}
+
+.luxe-empty-heart svg {
+    width: 38px;
+    height: 38px;
+}
+
+.luxe-wishlist-empty h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: 28px;
+    color: #171717;
+}
+
+.luxe-wishlist-empty p {
+    max-width: 340px;
+    margin: 15px auto 25px;
+    color: #746E68;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.luxe-empty-button {
+    display: inline-block;
+    background: #171717;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+@media(max-width:1024px) {
+
+    .luxe-wishlist-grid {
+        grid-template-columns:
+            repeat(3,minmax(0,1fr));
+    }
+
+}
+
+@media(max-width:767px) {
+
+    .luxe-wishlist-grid {
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+        gap: 10px;
+    }
+
+    .luxe-wishlist-heading {
+        padding: 25px 12px;
+    }
+
+    .luxe-wishlist-summary {
+        gap: 13px;
+        padding: 12px;
+    }
+
+    .luxe-wishlist-summary strong {
+        font-size: 19px;
+    }
+
+    .luxe-wishlist-summary a {
+        font-size: 10px;
+    }
+
+    .luxe-saved-info {
+        padding: 10px;
+    }
+
+    .luxe-saved-name {
+        font-size: 12px;
+    }
+
+    .luxe-saved-price strong {
+        font-size: 15px;
+    }
+
+    .luxe-saved-action {
+        font-size: 11px;
+    }
+
+    .luxe-saved-badge {
+        font-size: 9px;
+    }
+
+}
+

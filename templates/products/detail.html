@@ -1,0 +1,460 @@
+{% extends 'base.html' %}
+{% load static seo_tags discovery_tags review_tags %}
+{% load fashion_images l10n %}
+
+{% block title %}
+{{ product.name }} | EZY Smart Shop
+{% endblock %}
+
+{% block content %}
+
+{% product_jsonld product %}
+{% fashion_image product as main_photo %}
+
+<div class="ezy-container luxe-detail">
+
+    <nav class="luxe-breadcrumb"
+         aria-label="Breadcrumb">
+
+        <a href="{% url 'home' %}">Home</a>
+
+        <span>›</span>
+
+        <a href="{% url 'products:list' %}">
+            Shop
+        </a>
+
+        <span>›</span>
+
+        <a href="{% url 'products:list' %}?category={{ product.category.slug|urlencode }}">
+            {{ product.category.name }}
+        </a>
+
+    </nav>
+
+    <div class="luxe-detail-layout">
+
+        <section class="luxe-gallery">
+
+            <div class="luxe-gallery-track">
+
+                <button type="button"
+                        class="luxe-gallery-photo"
+                        data-preview="{{ main_photo }}">
+
+                    <img src="{{ main_photo }}"
+                         alt="{{ product.name }}"
+                         fetchpriority="high">
+
+                </button>
+
+            </div>
+
+            <span class="luxe-gallery-hint">
+                Tap photograph to enlarge
+            </span>
+
+        </section>
+
+        <section class="luxe-product-info">
+
+            <span class="luxe-eyebrow">
+
+                {% if product.brand %}
+                    {{ product.brand.name }}
+                {% else %}
+                    THE EZY STYLE EDIT
+                {% endif %}
+
+            </span>
+
+            <h1>{{ product.name }}</h1>
+
+            <div class="luxe-price-row">
+
+                <strong id="luxe-price">
+
+                    {% if has_variants %}
+                        Select an option
+                    {% else %}
+                        ₹{{ product.price }}
+                    {% endif %}
+
+                </strong>
+
+                {% if not has_variants %}
+
+                    {% if product.mrp > product.price %}
+
+                    <del>₹{{ product.mrp }}</del>
+
+                    <span class="luxe-discount">
+                        {{ product.discount_percentage }}% OFF
+                    </span>
+
+                    {% endif %}
+
+                {% endif %}
+
+            </div>
+
+            <p class="luxe-description">
+                {{ product.short_description }}
+            </p>
+
+            <div class="luxe-stock-status"
+                 id="luxe-stock"
+                 aria-live="polite">
+
+                {% if has_variants %}
+
+                    Select your preferred option
+
+                {% elif product.stock > 0 %}
+
+                    In stock
+
+                {% else %}
+
+                    Currently unavailable
+
+                {% endif %}
+
+            </div>
+
+            {% if can_purchase %}
+
+            <form method="post"
+                  action="{% url 'cart:add' product.pk %}"
+                  id="luxe-purchase-form">
+
+                {% csrf_token %}
+
+                {% if has_variants %}
+
+                <fieldset class="luxe-variants">
+
+                    <legend>
+                        Select Size / Colour
+                    </legend>
+
+                    <div class="luxe-variant-grid">
+
+                        {% for variant in variants %}
+
+                        <label class="luxe-variant">
+
+                            <input type="radio"
+                                   name="variant"
+                                   value="{{ variant.pk }}"
+                                   data-price="{{ variant.price|unlocalize }}"
+                                   data-stock="{{ variant.stock }}"
+                                   required
+                                   {% if not variant.stock %}disabled{% endif %}>
+
+                            <span>
+
+                                {% if variant.size %}
+                                    {{ variant.size }}
+                                {% endif %}
+
+                                {% if variant.color %}
+                                    {{ variant.color }}
+                                {% endif %}
+
+                                {% if not variant.size and not variant.color %}
+                                    {{ variant.sku }}
+                                {% endif %}
+
+                                {% if not variant.stock %}
+                                    <small>Sold out</small>
+                                {% endif %}
+
+                            </span>
+
+                        </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                </fieldset>
+
+                {% endif %}
+
+                <div class="luxe-quantity-row">
+
+                    <strong>Quantity</strong>
+
+                    <div class="luxe-quantity">
+
+                        <button type="button"
+                                data-quantity-minus
+                                aria-label="Decrease quantity">
+                            −
+                        </button>
+
+                        <input type="number"
+                               name="quantity"
+                               id="luxe-quantity"
+                               value="1"
+                               min="1"
+                               max="{% if has_variants %}1{% else %}{{ product.stock }}{% endif %}"
+                               required>
+
+                        <button type="button"
+                                data-quantity-plus
+                                aria-label="Increase quantity">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="luxe-purchase-total">
+
+                    <span>Item total</span>
+
+                    <strong id="luxe-total"
+                            data-base-price="{{ product.price|unlocalize }}">
+
+                        {% if has_variants %}
+                            —
+                        {% else %}
+                            ₹{{ product.price }}
+                        {% endif %}
+
+                    </strong>
+
+                </div>
+
+                <div class="luxe-purchase-actions">
+
+                    <button type="submit"
+                            class="luxe-add-button">
+
+                        Add to Bag
+
+                    </button>
+
+                    <button type="submit"
+                            name="buy_now"
+                            value="1"
+                            class="luxe-buy-button">
+
+                        Buy Now
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            {% else %}
+
+            <div class="luxe-unavailable">
+                This product is currently unavailable.
+            </div>
+
+            {% endif %}
+
+            {% if request.user.is_authenticated %}
+
+            <form method="post"
+                  action="{% url 'wishlist:add' product.pk %}">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="luxe-wishlist">
+
+                    {% include 'components/icon.html' with name='heart' %}
+
+                    Save to Wishlist
+
+                </button>
+
+            </form>
+
+            {% else %}
+
+            <a class="luxe-wishlist"
+               href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">
+
+                Save to Wishlist
+
+            </a>
+
+            {% endif %}
+
+            <div class="luxe-benefits">
+
+                <div>
+                    <strong>Delivery</strong>
+                    <small>Calculated at checkout</small>
+                </div>
+
+                <div>
+                    <strong>Payment</strong>
+                    <small>Available options at checkout</small>
+                </div>
+
+                <div>
+                    <strong>Order support</strong>
+                    <small>Manage purchases in your account</small>
+                </div>
+
+            </div>
+
+            <div class="luxe-information">
+
+                <details open>
+
+                    <summary>
+                        Product Details
+                    </summary>
+
+                    <div>
+                        {{ product.description|linebreaks }}
+                    </div>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        Product Information
+                    </summary>
+
+                    <div>
+
+                        <p>SKU: {{ product.sku }}</p>
+
+                        <p>
+                            Category:
+                            {{ product.category.name }}
+                        </p>
+
+                        {% if product.brand %}
+                        <p>
+                            Brand:
+                            {{ product.brand.name }}
+                        </p>
+                        {% endif %}
+
+                    </div>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        Delivery & Returns
+                    </summary>
+
+                    <div>
+
+                        <p>
+                            Delivery availability and charges
+                            depend on your address.
+                        </p>
+
+                        <p>
+                            Eligible return requests can be
+                            submitted through your account.
+                        </p>
+
+                    </div>
+
+                </details>
+
+            </div>
+
+            <a class="luxe-image-credit"
+               href="{% url 'image_credits' %}">
+
+                Photograph credits
+
+            </a>
+
+        </section>
+
+    </div>
+
+    {% if related_products %}
+
+    <section class="ezy-section">
+
+        <div class="ezy-section-heading">
+
+            <h2>You May Also Like</h2>
+
+            <a href="{% url 'products:list' %}">
+                Explore
+            </a>
+
+        </div>
+
+        <div class="ezy-grid">
+
+            {% for product in related_products %}
+
+                {% include 'components/premium_product.html' %}
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+    {% product_reviews product %}
+
+    {% discovery_recommendations product %}
+
+</div>
+
+<dialog id="luxe-image-dialog"
+        class="luxe-image-dialog"
+        aria-label="Product photograph">
+
+    <button type="button"
+            data-close-preview
+            aria-label="Close photograph">
+        ✕
+    </button>
+
+    <img id="luxe-preview-image"
+         alt="{{ product.name }}">
+
+</dialog>
+
+{% if can_purchase %}
+
+<div class="luxe-sticky-purchase">
+
+    <a href="{% url 'cart:detail' %}"
+       aria-label="View shopping bag">
+
+        {% include 'components/icon.html' with name='bag' %}
+
+    </a>
+
+    <button type="button"
+            data-scroll-purchase>
+
+        {% if has_variants %}
+            Choose Options
+        {% else %}
+            Add to Bag
+        {% endif %}
+
+    </button>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

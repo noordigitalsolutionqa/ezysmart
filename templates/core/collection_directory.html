@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Collections | Ezy Smart Shop
+{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{% static 'css/collection-directory.css' %}">
+
+<main class="ezy-container collection-directory">
+
+    <section class="collection-intro">
+
+        <span>THE EZY STYLE EDIT</span>
+
+        <h1>Discover Your Style.</h1>
+
+        <p lang="ar" dir="rtl">
+            اكتشفي أناقتك
+        </p>
+
+        <p>
+            Explore our collections and find
+            your everyday favourites.
+        </p>
+
+    </section>
+
+    <div class="collection-heading">
+
+        <h2>Shop by Category</h2>
+
+        <a href="{% url 'products:list' %}">
+            All Products
+        </a>
+
+    </div>
+
+    <div class="collection-grid">
+
+        {% for category in collections %}
+
+        <a class="collection-card"
+           href="{% url 'products:list' %}?category={{ category.slug|urlencode }}">
+
+            <div class="collection-photo">
+
+                <img
+                    src="{% static 'images/product-placeholder.svg' %}"
+                    alt=""
+                    loading="lazy"
+                    decoding="async">
+
+            </div>
+
+            <div class="collection-info">
+
+                <h3>{{ category.name }}</h3>
+
+                <span>
+                    {{ category.available_products }}
+                    product{{ category.available_products|pluralize }}
+                </span>
+
+                <strong>
+                    Explore →
+                </strong>
+
+            </div>
+
+        </a>
+
+        {% empty %}
+
+        <p>New collections are coming soon.</p>
+
+        {% endfor %}
+
+    </div>
+
+</main>
+
+{% endblock %}

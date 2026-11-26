@@ -1,0 +1,119 @@
+{% load fashion_images %}
+{% fashion_image product as fashion_photo %}
+<article class="ezy-product-card">
+
+<a class="ezy-product-photo"
+href="{% url 'products:detail' product.slug %}">
+
+
+
+<img src="{{ fashion_photo }}"
+alt="{{ product.name }}"
+loading="lazy"
+decoding="async">
+
+
+
+{% if not product.variants.all %}
+
+{% if product.discount_percentage > 0 %}
+
+<span class="ezy-product-badge">
+{{ product.discount_percentage }}% OFF
+</span>
+
+{% elif product.is_new_arrival %}
+
+<span class="ezy-product-badge">NEW</span>
+
+{% endif %}
+
+{% elif product.is_new_arrival %}
+
+<span class="ezy-product-badge">NEW</span>
+
+{% endif %}
+
+</a>
+
+
+<form method="post"
+action="{% url 'wishlist:add' product.pk %}">
+
+{% csrf_token %}
+
+<button type="submit"
+class="ezy-wishlist-button"
+aria-label="Save product to wishlist">
+
+{% include 'components/icon.html' with name='heart' %}
+
+</button>
+
+</form>
+
+<div class="ezy-product-info">
+
+<a href="{% url 'products:detail' product.slug %}">
+
+<h3 class="ezy-product-name">
+{{ product.name }}
+</h3>
+
+</a>
+
+{% if product.variants.all %}
+
+<span class="ezy-stock">
+View available options
+</span>
+
+{% else %}
+
+<span class="ezy-product-price">
+₹{{ product.price }}
+</span>
+
+{% if product.mrp and product.mrp > product.price %}
+
+<span class="ezy-product-mrp">
+₹{{ product.mrp }}
+</span>
+
+{% endif %}
+
+{% endif %}
+
+<div class="ezy-product-bottom">
+
+{% if product.variants.all %}
+
+<span class="ezy-stock">
+Choose size / colour
+</span>
+
+{% elif product.stock > 0 %}
+
+<span class="ezy-stock">In stock</span>
+
+{% else %}
+
+<span class="ezy-stock unavailable">
+Out of stock
+</span>
+
+{% endif %}
+
+<a class="ezy-quick-add"
+href="{% url 'products:detail' product.slug %}"
+aria-label="View {{ product.name }}">
+
++
+
+</a>
+
+</div>
+
+</div>
+
+</article>

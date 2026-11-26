@@ -1,0 +1,59 @@
+
+<div class="coupon-panel">
+
+<div class="coupon-heading">
+    <span>✦</span>
+    <strong>Offers & Coupons</strong>
+</div>
+
+{% if applied_coupon %}
+
+<div class="coupon-success">
+
+<strong>{{ applied_coupon.code }}</strong>
+
+<p>Estimated savings: ₹{{ coupon_discount }}</p>
+
+<form method="post"
+action="{% url 'marketing:remove_coupon' %}">
+
+{% csrf_token %}
+
+<button class="coupon-remove" type="submit">
+REMOVE
+</button>
+
+</form>
+
+</div>
+
+{% elif request.user.is_authenticated %}
+
+<form class="coupon-form"
+method="post"
+action="{% url 'marketing:apply_coupon' %}">
+
+{% csrf_token %}
+
+<input type="text"
+name="code"
+maxlength="40"
+placeholder="Enter coupon code"
+required>
+
+<button type="submit">APPLY</button>
+
+</form>
+
+{% else %}
+
+<p>Sign in to unlock promotional offers.</p>
+
+<a href="{% url 'accounts:login' %}">
+Sign In
+</a>
+
+{% endif %}
+
+</div>
+

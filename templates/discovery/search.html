@@ -1,0 +1,330 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="discovery-container">
+
+<header class="discovery-heading">
+
+<small>DISCOVER YOUR STYLE</small>
+
+<h1>Explore EZY Smart Shop</h1>
+
+<form method="get"
+action="{% url 'discovery:search' %}">
+
+<input
+type="search"
+name="q"
+value="{{ query }}"
+placeholder="Search products, brands and categories"
+maxlength="150">
+
+<button type="submit">SEARCH</button>
+
+</form>
+
+</header>
+
+{% if history %}
+
+<div class="search-keywords">
+
+<strong>Recent searches:</strong>
+
+{% for word in history %}
+
+<a href="?q={{ word|urlencode }}">
+{{ word }}
+</a>
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+{% if trending %}
+
+<div class="search-keywords">
+
+<strong>Trending:</strong>
+
+{% for item in trending %}
+
+<a href="?q={{ item.query|urlencode }}">
+{{ item.query }}
+</a>
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+<div class="discovery-layout">
+
+<aside class="discovery-filters">
+
+<h2>Filters</h2>
+
+<form method="get">
+
+<input type="hidden"
+name="q"
+value="{{ query }}">
+
+<label>Category</label>
+
+<select name="category">
+
+<option value="">All categories</option>
+
+{% for category in categories %}
+
+<option value="{{ category.slug }}"
+{% if filters.category == category.slug %}selected{% endif %}>
+{{ category.name }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<label>Brand</label>
+
+<select name="brand">
+
+<option value="">All brands</option>
+
+{% for brand in brands %}
+
+<option value="{{ brand.slug }}"
+{% if filters.brand == brand.slug %}selected{% endif %}>
+{{ brand.name }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<label>Minimum price</label>
+
+<input type="number"
+name="min_price"
+min="0"
+step="0.01"
+value="{{ filters.min_price }}">
+
+<label>Maximum price</label>
+
+<input type="number"
+name="max_price"
+min="0"
+step="0.01"
+value="{{ filters.max_price }}">
+
+<label>Colour</label>
+
+<select name="colour">
+
+<option value="">All colours</option>
+
+{% for colour in colours %}
+
+<option value="{{ colour }}"
+{% if filters.colour == colour %}selected{% endif %}>
+{{ colour }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<label>Size</label>
+
+<select name="size">
+
+<option value="">All sizes</option>
+
+{% for size in sizes %}
+
+<option value="{{ size }}"
+{% if filters.size == size %}selected{% endif %}>
+{{ size }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<label>Customer rating</label>
+
+<select name="rating">
+
+<option value="">All ratings</option>
+
+<option value="4"
+{% if filters.rating == '4' %}selected{% endif %}>
+4 stars and above
+</option>
+
+<option value="3"
+{% if filters.rating == '3' %}selected{% endif %}>
+3 stars and above
+</option>
+
+</select>
+
+<label>Sort by</label>
+
+<select name="sort">
+
+<option value="">Relevance</option>
+
+<option value="newest"
+{% if filters.sort == 'newest' %}selected{% endif %}>
+Newest
+</option>
+
+<option value="price_low"
+{% if filters.sort == 'price_low' %}selected{% endif %}>
+Price: Low to High
+</option>
+
+<option value="price_high"
+{% if filters.sort == 'price_high' %}selected{% endif %}>
+Price: High to Low
+</option>
+
+<option value="rating"
+{% if filters.sort == 'rating' %}selected{% endif %}>
+Highest Rated
+</option>
+
+</select>
+
+<label>
+
+<input type="checkbox"
+name="stock"
+value="1"
+{% if filters.stock == '1' %}checked{% endif %}>
+
+In stock only
+
+</label>
+
+<button type="submit">
+APPLY FILTERS
+</button>
+
+<a href="{% url 'discovery:search' %}?q={{ query|urlencode }}">
+Clear filters
+</a>
+
+</form>
+
+</aside>
+
+<div class="discovery-results">
+
+<h2>
+
+{% if query %}
+
+Results for "{{ query }}"
+
+{% else %}
+
+All Products
+
+{% endif %}
+
+</h2>
+
+<p>{{ total_results }} products found</p>
+
+<div class="discovery-grid">
+
+{% for product in products %}
+
+{% include 'products/card.html' with product=product %}
+
+{% empty %}
+
+<div class="search-empty">
+
+<h2>No matching products</h2>
+
+<p>Try another keyword or remove some filters.</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="search-pagination">
+
+{% if page_obj.has_previous %}
+
+<a href="?{{ pagination_query }}&page={{ page_obj.previous_page_number }}">
+Previous
+</a>
+
+{% endif %}
+
+<span>
+Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+</span>
+
+{% if page_obj.has_next %}
+
+<a href="?{{ pagination_query }}&page={{ page_obj.next_page_number }}">
+Next
+</a>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+{% if recommendations %}
+
+<h2>Recommended For You</h2>
+
+<div class="discovery-grid">
+
+{% for product in recommendations %}
+
+{% include 'products/card.html' with product=product %}
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+{% if recent_products %}
+
+<h2>Recently Viewed</h2>
+
+<div class="discovery-grid">
+
+{% for product in recent_products %}
+
+{% include 'products/card.html' with product=product %}
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+</section>
+
+{% endblock %}

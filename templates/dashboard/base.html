@@ -1,0 +1,376 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>
+{% block title %}Business Dashboard{% endblock %}
+| Ezy Smart Shop
+</title>
+
+<link rel="stylesheet"
+      href="{% static 'css/dashboard.css' %}">
+
+<script defer
+        src="{% static 'js/dashboard.js' %}"></script>
+
+</head>
+
+<body>
+
+<aside class="sidebar" id="sidebar">
+
+<div class="brand">
+
+<div class="brand-icon">E</div>
+
+<div>
+<strong>EZY SMART SHOP</strong>
+<small>BUSINESS CONTROL PANEL</small>
+</div>
+
+</div>
+
+<div class="nav-heading">WORKSPACE</div>
+
+<a class="nav-link active"
+   href="{% url 'dashboard:index' %}">
+◈ Overview
+</a>
+
+<a class="nav-link"
+   href="{% url 'admin:orders_order_changelist' %}">
+▤ Orders
+</a>
+
+<a class="nav-link"
+   href="{% url 'admin:products_product_changelist' %}">
+▦ Products
+</a>
+
+<a class="nav-link"
+   href="{% url 'admin:products_category_changelist' %}">
+▧ Categories
+</a>
+
+<a class="nav-link"
+   href="{% url 'admin:products_brand_changelist' %}">
+◇ Brands
+</a>
+
+<a class="nav-link"
+   href="{% url 'admin:auth_user_changelist' %}">
+◎ Customers
+</a>
+
+<div class="nav-heading">OPERATIONS</div>
+
+<a class="nav-link"
+   href="{% url 'admin:inventory_stockmovement_changelist' %}">
+▥ Inventory
+</a>
+
+<a class="nav-link"
+   href="{% url 'admin:shipping_shippingzone_changelist' %}">
+▣ Shipping
+</a>
+
+<a class="nav-link"
+   href="{% url 'admin:orders_returnrequest_changelist' %}">
+↶ Returns
+</a>
+
+
+{% if perms.procurement.view_purchaseorder %}
+<a class="nav-link" href="{% url 'inventory:overview' %}">
+▥ Inventory Overview
+</a>
+
+<a class="nav-link"
+href="{% url 'admin:procurement_supplier_changelist' %}">
+Suppliers
+</a>
+
+<a class="nav-link"
+href="{% url 'admin:procurement_purchaseorder_changelist' %}">
+Purchase Orders
+</a>
+{% endif %}
+<div class="nav-heading">FINANCE</div>
+{% if perms.accounting.view_invoice and perms.accounting.view_expense %}
+
+<a class="nav-link"
+href="{% url 'accounting:overview' %}">
+₹ Business Accounting
+</a>
+
+{% endif %}
+
+
+<a class="nav-link"
+   href="{% url 'admin:payments_paymenttransaction_changelist' %}">
+₹ Payments
+</a>
+
+<a class="nav-link"
+   href="{% url 'admin:payments_refund_changelist' %}">
+↔ Refunds
+</a>
+
+<a class="nav-link"
+   href="{% url 'admin:payments_paymentsettings_changelist' %}">
+⚙ Payment Settings
+</a>
+
+
+<div class="nav-heading">MARKETING</div>
+
+{% if perms.marketing.view_coupon %}
+
+<a class="nav-link"
+href="{% url 'admin:marketing_coupon_changelist' %}">
+% Coupons & Offers
+</a>
+
+{% endif %}
+
+{% if perms.marketing.view_banner %}
+
+<a class="nav-link"
+href="{% url 'admin:marketing_banner_changelist' %}">
+▧ Promotional Banners
+</a>
+
+{% endif %}
+
+{% if perms.marketing.view_couponredemption %}
+
+<a class="nav-link"
+href="{% url 'admin:marketing_couponredemption_changelist' %}">
+Coupon Redemptions
+</a>
+
+{% endif %}
+
+<div class="nav-heading">CUSTOMER EXPERIENCE</div>
+
+{% if perms.reviews.view_review %}
+
+<a class="nav-link"
+href="{% url 'admin:reviews_review_changelist' %}">
+★ Customer Reviews
+</a>
+
+{% endif %}
+
+{% if perms.reviews.view_productquestion %}
+
+<a class="nav-link"
+href="{% url 'admin:reviews_productquestion_changelist' %}">
+? Product Questions
+</a>
+
+{% endif %}
+
+{% if perms.reviews.view_helpfulvote %}
+
+<a class="nav-link"
+href="{% url 'admin:reviews_helpfulvote_changelist' %}">
+Customer Feedback
+</a>
+
+{% endif %}
+
+<div class="nav-heading">LOYALTY & REWARDS</div>
+
+{% if perms.loyalty.view_rewardwallet %}
+<a class="nav-link"
+href="{% url 'admin:loyalty_rewardwallet_changelist' %}">
+Reward Wallets
+</a>
+{% endif %}
+
+{% if perms.loyalty.view_rewardtransaction %}
+<a class="nav-link"
+href="{% url 'admin:loyalty_rewardtransaction_changelist' %}">
+Reward Transactions
+</a>
+{% endif %}
+
+{% if perms.loyalty.view_referral %}
+<a class="nav-link"
+href="{% url 'admin:loyalty_referral_changelist' %}">
+Customer Referrals
+</a>
+{% endif %}
+
+{% if perms.loyalty.view_loyaltysettings %}
+<a class="nav-link"
+href="{% url 'admin:loyalty_loyaltysettings_changelist' %}">
+Loyalty Settings
+</a>
+{% endif %}
+
+<div class="nav-heading">COMMUNICATIONS</div>
+
+{% if perms.notifications.view_notification %}
+<a class="nav-link"
+href="{% url 'admin:notifications_notification_changelist' %}">
+Notification History
+</a>
+{% endif %}
+
+{% if perms.notifications.view_notificationsettings %}
+<a class="nav-link"
+href="{% url 'admin:notifications_notificationsettings_changelist' %}">
+Communication Settings
+</a>
+{% endif %}
+
+{% if perms.notifications.view_notificationpreference %}
+<a class="nav-link"
+href="{% url 'admin:notifications_notificationpreference_changelist' %}">
+Customer Preferences
+</a>
+{% endif %}
+
+
+<div class="nav-heading">SEARCH INTELLIGENCE</div>
+
+{% if perms.discovery.view_searchlog %}
+
+<a class="nav-link"
+href="{% url 'discovery:analytics' %}">
+Search Analytics
+</a>
+
+<a class="nav-link"
+href="{% url 'admin:discovery_searchlog_changelist' %}">
+Search History
+</a>
+
+{% endif %}
+
+
+
+<div class="nav-heading">EZY AI ASSISTANT</div>
+
+{% if perms.assistant.view_assistantsettings %}
+
+<a class="nav-link"
+href="{% url 'admin:assistant_assistantsettings_changelist' %}">
+AI Settings
+</a>
+
+{% endif %}
+
+{% if perms.assistant.view_knowledgeentry %}
+
+<a class="nav-link"
+href="{% url 'admin:assistant_knowledgeentry_changelist' %}">
+AI Knowledge Base
+</a>
+
+{% endif %}
+
+
+
+<div class="nav-heading">SEO & ANALYTICS</div>
+
+{% if perms.seo.view_dailytraffic and perms.seo.view_producttraffic and perms.orders.view_order %}
+
+<a class="nav-link"
+href="{% url 'seo:analytics' %}">
+Traffic Analytics
+</a>
+
+{% endif %}
+
+{% if perms.seo.view_seosettings %}
+
+<a class="nav-link"
+href="{% url 'admin:seo_seosettings_changelist' %}">
+SEO Settings
+</a>
+
+{% endif %}
+
+<div class="nav-heading">SYSTEM</div>
+
+<a class="nav-link" href="{% url 'admin:index' %}">
+⚙ Django Administration
+</a>
+
+<a class="nav-link" href="{% url 'home' %}">
+↗ View Store
+</a>
+
+<form method="post"
+      action="{% url 'admin:logout' %}">
+
+{% csrf_token %}
+
+<button class="logout-button" type="submit">
+Sign Out
+</button>
+
+</form>
+
+</aside>
+
+<div class="main-area">
+
+<header class="topbar">
+
+<button id="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-controls="sidebar"
+        aria-expanded="false">
+☰
+</button>
+
+<div>
+<strong>Business Workspace</strong>
+<small>Manage your online store</small>
+</div>
+
+<div class="admin-profile">
+
+<div class="avatar">
+{{ request.user.username|first|upper }}
+</div>
+
+<div>
+<strong>{{ request.user.username }}</strong>
+<small>Administrator</small>
+</div>
+
+</div>
+
+</header>
+
+<main class="dashboard-content">
+
+{% block content %}
+{% endblock %}
+
+</main>
+
+<footer class="dashboard-footer">
+
+EZY SMART SHOP • Business Management System
+
+</footer>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>{{ invoice.number }} | Ezy Smart Shop</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:#eee;
+    font:14px Arial,sans-serif;
+    color:#222;
+}
+
+.invoice{
+    max-width:950px;
+    background:white;
+    margin:25px auto;
+    padding:30px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    border-bottom:2px solid #222;
+    padding-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:25px 0;
+}
+
+td,th{
+    padding:10px 6px;
+    border:1px solid #ddd;
+    text-align:left;
+    font-size:12px;
+}
+
+th{background:#f2f2f2}
+
+.total{
+    text-align:right;
+    line-height:1.8;
+}
+
+.scroll{overflow-x:auto}
+
+button{
+    padding:12px 20px;
+    background:#222;
+    color:white;
+    border:0;
+    cursor:pointer;
+}
+
+@media print{
+
+    body{background:white}
+
+    .invoice{
+        margin:0;
+        padding:10px;
+        max-width:none;
+    }
+
+    button{display:none}
+
+    .scroll{overflow:visible}
+
+}
+
+@media(max-width:600px){
+
+    .invoice{padding:15px;margin:0}
+
+    .header{display:block}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="invoice">
+
+<div class="header">
+
+<div>
+
+<h1>EZY SMART SHOP</h1>
+
+<strong>{{ invoice.seller_name }}</strong>
+
+<p>{{ invoice.seller_address }}</p>
+
+<p>GSTIN: {{ invoice.seller_gstin }}</p>
+
+<p>State: {{ invoice.seller_state }}
+({{ invoice.seller_state_code }})</p>
+
+</div>
+
+<div>
+
+<h2>TAX INVOICE</h2>
+
+<p>Invoice: {{ invoice.number }}</p>
+
+<p>Date: {{ invoice.issued_at|date:"d M Y" }}</p>
+
+<p>Order: {{ invoice.order.order_number }}</p>
+
+</div>
+
+</div>
+
+<h3>Bill To / Ship To</h3>
+
+<strong>{{ invoice.customer_name }}</strong>
+
+<p>{{ invoice.customer_address }}</p>
+
+<p>Place of Supply: {{ invoice.place_of_supply }}</p>
+
+<div class="scroll">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Product</th>
+<th>HSN</th>
+<th>Qty</th>
+<th>Taxable Value</th>
+<th>GST %</th>
+<th>CGST</th>
+<th>SGST</th>
+<th>IGST</th>
+<th>Total</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for item in invoice.items.all %}
+
+<tr>
+<td>{{ item.description }}<br>{{ item.sku }}</td>
+<td>{{ item.hsn_code }}</td>
+<td>{{ item.quantity }}</td>
+<td>₹{{ item.taxable_value }}</td>
+<td>{{ item.gst_rate }}%</td>
+<td>₹{{ item.cgst }}</td>
+<td>₹{{ item.sgst }}</td>
+<td>₹{{ item.igst }}</td>
+<td>₹{{ item.total }}</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="total">
+
+Taxable Value: ₹{{ invoice.taxable_value }}<br>
+CGST: ₹{{ invoice.cgst }}<br>
+SGST: ₹{{ invoice.sgst }}<br>
+IGST: ₹{{ invoice.igst }}<br>
+Shipping: ₹{{ invoice.shipping_charge }}<br>
+
+<h2>Grand Total: ₹{{ invoice.grand_total }}</h2>
+
+</div>
+
+<hr>
+
+<p>Reverse Charge: No (supported standard B2C scenario)</p>
+
+<p>For {{ invoice.seller_name }}</p>
+
+<p>Authorized Signatory: __________________</p>
+
+<button onclick="window.print()">
+PRINT / SAVE AS PDF
+</button>
+
+</div>
+
+</body>
+
+</html>

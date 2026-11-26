@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="account-box">
+
+    <h1>Edit Profile</h1>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ user_form.as_p }}
+        {{ profile_form.as_p }}
+
+        <button type="submit">SAVE PROFILE</button>
+
+    </form>
+
+</section>
+
+{% endblock %}

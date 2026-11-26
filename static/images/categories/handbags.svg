@@ -1,0 +1,21 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 240 240">
+
+<rect width="240" height="240"
+      fill="#F0E5DA"/>
+
+<circle cx="120" cy="120" r="106"
+        fill="#F7F1EB"/>
+
+<g fill="#DCC7B1"
+   stroke="#80654C"
+   stroke-width="3"
+   stroke-linejoin="round"
+   stroke-linecap="round">
+
+<rect x="50" y="95" width="140" height="115" rx="15"/><path d="M85 95 V70 Q120 20 155 70 V95"/><path d="M105 135 H135 V160 H105Z"/>
+
+</g>
+
+</svg>

@@ -1,0 +1,77 @@
+
+<div class="account-card order-timeline">
+
+<h2>Order Timeline</h2>
+
+{% for event in order.events.all %}
+
+<div class="timeline-event">
+
+    <span class="timeline-dot"></span>
+
+    <strong>{{ event.new_status|title }}</strong>
+
+    <p>{{ event.created_at|date:"d M Y, h:i A" }}</p>
+
+</div>
+
+{% empty %}
+
+<p>Current status: {{ order.get_status_display }}</p>
+
+{% endfor %}
+
+</div>
+
+<div class="account-card">
+
+<h2>Manage Order</h2>
+
+<a class="btn"
+   href="{% url 'orders:receipt' order.order_number %}">
+VIEW ORDER RECEIPT
+</a>
+
+{% if order.status == 'pending' or order.status == 'confirmed' %}
+
+<form method="post"
+      action="{% url 'orders:cancel' order.order_number %}">
+
+{% csrf_token %}
+
+<button class="danger-btn" type="submit">
+CANCEL ORDER
+</button>
+
+</form>
+
+{% endif %}
+
+{% if order.return_request %}
+
+<h3>Return Request</h3>
+
+<p>Status: {{ order.return_request.get_status_display }}</p>
+
+{% elif order.status == 'delivered' %}
+
+<form method="post"
+      action="{% url 'orders:return' order.order_number %}">
+
+{% csrf_token %}
+
+<h3>Request a Return</h3>
+
+<textarea name="reason"
+          maxlength="2000"
+          placeholder="Explain why you want to return the order"
+          required></textarea>
+
+<button type="submit">REQUEST RETURN</button>
+
+</form>
+
+{% endif %}
+
+</div>
+

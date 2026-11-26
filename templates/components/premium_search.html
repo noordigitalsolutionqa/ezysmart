@@ -1,0 +1,31 @@
+<form class="ezy-search"
+method="get"
+action="{% url 'discovery:search' %}">
+
+<div class="ezy-search-field">
+
+<input type="search"
+name="q"
+value="{{ request.GET.q|default:'' }}"
+placeholder="Search fashion, beauty and more..."
+aria-label="Search products">
+
+<button type="submit"
+class="ezy-icon-button"
+aria-label="Search">
+
+{% include 'components/icon.html' with name='search' %}
+
+</button>
+
+</div>
+
+<a class="ezy-filter-button"
+href="{% url 'discovery:search' %}"
+aria-label="Browse product filters">
+
+{% include 'components/icon.html' with name='filter' %}
+
+</a>
+
+</form>

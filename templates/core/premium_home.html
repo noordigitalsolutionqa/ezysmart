@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}EZY Smart Shop{% endblock %}
+
+{% block content %}
+
+<div class="ezy-container">
+
+{% include 'components/premium_search.html' %}
+
+{% include 'components/home_offer_banner.html' %}
+
+<section class="ezy-categories"
+aria-label="Product categories">
+
+<a href="{% url 'products:list' %}"
+class="ezy-category">
+
+<div class="ezy-category-icon">
+
+{% include 'components/icon.html' with name='grid' %}
+
+</div>
+
+<span>All</span>
+
+</a>
+
+{% for category in premium_categories %}
+
+<a href="{% url 'products:list' %}?category={{ category.slug|urlencode }}"
+class="ezy-category">
+
+<div class="ezy-category-icon">
+
+{% if category.image %}
+
+<img src="{{ category.image.url }}"
+alt="{{ category.name }}"
+loading="lazy">
+
+{% else %}
+
+{% include 'components/icon.html' with name='bag' %}
+
+{% endif %}
+
+</div>
+
+<span>{{ category.name }}</span>
+
+</a>
+
+{% endfor %}
+
+</section>
+
+{% if premium_featured %}
+
+<section class="ezy-section">
+
+<div class="ezy-section-heading">
+
+<h2>Featured Collection</h2>
+
+<a href="{% url 'products:list' %}">
+View All
+</a>
+
+</div>
+
+<div class="ezy-grid">
+
+{% for product in premium_featured %}
+
+{% include 'components/premium_product.html' %}
+
+{% endfor %}
+
+</div>
+
+</section>
+
+{% endif %}
+
+{% if premium_new_arrivals %}
+
+<section class="ezy-section">
+
+<div class="ezy-section-heading">
+
+<h2>Discover What's New</h2>
+
+<a href="{% url 'products:list' %}">
+View All
+</a>
+
+</div>
+
+<div class="ezy-grid">
+
+{% for product in premium_new_arrivals %}
+
+{% include 'components/premium_product.html' %}
+
+{% endfor %}
+
+</div>
+
+</section>
+
+{% endif %}
+
+<section class="ezy-section">
+
+<div class="ezy-section-heading">
+
+<h2>Explore Collection</h2>
+
+<a href="{% url 'products:list' %}">
+View All
+</a>
+
+</div>
+
+<div class="ezy-grid">
+
+{% for product in premium_products %}
+
+{% include 'components/premium_product.html' %}
+
+{% empty %}
+
+<p>Our collection is coming soon.</p>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+</div>
+
+{% endblock %}

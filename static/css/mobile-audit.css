@@ -1,0 +1,45 @@
+
+#ezy-ui-audit {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    max-width: 440px;
+    max-height: 65dvh;
+    overflow: auto;
+    margin: auto;
+    z-index: 99999;
+    padding: 18px;
+    background: #171717;
+    color: #FFFFFF;
+    border: 1px solid #B89B78;
+    border-radius: 12px;
+    box-shadow: 0 8px 35px #00000040;
+    font-family: system-ui,sans-serif;
+}
+
+#ezy-ui-audit h2 {
+    color: #FFFFFF;
+    font-size: 18px;
+    margin: 0 0 15px;
+}
+
+#ezy-ui-audit pre {
+    color: #F4EEE8;
+    white-space: pre-wrap;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+#ezy-ui-audit button {
+    min-height: 40px;
+    padding: 9px 12px;
+    margin: 4px;
+    border: 0;
+    border-radius: 6px;
+    background: #EADDD0;
+    color: #171717;
+    font-size: 12px;
+    cursor: pointer;
+}
+

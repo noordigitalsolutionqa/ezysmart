@@ -1,0 +1,74 @@
+<section class="ezy-detail-information">
+
+<a class="ezy-detail-category"
+href="{% url 'products:list' %}?category={{ product.category.slug|urlencode }}">
+
+{{ product.category.name }}
+
+</a>
+
+{% if product.brand %}
+
+<p class="ezy-detail-brand">
+{{ product.brand.name }}
+</p>
+
+{% endif %}
+
+<h1>{{ product.name }}</h1>
+
+{% if not product.variants.all %}
+
+<div class="ezy-detail-pricing">
+
+<strong>₹{{ product.price }}</strong>
+
+{% if product.mrp and product.mrp > product.price %}
+
+<del>₹{{ product.mrp }}</del>
+
+<span class="ezy-detail-discount">
+{{ product.discount_percentage }}% OFF
+</span>
+
+{% endif %}
+
+</div>
+
+{% if product.stock > 0 %}
+
+<p class="ezy-detail-stock">
+● In stock
+</p>
+
+{% else %}
+
+<p class="ezy-detail-stock unavailable">
+● Out of stock
+</p>
+
+{% endif %}
+
+{% else %}
+
+<p class="ezy-detail-stock">
+Select an available product option below.
+</p>
+
+{% endif %}
+
+{% if product.short_description %}
+
+<p class="ezy-detail-description">
+{{ product.short_description }}
+</p>
+
+{% endif %}
+
+<div class="ezy-detail-sku">
+
+Product code: {{ product.sku }}
+
+</div>
+
+</section>

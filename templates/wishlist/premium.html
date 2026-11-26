@@ -1,0 +1,295 @@
+{% extends 'base.html' %}
+{% load static fashion_images %}
+
+{% block title %}
+My Favourites | EZY Smart Shop
+{% endblock %}
+
+{% block content %}
+
+<div class="ezy-container luxe-wishlist-page">
+
+    <section class="luxe-wishlist-heading">
+
+        <span class="luxe-wishlist-eyebrow">
+            YOUR PERSONAL COLLECTION
+        </span>
+
+        <h1>My Favourites.</h1>
+
+        <p>
+            Save the styles you love.
+            Make them yours whenever you're ready.
+        </p>
+
+        <span class="luxe-wishlist-arabic"
+              lang="ar"
+              dir="rtl">
+            اختياراتك المفضلة
+        </span>
+
+    </section>
+
+    {% if favourites %}
+
+    <div class="luxe-wishlist-summary">
+
+        <div>
+
+            <strong>{{ wishlist_count }}</strong>
+
+            <span>Saved items</span>
+
+        </div>
+
+        <div>
+
+            <strong>{{ available_count }}</strong>
+
+            <span>Available now</span>
+
+        </div>
+
+        <a href="{% url 'products:list' %}">
+            Continue Shopping →
+        </a>
+
+    </div>
+
+    <div class="luxe-wishlist-grid">
+
+        {% for entry in favourites %}
+
+        {% with product=entry.product %}
+
+        {% fashion_image product as photo %}
+
+        <article class="luxe-saved-card">
+
+            <div class="luxe-saved-photo">
+
+                {% if entry.visible %}
+
+                <a href="{% url 'products:detail' product.slug %}">
+
+                    <img src="{{ photo }}"
+                         alt="{{ product.name }}"
+                         loading="lazy">
+
+                </a>
+
+                {% else %}
+
+                <img src="{{ photo }}"
+                     alt="{{ product.name }}"
+                     loading="lazy">
+
+                {% endif %}
+
+                <form method="post"
+                      action="{% url 'wishlist:remove' product.pk %}"
+                      class="luxe-remove-favourite">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            aria-label="Remove {{ product.name }} from favourites">
+
+                        {% include 'components/icon.html' with name='heart' %}
+
+                    </button>
+
+                </form>
+
+                {% if not entry.available %}
+
+                <span class="luxe-saved-badge">
+
+                    Unavailable
+
+                </span>
+
+                {% elif not entry.has_variants and product.discount_percentage > 0 %}
+
+                <span class="luxe-saved-badge">
+
+                    {{ product.discount_percentage }}% OFF
+
+                </span>
+
+                {% endif %}
+
+            </div>
+
+            <div class="luxe-saved-info">
+
+                <span class="luxe-saved-category">
+
+                    {{ product.category.name }}
+
+                </span>
+
+                {% if entry.visible %}
+
+                <a class="luxe-saved-name"
+                   href="{% url 'products:detail' product.slug %}">
+
+                    {{ product.name }}
+
+                </a>
+
+                {% else %}
+
+                <span class="luxe-saved-name">
+
+                    {{ product.name }}
+
+                </span>
+
+                {% endif %}
+
+                <div class="luxe-saved-price">
+
+                    {% if entry.has_variants %}
+
+                        {% if entry.available %}
+
+                        <small>From</small>
+
+                        <strong>
+                            ₹{{ entry.minimum_price }}
+                        </strong>
+
+                        {% else %}
+
+                        <span>Price unavailable</span>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <strong>₹{{ product.price }}</strong>
+
+                        {% if product.mrp > product.price %}
+
+                        <del>₹{{ product.mrp }}</del>
+
+                        {% endif %}
+
+                    {% endif %}
+
+                </div>
+
+                <span class="luxe-saved-stock
+                    {% if not entry.available %}
+                        unavailable
+                    {% endif %}">
+
+                    {% if entry.available %}
+
+                        In stock
+
+                    {% else %}
+
+                        Currently unavailable
+
+                    {% endif %}
+
+                </span>
+
+                {% if entry.available %}
+
+                    {% if entry.has_variants %}
+
+                    <a class="luxe-saved-action"
+                       href="{% url 'products:detail' product.slug %}">
+
+                        Choose Options
+
+                    </a>
+
+                    {% else %}
+
+                    <form method="post"
+                          action="{% url 'cart:add' product.pk %}">
+
+                        {% csrf_token %}
+
+                        <input type="hidden"
+                               name="quantity"
+                               value="1">
+
+                        <button type="submit"
+                                class="luxe-saved-action">
+
+                            {% include 'components/icon.html' with name='bag' %}
+
+                            Add to Bag
+
+                        </button>
+
+                    </form>
+
+                    {% endif %}
+
+                {% else %}
+
+                <button class="luxe-saved-action"
+                        type="button"
+                        disabled>
+
+                    Unavailable
+
+                </button>
+
+                {% endif %}
+
+            </div>
+
+        </article>
+
+        {% endwith %}
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <section class="luxe-wishlist-empty">
+
+        <div class="luxe-empty-heart">
+
+            {% include 'components/icon.html' with name='heart' %}
+
+        </div>
+
+        <span class="luxe-wishlist-eyebrow">
+
+            THE THINGS YOU LOVE
+
+        </span>
+
+        <h2>Your favourites start here.</h2>
+
+        <p>
+
+            Discover beautiful fashion and save
+            your favourite pieces in one place.
+
+        </p>
+
+        <a href="{% url 'products:list' %}"
+           class="luxe-empty-button">
+
+            Discover Collection →
+
+        </a>
+
+    </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

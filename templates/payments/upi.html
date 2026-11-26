@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Secure Payment | Ezy Smart Shop{% endblock %}
+
+{% block content %}
+
+<section class="account-box payment-box">
+
+<div class="eyebrow">Secure Payment</div>
+
+<h1>Pay with UPI</h1>
+
+<p>Order: {{ order.order_number }}</p>
+
+<h2 class="payment-amount">₹{{ order.total }}</h2>
+
+<img class="upi-qr"
+     src="{% url 'payments:qr' order.order_number %}"
+     alt="UPI payment QR code">
+
+<p>Scan using any compatible UPI application.</p>
+
+<p>Merchant: {{ merchant.merchant_name }}</p>
+
+<p>UPI ID: {{ merchant.upi_id }}</p>
+
+<a class="btn" href="{{ upi_uri }}">
+OPEN UPI APP
+</a>
+
+<hr>
+
+<h3>Already Paid?</h3>
+
+<p>Submit your transaction reference after completing the payment.</p>
+
+<form method="post"
+      action="{% url 'payments:submit' order.order_number %}">
+
+    {% csrf_token %}
+
+    <label>UPI Transaction Reference / UTR</label>
+
+    <input type="text"
+           name="reference"
+           minlength="6"
+           maxlength="35"
+           required>
+
+    <button type="submit">
+        SUBMIT PAYMENT REFERENCE
+    </button>
+
+</form>
+
+{% for payment in transactions %}
+
+<div class="account-card">
+
+<p>Reference: {{ payment.reference }}</p>
+
+<p>Status: {{ payment.get_status_display }}</p>
+
+</div>
+
+{% endfor %}
+
+<p class="payment-notice">
+Payment will be confirmed only after verification of the actual bank credit.
+</p>
+
+<a href="{% url 'orders:detail' order.order_number %}">
+View Order
+</a>
+
+</section>
+
+{% endblock %}

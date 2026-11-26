@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+{{ policy.title }} | Ezy Smart Shop
+{% endblock %}
+
+{% block content %}
+
+
+
+<div class="ezy-container legal-page">
+
+    <nav class="legal-breadcrumb">
+
+        <a href="/">Home</a>
+        <span>/</span>
+
+        <a href="{% url 'legal:directory' %}">
+            Help & Information
+        </a>
+
+    </nav>
+
+    <header class="legal-hero">
+
+        <span>EZY SMART SHOP</span>
+
+        <h1>{{ policy.title }}</h1>
+
+        <p>{{ policy.subtitle }}</p>
+
+    </header>
+
+    {% if policy_draft %}
+
+    <aside class="legal-draft">
+
+        <strong>Draft policy — pending approval</strong>
+
+        <p>
+            Business details and policy conditions
+            are being finalized. This draft is not
+            the approved commercial policy.
+        </p>
+
+    </aside>
+
+    {% endif %}
+
+    {% if business.effective_date %}
+
+    <p class="legal-date">
+        Effective date: {{ business.effective_date }}
+    </p>
+
+    {% endif %}
+
+    <article class="legal-article">
+
+        {% for heading, paragraph in policy.sections %}
+
+        <section>
+
+            <h2>{{ heading }}</h2>
+
+            <p>{{ paragraph }}</p>
+
+        </section>
+
+        {% endfor %}
+
+        {% if policy_slug == "shipping-policy" %}
+
+            {% if business.dispatch_days %}
+
+            <section>
+
+                <h2>Dispatch Time</h2>
+
+                <p>{{ business.dispatch_days }}</p>
+
+            </section>
+
+            {% endif %}
+
+        {% endif %}
+
+        {% if policy_slug == "return-refund-policy" %}
+
+            {% if business.return_days %}
+
+            <section>
+
+                <h2>Return Request Period</h2>
+
+                <p>{{ business.return_days }}</p>
+
+            </section>
+
+            {% endif %}
+
+            {% if business.refund_days %}
+
+            <section>
+
+                <h2>Refund Processing Period</h2>
+
+                <p>{{ business.refund_days }}</p>
+
+            </section>
+
+            {% endif %}
+
+        {% endif %}
+
+        <section class="legal-business">
+
+            <h2>Business Information</h2>
+
+            <p>
+                {{ business.store_name }}
+            </p>
+
+            {% if business.legal_name %}
+            <p>{{ business.legal_name }}</p>
+            {% endif %}
+
+            {% if business.business_address %}
+            <p>{{ business.business_address|linebreaksbr }}</p>
+            {% endif %}
+
+            {% if business.support_email %}
+            <p>Email: {{ business.support_email }}</p>
+            {% endif %}
+
+            {% if business.support_phone %}
+            <p>Phone: {{ business.support_phone }}</p>
+            {% endif %}
+
+            {% if business.support_hours %}
+            <p>Support hours: {{ business.support_hours }}</p>
+            {% endif %}
+
+            {% if business.gstin %}
+            <p>GSTIN: {{ business.gstin }}</p>
+            {% endif %}
+
+            {% if policy_slug == "grievance-redressal" %}
+
+                {% if business.grievance_officer %}
+                <p>
+                    Grievance officer:
+                    {{ business.grievance_officer }}
+                </p>
+                {% endif %}
+
+                {% if business.grievance_email %}
+                <p>{{ business.grievance_email }}</p>
+                {% endif %}
+
+                {% if business.grievance_phone %}
+                <p>{{ business.grievance_phone }}</p>
+                {% endif %}
+
+            {% endif %}
+
+        </section>
+
+    </article>
+
+    <a class="legal-back"
+       href="{% url 'legal:directory' %}">
+
+        All Help & Information
+
+    </a>
+
+</div>
+
+{% endblock %}

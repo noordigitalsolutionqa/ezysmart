@@ -1,0 +1,156 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Inventory Management{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+<div>
+<div class="eyebrow">PROCUREMENT & INVENTORY</div>
+<h1>Inventory Management</h1>
+<p>Manage stock, suppliers and purchase expenses.</p>
+</div>
+</div>
+
+<div class="stats-grid">
+
+<div class="stat-card featured-stat">
+<small>INVENTORY COST</small>
+<h2>₹{{ inventory_cost|floatformat:2 }}</h2>
+<p>Estimated current stock cost</p>
+</div>
+
+<div class="stat-card">
+<small>RETAIL STOCK VALUE</small>
+<h2>₹{{ retail_value|floatformat:2 }}</h2>
+</div>
+
+<div class="stat-card">
+<small>POTENTIAL GROSS MARGIN</small>
+<h2>₹{{ potential_profit|floatformat:2 }}</h2>
+<p>Before expenses and taxes</p>
+</div>
+
+<div class="stat-card">
+<small>TOTAL STOCK UNITS</small>
+<h2>{{ stock_units }}</h2>
+</div>
+
+<div class="stat-card">
+<small>ACTIVE SUPPLIERS</small>
+<h2>{{ supplier_count }}</h2>
+</div>
+
+<div class="stat-card">
+<small>PURCHASE VALUE</small>
+<h2>₹{{ purchase_total|floatformat:2 }}</h2>
+</div>
+
+<div class="stat-card">
+<small>SUPPLIER BALANCE DUE</small>
+<h2>₹{{ supplier_due|floatformat:2 }}</h2>
+</div>
+
+<div class="stat-card">
+<small>AWAITING STOCK RECEIPT</small>
+<h2>{{ pending_purchases }}</h2>
+</div>
+
+</div>
+
+<section class="panel" style="margin-top:20px">
+
+<h2>Inventory Operations</h2>
+
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+
+<a class="button"
+href="{% url 'admin:procurement_supplier_changelist' %}">
+Manage Suppliers
+</a>
+
+<a class="button"
+href="{% url 'admin:procurement_purchaseorder_add' %}">
+New Purchase Order
+</a>
+
+<a class="button"
+href="{% url 'admin:procurement_purchaseorder_changelist' %}">
+Purchase Orders
+</a>
+
+<a class="button"
+href="{% url 'admin:inventory_stockadjustment_changelist' %}">
+Stock Adjustments
+</a>
+
+<a class="button"
+href="{% url 'admin:inventory_stockmovement_changelist' %}">
+Stock Ledger
+</a>
+
+<a class="button"
+href="{% url 'admin:procurement_supplierpayment_changelist' %}">
+Supplier Payments
+</a>
+
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>Recent Purchase Orders</h2>
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+<tr>
+<th>Purchase</th>
+<th>Supplier</th>
+<th>Total</th>
+<th>Paid</th>
+<th>Balance</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for purchase in recent_purchases %}
+
+<tr>
+
+<td>
+<a href="{% url 'admin:procurement_purchaseorder_change' purchase.pk %}">
+{{ purchase.number }}
+</a>
+</td>
+
+<td>{{ purchase.supplier.name }}</td>
+<td>₹{{ purchase.total }}</td>
+<td>₹{{ purchase.amount_paid }}</td>
+<td>₹{{ purchase.balance_due }}</td>
+<td>{{ purchase.get_status_display }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="6">No purchase orders available.</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+{% endblock %}

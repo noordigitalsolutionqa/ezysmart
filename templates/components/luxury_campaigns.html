@@ -1,0 +1,128 @@
+{% if luxury_campaigns %}
+
+<section class="ezy-campaign"
+         aria-label="Fashion collections">
+
+    <div class="ezy-campaign-track"
+         id="ezy-campaign-track"
+         tabindex="0">
+
+        {% for campaign in luxury_campaigns %}
+
+        <article class="ezy-campaign-slide
+                        campaign-{{ campaign.theme }}
+                        {% if campaign.image_url %}has-photo{% endif %}">
+
+            {% if campaign.image_url %}
+
+            <img class="ezy-campaign-photo"
+                 src="{{ campaign.image_url }}"
+                 alt="{{ campaign.title }}"
+                 {% if forloop.first %}
+                 fetchpriority="high"
+                 {% else %}
+                 loading="lazy"
+                 {% endif %}>
+
+            {% endif %}
+
+            <div class="ezy-campaign-copy">
+
+                <span class="ezy-campaign-label">
+                    {{ campaign.label }}
+                </span>
+
+                <h2>{{ campaign.title }}</h2>
+
+                <p>{{ campaign.description }}</p>
+
+                {% if campaign.arabic %}
+
+                <span class="ezy-campaign-arabic"
+                      lang="ar"
+                      dir="rtl">
+
+                    {{ campaign.arabic }}
+
+                </span>
+
+                {% endif %}
+
+                <a class="ezy-campaign-button"
+                   href="{{ campaign.url }}">
+
+                    {{ campaign.button }}
+
+                    <span aria-hidden="true">→</span>
+
+                </a>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="ezy-campaign-controls"
+         id="ezy-campaign-controls">
+    </div>
+
+</section>
+
+{% endif %}
+
+
+{% if luxury_campaign_offers %}
+
+<section class="ezy-campaign-offers">
+
+    <div class="ezy-section-heading">
+
+        <h2>The Offer Edit</h2>
+
+        <a href="{% url 'products:list' %}">
+            Explore
+        </a>
+
+    </div>
+
+    <div class="ezy-campaign-offer-track">
+
+        {% for offer in luxury_campaign_offers %}
+
+        <a class="ezy-campaign-offer"
+           href="{% url 'products:detail' offer.product.slug %}">
+
+            <img src="{{ offer.product.image.url }}"
+                 alt="{{ offer.product.name }}"
+                 loading="lazy">
+
+            <div>
+
+                <span class="ezy-campaign-discount">
+
+                    {{ offer.discount }}% OFF
+
+                </span>
+
+                <strong>
+                    {{ offer.product.name }}
+                </strong>
+
+                <span>
+                    ₹{{ offer.product.price }}
+                </span>
+
+            </div>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}

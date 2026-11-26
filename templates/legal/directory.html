@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Help & Information | Ezy Smart Shop
+{% endblock %}
+
+{% block content %}
+
+
+
+<div class="ezy-container legal-page">
+
+    <header class="legal-hero">
+
+        <span>CUSTOMER CARE</span>
+
+        <h1>Help & Information</h1>
+
+        <p lang="ar" dir="rtl">نحن هنا لمساعدتك</p>
+
+        <p>
+            Everything you need to know about
+            shopping with Ezy Smart Shop.
+        </p>
+
+    </header>
+
+    <div class="legal-directory">
+
+        {% for slug, policy in policies.items %}
+
+        <a href="{% url 'legal:'|add:slug %}">
+
+            <strong>{{ policy.title }}</strong>
+
+            <small>{{ policy.subtitle }}</small>
+
+            <span aria-hidden="true">→</span>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

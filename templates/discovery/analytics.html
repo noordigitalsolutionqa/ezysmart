@@ -1,0 +1,97 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Search Analytics{% endblock %}
+
+{% block content %}
+
+<h1>Search Intelligence</h1>
+
+<p>Understand what your customers are looking for.</p>
+
+<div style="display:flex;gap:25px;flex-wrap:wrap">
+
+<div>
+
+<h3>Total Recorded Searches</h3>
+
+<h1>{{ total_searches }}</h1>
+
+</div>
+
+<div>
+
+<h3>Zero Result Searches</h3>
+
+<h1>{{ zero_results }}</h1>
+
+</div>
+
+</div>
+
+<h2>Popular Search Keywords</h2>
+
+<table style="width:100%">
+
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Searches</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for item in popular %}
+
+<tr>
+<td>{{ item.query }}</td>
+<td>{{ item.total }}</td>
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="2">No search data yet.</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<h2>Unfulfilled Product Demand</h2>
+
+<p>These searches returned no matching products.</p>
+
+<table style="width:100%">
+
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Searches</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for item in missing %}
+
+<tr>
+<td>{{ item.query }}</td>
+<td>{{ item.total }}</td>
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="2">No zero-result searches recorded.</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

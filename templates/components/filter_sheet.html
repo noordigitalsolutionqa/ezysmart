@@ -1,0 +1,112 @@
+<dialog id="ezy-filter-sheet"
+class="ezy-filter-sheet">
+
+<div class="ezy-sheet-handle"></div>
+
+<div class="ezy-sheet-heading">
+
+<h2>Filter Products</h2>
+
+<button type="button"
+class="ezy-icon-button"
+data-close-filters
+aria-label="Close filters">
+
+✕
+
+</button>
+
+</div>
+
+<form method="get"
+action="{% url 'discovery:search' %}"
+class="ezy-form">
+
+<input type="hidden"
+name="q"
+value="{{ request.GET.q|default:'' }}">
+
+<div class="ezy-filter-group">
+
+<h3>Price Range</h3>
+
+<div class="ezy-price-range">
+
+<label>
+Minimum ₹
+
+<input type="number"
+name="min_price"
+min="0"
+value="{{ request.GET.min_price }}"
+placeholder="0">
+
+</label>
+
+<label>
+Maximum ₹
+
+<input type="number"
+name="max_price"
+min="0"
+value="{{ request.GET.max_price }}"
+placeholder="5000">
+
+</label>
+
+</div>
+
+</div>
+
+<div class="ezy-filter-group">
+
+<h3>Availability</h3>
+
+<label class="ezy-checkbox">
+
+<input type="checkbox"
+name="stock"
+value="1"
+{% if request.GET.stock == '1' %}checked{% endif %}>
+
+In-stock products only
+
+</label>
+
+</div>
+
+<div class="ezy-filter-group">
+
+<h3>Customer Rating</h3>
+
+<select name="rating">
+
+<option value="">All ratings</option>
+<option value="5">5 stars</option>
+<option value="4">4 stars and above</option>
+<option value="3">3 stars and above</option>
+
+</select>
+
+</div>
+
+<div class="ezy-sheet-actions">
+
+<a href="{% url 'products:list' %}"
+class="ezy-outline-button">
+
+Reset
+
+</a>
+
+<button type="submit" class="ezy-button">
+
+Show Products
+
+</button>
+
+</div>
+
+</form>
+
+</dialog>

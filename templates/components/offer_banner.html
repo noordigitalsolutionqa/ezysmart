@@ -1,0 +1,42 @@
+{% if offer_product %}
+<section class="ezy-offer-banner">
+
+    <div class="ezy-offer-content">
+
+        <span class="ezy-offer-label">
+            EZY SMART SHOP
+        </span>
+
+        <h2>Style Meets Savings</h2>
+
+        <div class="ezy-offer-discount">
+            {{ offer_product.discount_percentage }}% OFF
+        </div>
+
+        <p>{{ offer_product.name }}</p>
+
+        <div class="ezy-offer-pricing">
+
+            <strong>₹{{ offer_product.price }}</strong>
+
+            <del>₹{{ offer_product.mrp }}</del>
+
+        </div>
+
+        <a class="ezy-offer-button"
+           href="{% url 'products:detail' offer_product.slug %}">
+            Shop Now →
+        </a>
+
+    </div>
+
+    <div class="ezy-offer-photo">
+
+        <img src="{{ offer_product.image.url }}"
+             alt="{{ offer_product.name }}"
+             fetchpriority="high">
+
+    </div>
+
+</section>
+{% endif %}

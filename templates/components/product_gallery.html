@@ -1,0 +1,78 @@
+<section class="ezy-gallery"
+aria-label="Product photographs">
+
+<div class="ezy-gallery-main">
+
+{% if product.image %}
+
+<button type="button"
+class="ezy-gallery-slide"
+data-image-preview="{{ product.image.url }}"
+aria-label="Enlarge product photograph">
+
+<img src="{{ product.image.url }}"
+alt="{{ product.name }}"
+fetchpriority="high">
+
+</button>
+
+{% endif %}
+
+{% for photo in product.images.all %}
+
+{% if photo.image %}
+
+<button type="button"
+class="ezy-gallery-slide"
+data-image-preview="{{ photo.image.url }}"
+aria-label="Enlarge product photograph">
+
+<img src="{{ photo.image.url }}"
+alt="{{ photo.alt_text|default:product.name }}"
+loading="lazy">
+
+</button>
+
+{% endif %}
+
+{% endfor %}
+
+{% if not product.image and not product.images.all %}
+
+<div class="ezy-gallery-placeholder">
+
+EZY SMART SHOP
+
+</div>
+
+{% endif %}
+
+</div>
+
+{% if product.image or product.images.all %}
+
+<p class="ezy-gallery-hint">
+Swipe to explore · Tap to enlarge
+</p>
+
+{% endif %}
+
+<dialog id="ezy-image-viewer"
+class="ezy-image-viewer"
+aria-label="Enlarged product photograph">
+
+<button type="button"
+class="ezy-viewer-close"
+data-close-image
+aria-label="Close photograph">
+
+✕
+
+</button>
+
+<img id="ezy-preview-image"
+alt="{{ product.name }}">
+
+</dialog>
+
+</section>

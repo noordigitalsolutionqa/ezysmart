@@ -1,0 +1,291 @@
+:root {
+    --primary: #E83E73;
+    --primary-dark: #C92D58;
+    --background: #FAF8F9;
+    --surface: #FFFFFF;
+    --text: #211E1C;
+    --muted: #777777;
+    --border: #EEE8EC;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+.ezy-container {
+    max-width: 1280px;
+    margin-inline: auto;
+}
+
+.ezy-header {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border);
+    box-shadow: none;
+}
+
+.ezy-header-inner {
+    min-height: 64px;
+}
+
+.ezy-icon-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+}
+
+.ezy-search {
+    margin-block: 12px;
+}
+
+.ezy-search-field {
+    min-height: 46px;
+    border-radius: 14px;
+    background: white;
+}
+
+.ezy-filter-button {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+}
+
+.ezy-section {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.ezy-section-heading {
+    margin-bottom: 14px;
+}
+
+.ezy-section-heading h2 {
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.ezy-grid {
+    gap: 12px;
+}
+
+.ezy-product-card {
+    background: white;
+    border: 1px solid #EEE8EC;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ezy-product-photo {
+    display: block;
+    position: relative;
+    aspect-ratio: 4 / 5;
+    height: auto;
+    min-height: 0;
+    background: #F4EFF1;
+    overflow: hidden;
+}
+
+.ezy-product-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ezy-product-photo img.ezy-fallback-image {
+    object-fit: contain;
+}
+
+.ezy-product-info {
+    padding: 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.ezy-product-name {
+    font-size: 13px;
+    line-height: 1.45;
+    font-weight: 650;
+    min-height: 38px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.ezy-product-price {
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.ezy-product-mrp {
+    font-size: 11px;
+    color: #888888;
+}
+
+.ezy-product-bottom {
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.ezy-product-badge {
+    font-size: 10px;
+    border-radius: 7px;
+    padding: 5px 7px;
+}
+
+.ezy-wishlist-button {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.94);
+}
+
+.ezy-quick-add {
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
+}
+
+.ezy-stock {
+    font-size: 11px;
+}
+
+.ezy-categories {
+    gap: 12px;
+}
+
+.ezy-category {
+    flex: 0 0 76px;
+    text-align: center;
+    font-size: 11px;
+}
+
+.ezy-category-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    box-shadow: none;
+    background: #FFE4EC;
+}
+
+.ezy-category-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.ezy-bottom-nav {
+    background: white;
+    border-top: 1px solid #EEE8EC;
+}
+
+@media (max-width: 767px) {
+
+    .ezy-container {
+        padding-inline: 12px;
+    }
+
+    .ezy-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .ezy-section-heading h2 {
+        font-size: 19px;
+    }
+
+    .ezy-product-info {
+        padding: 9px;
+    }
+
+    .ezy-header-inner {
+        min-height: 60px;
+    }
+
+    .ezy-hero {
+        min-height: 190px;
+        border-radius: 16px;
+    }
+
+    .ezy-bottom-nav {
+        min-height: 64px;
+    }
+}
+
+/* EZY Mobile Refinement */
+
+@media (max-width: 767px) {
+
+    .ezy-header-inner {
+        min-height: 56px;
+    }
+
+    .ezy-brand {
+        font-size: 18px;
+    }
+
+    .ezy-search {
+        margin: 10px 0;
+    }
+
+    .ezy-search-field {
+        min-height: 44px;
+    }
+
+    .ezy-search input {
+        font-size: 14px;
+        min-width: 0;
+    }
+
+    .ezy-hero {
+        min-height: 180px;
+        padding: 20px;
+    }
+
+    .ezy-hero h1,
+    .ezy-hero h2 {
+        font-size: 26px;
+        line-height: 1.15;
+    }
+
+    .ezy-hero p {
+        font-size: 13px;
+    }
+
+    .ezy-category {
+        flex: 0 0 68px;
+    }
+
+    .ezy-category-icon {
+        width: 58px;
+        height: 58px;
+    }
+
+    .ezy-category span {
+        font-size: 10px;
+        line-height: 1.3;
+    }
+
+    .ezy-section {
+        margin-block: 18px;
+    }
+
+    .ezy-nav-item {
+        font-size: 10px;
+    }
+
+    .ezy-nav-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+}

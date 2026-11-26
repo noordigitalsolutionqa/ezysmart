@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders | Ezy Smart Shop{% endblock %}
+
+{% block content %}
+<div class="luxe-orders-page">
+{% include 'components/order_history_intro.html' %}
+
+
+<section class="container">
+
+<h1 class="section-title">My Orders</h1>
+
+{% for order in orders %}
+
+<div class="account-card order-card">
+
+<h3>{{ order.order_number }}</h3>
+
+<p>{{ order.created_at|date:"d M Y, h:i A" }}</p>
+
+<span class="status-label">
+{{ order.get_status_display }}
+</span>
+
+<p>Total: ₹{{ order.total }}</p>
+
+<p>Payment: {{ order.get_payment_status_display }}</p>
+
+<a class="btn"
+   href="{% url 'orders:detail' order.order_number %}">
+VIEW DETAILS
+</a>
+
+</div>
+
+{% empty %}
+
+<div class="empty-state">
+
+<h2>No orders yet</h2>
+
+<a class="btn" href="{% url 'products:list' %}">
+START SHOPPING
+</a>
+
+</div>
+
+{% endfor %}
+
+</section>
+
+
+</div>
+{% endblock %}

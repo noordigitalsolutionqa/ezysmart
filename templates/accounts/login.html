@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign In | Ezy Smart Shop{% endblock %}
+
+{% block content %}
+
+<section class="account-box">
+
+    <div class="eyebrow">Welcome Back</div>
+
+    <h1>Sign In</h1>
+
+    <p>Your style. Your favourites. Your account.</p>
+
+    <form method="post">
+
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        {% if next %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        <button type="submit">SIGN IN</button>
+
+    </form>
+
+    <p>New to Ezy Smart Shop?
+        <a href="{% url 'accounts:register' %}">
+            Create Account
+        </a>
+    </p>
+
+</section>
+
+{% endblock %}

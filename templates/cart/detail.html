@@ -1,0 +1,402 @@
+{% extends 'base.html' %}
+{% load static fashion_images %}
+
+{% block title %}
+Shopping Bag | EZY Smart Shop
+{% endblock %}
+
+{% block content %}
+
+<div class="ezy-container luxe-bag">
+
+    <header class="luxe-bag-heading">
+
+        <span class="luxe-bag-eyebrow">
+            YOUR STYLE SELECTION
+        </span>
+
+        <h1>Shopping Bag.</h1>
+
+        <p>
+            Beautiful choices, made by you.
+        </p>
+
+        <span lang="ar" dir="rtl">
+            اختياراتك الأنيقة
+        </span>
+
+    </header>
+
+    {% if items %}
+
+    <div class="luxe-bag-layout">
+
+        <section class="luxe-bag-products">
+
+            <div class="luxe-bag-section-heading">
+
+                <h2>
+                    Your Items ({{ item_count }})
+                </h2>
+
+                <a href="{% url 'products:list' %}">
+                    Continue Shopping
+                </a>
+
+            </div>
+
+            {% for item in items %}
+
+            {% fashion_image item.product as photo %}
+
+            <article class="luxe-bag-item">
+
+                <a class="luxe-bag-photo"
+                   href="{% url 'products:detail' item.product.slug %}">
+
+                    <img src="{{ photo }}"
+                         alt="{{ item.product.name }}"
+                         loading="lazy">
+
+                </a>
+
+                <div class="luxe-bag-item-info">
+
+                    <span class="luxe-bag-category">
+                        {{ item.product.category.name }}
+                    </span>
+
+                    <a class="luxe-bag-name"
+                       href="{% url 'products:detail' item.product.slug %}">
+
+                        {{ item.product.name }}
+
+                    </a>
+
+                    {% if item.variant %}
+
+                    <div class="luxe-bag-options">
+
+                        {% if item.variant.size %}
+
+                        <span>
+                            Size: {{ item.variant.size }}
+                        </span>
+
+                        {% endif %}
+
+                        {% if item.variant.color %}
+
+                        <span>
+                            Colour: {{ item.variant.color }}
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% endif %}
+
+                    <div class="luxe-bag-price">
+
+                        <strong>₹{{ item.price }}</strong>
+
+                        {% if not item.variant and item.product.mrp > item.price %}
+
+                        <del>
+                            ₹{{ item.product.mrp }}
+                        </del>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% if item.available %}
+
+                    <span class="luxe-bag-stock">
+                        In stock
+                    </span>
+
+                    {% else %}
+
+                    <span class="luxe-bag-stock unavailable">
+
+                        {% if item.stock > 0 %}
+                            Only {{ item.stock }} available
+                        {% else %}
+                            Currently out of stock
+                        {% endif %}
+
+                    </span>
+
+                    {% endif %}
+
+                    <div class="luxe-bag-item-actions">
+
+                        {% if item.stock > 0 %}
+
+                        <form method="post"
+                              class="luxe-bag-quantity-form"
+                              action="{% url 'cart:update' item.key %}">
+
+                            {% csrf_token %}
+
+                            <div class="luxe-bag-quantity">
+
+                                <button type="button"
+                                        data-bag-minus
+                                        aria-label="Decrease quantity">
+
+                                    −
+
+                                </button>
+
+                                <input type="number"
+                                       name="quantity"
+                                       value="{{ item.quantity }}"
+                                       min="1"
+                                       max="{{ item.stock }}"
+                                       aria-label="Product quantity"
+                                       required>
+
+                                <button type="button"
+                                        data-bag-plus
+                                        aria-label="Increase quantity">
+
+                                    +
+
+                                </button>
+
+                            </div>
+
+                            <button type="submit"
+                                    class="luxe-bag-update">
+
+                                Update
+
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+                        <form method="post"
+                              action="{% url 'cart:remove' item.key %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="luxe-bag-remove">
+
+                                Remove
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <div class="luxe-bag-item-total">
+
+                        <span>Item total</span>
+
+                        <strong>₹{{ item.total }}</strong>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </section>
+
+        <aside class="luxe-bag-sidebar">
+
+            <section class="luxe-bag-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="luxe-bag-summary-row">
+
+                    <span>Items</span>
+
+                    <strong>{{ item_count }}</strong>
+
+                </div>
+
+                <div class="luxe-bag-summary-row">
+
+                    <span>Subtotal</span>
+
+                    <strong>₹{{ subtotal }}</strong>
+
+                </div>
+
+                {% if savings > 0 %}
+
+                <div class="luxe-bag-summary-row savings">
+
+                    <span>Product savings</span>
+
+                    <strong>₹{{ savings }}</strong>
+
+                </div>
+
+                {% endif %}
+
+                <div class="luxe-bag-summary-row">
+
+                    <span>Delivery</span>
+
+                    <small>At checkout</small>
+
+                </div>
+
+                <div class="luxe-bag-grand-total">
+
+                    <span>Bag Total</span>
+
+                    <strong>₹{{ subtotal }}</strong>
+
+                </div>
+
+                <p class="luxe-bag-summary-note">
+
+                    Delivery charges and eligible promotional
+                    discounts will be calculated at checkout.
+
+                </p>
+
+                {% if savings > 0 %}
+
+                <div class="luxe-bag-saving-banner">
+
+                    You are saving ₹{{ savings }}
+                    on these products.
+
+                </div>
+
+                {% endif %}
+
+                <a class="luxe-bag-checkout"
+                   href="{% url 'orders:checkout' %}">
+
+                    Proceed to Checkout →
+
+                </a>
+
+                <a class="luxe-bag-continue"
+                   href="{% url 'products:list' %}">
+
+                    Continue Shopping
+
+                </a>
+
+            </section>
+
+            <section class="luxe-bag-benefits">
+
+                <div>
+
+                    <strong>Payment Options</strong>
+
+                    <span>
+                        Available methods shown at checkout.
+                    </span>
+
+                </div>
+
+                <div>
+
+                    <strong>Delivery Information</strong>
+
+                    <span>
+                        Based on your delivery address.
+                    </span>
+
+                </div>
+
+                <div>
+
+                    <strong>Order Management</strong>
+
+                    <span>
+                        Track purchases through your account.
+                    </span>
+
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+    <div class="luxe-bag-sticky">
+
+        <div>
+
+            <small>Bag Total</small>
+
+            <strong>₹{{ subtotal }}</strong>
+
+        </div>
+
+        <a href="{% url 'orders:checkout' %}">
+
+            Checkout →
+
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <section class="luxe-bag-empty">
+
+        <div class="luxe-bag-empty-icon">
+
+            {% include 'components/icon.html' with name='bag' %}
+
+        </div>
+
+        <span class="luxe-bag-eyebrow">
+            SOMETHING BEAUTIFUL AWAITS
+        </span>
+
+        <h2>Your bag is waiting.</h2>
+
+        <p>
+
+            Discover your favourite styles and
+            start building your perfect collection.
+
+        </p>
+
+        <a href="{% url 'products:list' %}"
+           class="luxe-bag-checkout">
+
+            Explore Collection →
+
+        </a>
+
+        {% if request.user.is_authenticated %}
+
+        <a class="luxe-bag-continue"
+           href="{% url 'wishlist:detail' %}">
+
+            View My Favourites
+
+        </a>
+
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

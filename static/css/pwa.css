@@ -1,0 +1,120 @@
+
+#ezy-install-banner{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    max-width:850px;
+    margin:15px auto;
+    padding:15px;
+    background:#FAF7F3;
+    border:1px solid #E8DED8;
+    border-radius:12px;
+}
+
+#ezy-install-banner[hidden],
+#ezy-network-status[hidden],
+#ezy-update-banner[hidden]{
+    display:none;
+}
+
+#ezy-install-banner img{
+    width:48px;
+    height:48px;
+    border-radius:10px;
+}
+
+.ezy-install-info{
+    flex:1;
+}
+
+.ezy-install-info strong{
+    display:block;
+    font-size:14px;
+    color:#211E1C;
+}
+
+.ezy-install-info small{
+    display:block;
+    margin-top:5px;
+    color:#777;
+    font-size:11px;
+}
+
+#ezy-install-button,
+#ezy-update-button,
+#ezy-ios-close{
+    background:#A87561;
+    color:white;
+    border:0;
+    border-radius:6px;
+    padding:11px 15px;
+    cursor:pointer;
+    font-size:12px;
+}
+
+#ezy-install-dismiss{
+    background:none;
+    border:0;
+    color:#777;
+    font-size:23px;
+    cursor:pointer;
+}
+
+#ezy-network-status{
+    background:#854D0E;
+    color:white;
+    padding:10px;
+    text-align:center;
+    font-size:13px;
+}
+
+#ezy-update-banner{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
+    padding:12px;
+    background:#211E1C;
+    color:white;
+    font-size:13px;
+}
+
+#ezy-ios-install{
+    max-width:350px;
+    width:90%;
+    padding:25px;
+    border:0;
+    border-radius:15px;
+    color:#211E1C;
+}
+
+#ezy-ios-install::backdrop{
+    background:#0008;
+}
+
+@media(display-mode:standalone){
+
+    #ezy-install-banner{
+        display:none;
+    }
+
+    body{
+        padding-bottom:env(safe-area-inset-bottom);
+    }
+
+}
+
+@media(max-width:600px){
+
+    #ezy-install-banner{
+        margin:10px;
+        padding:12px;
+        gap:8px;
+    }
+
+    #ezy-install-button{
+        padding:10px;
+    }
+
+}
+

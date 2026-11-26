@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}My Account | Ezy Smart Shop{% endblock %}
+
+{% block content %}
+
+<section class="container">
+
+    <div class="eyebrow">My Account</div>
+
+    <h1 class="section-title">
+        Welcome, {{ user.first_name|default:user.username }}
+    </h1>
+
+    
+<a class="btn" href="{% url 'orders:history' %}">
+MY ORDERS
+</a>
+<div class="account-grid">
+
+        <div class="account-card">
+
+            <h2>Personal Information</h2>
+
+            <p>{{ user.get_full_name }}</p>
+            <p>{{ user.email }}</p>
+            <p>{{ profile.phone }}</p>
+
+            <a class="btn"
+               href="{% url 'accounts:profile' %}">
+               EDIT PROFILE
+            </a>
+
+        </div>
+
+        <div class="account-card">
+
+            <h2>Account Security</h2>
+
+            <p>Manage your account password.</p>
+
+            <a class="btn"
+               href="{% url 'accounts:password_change' %}">
+                CHANGE PASSWORD
+            </a>
+
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Delivery Addresses</h2>
+
+    <a class="btn"
+       href="{% url 'accounts:address_add' %}">
+        + ADD NEW ADDRESS
+    </a>
+
+    <div class="account-grid address-grid">
+
+        {% for address in addresses %}
+
+        <div class="account-card">
+
+            {% if address.is_default %}
+            <p class="stock">Default Address</p>
+            {% endif %}
+
+            <h3>{{ address.get_address_type_display }}</h3>
+
+            <strong>{{ address.full_name }}</strong>
+
+            <p>
+                {{ address.address_line1 }}<br>
+                {{ address.address_line2 }}<br>
+                {{ address.city }}, {{ address.district }}<br>
+                {{ address.state }} - {{ address.pincode }}<br>
+                {{ address.country }}
+            </p>
+
+            <p>Mobile: {{ address.phone }}</p>
+
+            <a href="{% url 'accounts:address_edit' address.pk %}">
+                Edit Address
+            </a>
+
+            <form method="post"
+                  action="{% url 'accounts:address_delete' address.pk %}">
+
+                {% csrf_token %}
+                <button type="submit">REMOVE</button>
+
+            </form>
+
+        </div>
+
+        {% empty %}
+
+        <p>No delivery addresses added yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit">SIGN OUT</button>
+    </form>
+
+</section>
+
+
+<div class="reward-panel">
+
+<h2>EZY Rewards</h2>
+
+<p>Explore your reward points, membership and referral benefits.</p>
+
+<a class="btn" href="{% url 'loyalty:dashboard' %}">
+VIEW MY REWARDS
+</a>
+
+</div>
+
+<div class="reward-panel">
+
+<h2>Communication Preferences</h2>
+
+<p>Manage promotional emails and WhatsApp preferences.</p>
+
+<a class="btn"
+href="{% url 'notifications:preferences' %}">
+MANAGE NOTIFICATIONS
+</a>
+
+</div>
+{% endblock %}

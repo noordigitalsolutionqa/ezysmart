@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>{{ order.order_number }} | Ezy Smart Shop</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+    font-family:Arial,sans-serif;
+    margin:0;
+    background:#f4f4f4;
+    color:#222;
+}
+
+.receipt{
+    max-width:850px;
+    margin:25px auto;
+    padding:35px;
+    background:white;
+}
+
+.brand{
+    font-size:28px;
+    letter-spacing:3px;
+}
+
+.muted{color:#777;font-size:13px}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:25px 0;
+}
+
+td,th{
+    text-align:left;
+    padding:12px 6px;
+    border-bottom:1px solid #ddd;
+}
+
+.total{
+    text-align:right;
+    line-height:2;
+}
+
+button{
+    background:#222;
+    color:white;
+    padding:14px 25px;
+    border:0;
+    cursor:pointer;
+}
+
+@media print{
+    body{background:white}
+    .receipt{margin:0;max-width:none}
+    button{display:none}
+}
+
+@media(max-width:600px){
+    .receipt{padding:15px;margin:0}
+    td,th{font-size:12px}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="receipt">
+
+<h1 class="brand">EZY SMART SHOP</h1>
+
+<p class="muted">Shop Smart. Live Stylish.</p>
+
+<hr>
+
+<h2>ORDER RECEIPT</h2>
+
+<p class="muted">Not a GST tax invoice</p>
+
+<p>Order: {{ order.order_number }}</p>
+
+<p>Date: {{ order.created_at|date:"d M Y" }}</p>
+
+<p>Status: {{ order.get_status_display }}</p>
+
+<h3>Customer Details</h3>
+
+<p>
+{{ order.full_name }}<br>
+{{ order.address_line1 }}<br>
+{{ order.address_line2 }}<br>
+{{ order.city }}, {{ order.district }}<br>
+{{ order.state }} - {{ order.pincode }}<br>
+{{ order.phone }}
+</p>
+
+<table>
+
+<thead>
+<tr>
+<th>Product</th>
+<th>Qty</th>
+<th>Price</th>
+<th>Total</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for item in order.items.all %}
+
+<tr>
+<td>
+{{ item.product_name }}<br>
+<small>{{ item.sku }}</small><br>
+<small>{{ item.size }} {{ item.color }}</small>
+</td>
+
+<td>{{ item.quantity }}</td>
+<td>₹{{ item.price }}</td>
+<td>₹{{ item.total }}</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<div class="total">
+
+Subtotal: ₹{{ order.subtotal }}<br>
+
+Shipping: ₹{{ order.shipping_charge }}<br>
+
+Discount: ₹{{ order.discount }}<br>
+
+<strong>Grand Total: ₹{{ order.total }}</strong>
+
+</div>
+
+<hr>
+
+<p>Payment Method: {{ order.payment_method|upper }}</p>
+
+<p>Payment Status: {{ order.get_payment_status_display }}</p>
+
+<p>Thank you for shopping with Ezy Smart Shop.</p>
+
+<button onclick="window.print()">
+PRINT / SAVE AS PDF
+</button>
+
+</div>
+
+</body>
+</html>

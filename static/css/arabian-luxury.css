@@ -1,0 +1,285 @@
+
+:root {
+    --primary: #123D35;
+    --primary-dark: #092820;
+    --primary-light: #E4EDE8;
+    --rose-gold: #C6A76D;
+    --background: #FAF7F2;
+    --surface: #FFFFFF;
+    --text: #202020;
+    --muted: #817B72;
+    --border: #E8DFD2;
+    --gold: #C6A76D;
+    --arabian-emerald: #123D35;
+    --arabian-gold: #C6A76D;
+    --arabian-sand: #E8D9C5;
+    --arabian-ivory: #FAF7F2;
+    --arabian-burgundy: #8C2946;
+}
+
+body {
+    background: var(--arabian-ivory);
+    color: var(--text);
+    font-family: "Manrope", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.ezy-header {
+    background: #FAF7F2;
+    border-bottom: 1px solid #DCC9A5;
+    box-shadow: none;
+}
+
+.ezy-header-inner {
+    min-height: 64px;
+}
+
+.ezy-brand {
+    color: #123D35;
+    letter-spacing: .5px;
+}
+
+.ezy-brand strong,
+.ezy-brand span {
+    color: #123D35;
+}
+
+.ezy-icon-button {
+    background: transparent;
+    color: #123D35;
+    border-radius: 10px;
+}
+
+.ezy-search-field {
+    background: #FFFFFF;
+    border: 1px solid #DCC9A5;
+    border-radius: 10px;
+}
+
+.ezy-filter-button {
+    background: #123D35;
+    color: #FFFFFF;
+    border-radius: 10px;
+}
+
+.ezy-section-heading h2 {
+    font-family: Georgia, serif;
+    font-weight: 500;
+    font-size: 28px;
+    color: #123D35;
+    letter-spacing: -.5px;
+}
+
+.ezy-section-heading a {
+    color: #123D35;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ezy-button,
+.ezy-quick-add {
+    background: #123D35;
+    color: #FFFFFF;
+}
+
+.ezy-hero {
+    background: linear-gradient(
+        115deg,
+        #092820,
+        #123D35,
+        #557467
+    );
+    border: 1px solid #C6A76D;
+    border-radius: 12px;
+}
+
+.ezy-hero h1,
+.ezy-hero h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    color: #FFFFFF;
+}
+
+.ezy-hero p {
+    color: #E8D9C5;
+}
+
+.ezy-hero .ezy-button {
+    background: #E8D9C5;
+    color: #123D35;
+}
+
+.ezy-category-icon,
+.ezy-category-photo {
+    border-radius: 50% 50% 8px 8px;
+    background: #E8D9C5;
+    border: 1px solid #C6A76D;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+.ezy-category-icon svg,
+.ezy-category-photo svg {
+    color: #123D35;
+}
+
+.ezy-category-icon img,
+.ezy-category-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+.ezy-product-card {
+    border: 1px solid #E8DFD2;
+    border-radius: 8px;
+    background: #FFFFFF;
+    box-shadow: none;
+}
+
+.ezy-product-photo {
+    aspect-ratio: 4 / 5;
+    background: #F0E9DE;
+    overflow: hidden;
+}
+
+.ezy-product-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ezy-product-name {
+    color: #202020;
+    font-weight: 600;
+}
+
+.ezy-product-price {
+    color: #123D35;
+    font-weight: 700;
+}
+
+.ezy-product-mrp {
+    color: #817B72;
+}
+
+.ezy-product-badge {
+    background: #8C2946;
+    color: #FFFFFF;
+    border-radius: 4px;
+}
+
+.ezy-wishlist-button {
+    color: #123D35;
+    background: #FFFFFF;
+}
+
+.ezy-stock {
+    color: #326C52;
+}
+
+.ezy-bottom-nav {
+    background: #FAF7F2;
+    border-top: 1px solid #DCC9A5;
+    box-shadow: 0 -4px 20px rgba(18,61,53,.05);
+}
+
+.ezy-nav-item {
+    color: #817B72;
+}
+
+.ezy-nav-item.active {
+    color: #123D35;
+}
+
+.ezy-nav-item.active .ezy-nav-icon {
+    background: #E8D9C5;
+    color: #123D35;
+}
+
+.ezy-panel {
+    border-color: #E8DFD2;
+    background: #FFFFFF;
+    border-radius: 10px;
+}
+
+.ezy-fashion-hero {
+    border-radius: 12px;
+    border: 1px solid #C6A76D;
+}
+
+.ezy-fashion-overlay {
+    background: linear-gradient(
+        90deg,
+        rgba(9,40,32,.92),
+        rgba(18,61,53,.45),
+        transparent
+    );
+}
+
+.ezy-fashion-overlay h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+
+.ezy-fashion-overlay a {
+    background: #E8D9C5;
+    color: #123D35;
+}
+
+@media(max-width:767px) {
+
+    .ezy-header-inner {
+        min-height: 58px;
+    }
+
+    .ezy-section-heading h2 {
+        font-size: 23px;
+    }
+
+    .ezy-category-icon,
+    .ezy-category-photo {
+        width: 60px;
+        height: 76px;
+    }
+
+    .ezy-grid {
+        gap: 10px;
+    }
+
+    .ezy-product-name {
+        font-size: 13px;
+    }
+
+    .ezy-product-price {
+        font-size: 16px;
+    }
+
+    .ezy-hero {
+        min-height: 185px;
+    }
+}
+
+
+.ezy-hero {
+    background-image:
+        url("../images/arabian-pattern.svg"),
+        linear-gradient(
+            115deg,
+            #092820,
+            #123D35,
+            #557467
+        );
+    background-size: 120px 120px, cover;
+}
+
+.ezy-section-heading h2::after {
+    content: "";
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: #C6A76D;
+    margin-top: 7px;
+}
+

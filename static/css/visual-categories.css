@@ -1,0 +1,106 @@
+.ezy-visual-categories {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 8px 2px 18px;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+}
+
+.ezy-visual-categories::-webkit-scrollbar {
+    display: none;
+}
+
+.ezy-visual-category {
+    flex: 0 0 105px;
+    text-align: center;
+    scroll-snap-align: start;
+    color: #211E1C;
+    text-decoration: none;
+}
+
+.ezy-category-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #FFE4EC;
+    border: 3px solid white;
+    box-shadow: 0 0 0 1px #EED6DF;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 10px;
+}
+
+.ezy-category-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ezy-category-photo svg {
+    width: 35px;
+    height: 35px;
+    color: #B76E79;
+}
+
+.ezy-visual-category span {
+    display: block;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+@media(max-width:767px) {
+
+    .ezy-visual-categories {
+        gap: 12px;
+    }
+
+    .ezy-visual-category {
+        flex-basis: 76px;
+    }
+
+    .ezy-category-photo {
+        width: 70px;
+        height: 70px;
+    }
+
+    .ezy-category-photo svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .ezy-visual-category span {
+        font-size: 11px;
+    }
+}
+
+.ezy-credit-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin: 15px 0;
+    padding: 18px;
+    overflow-wrap: anywhere;
+}
+
+.ezy-credit-card img {
+    width: 100px;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.ezy-credit-card p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ezy-credit-card a {
+    display: block;
+    margin-top: 8px;
+    color: #C92D58;
+    font-size: 13px;
+}
+

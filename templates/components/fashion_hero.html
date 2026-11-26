@@ -1,0 +1,45 @@
+{% if fashion_banners %}
+
+<section class="ezy-fashion-hero">
+
+    <div class="ezy-fashion-track">
+
+        {% for banner in fashion_banners %}
+
+        <article class="ezy-fashion-slide">
+
+            <img src="{{ banner.image }}"
+                 alt="EZY fashion collection"
+                 {% if forloop.first %}
+                 fetchpriority="high"
+                 {% else %}
+                 loading="lazy"
+                 {% endif %}>
+
+            <div class="ezy-fashion-overlay">
+
+                <span>THE STYLE EDIT</span>
+
+                <h2>Discover Your Style.</h2>
+
+                <p>Fashion for every occasion.</p>
+
+                <a href="{% url 'products:list' %}">
+                    Shop Collection
+                </a>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% else %}
+
+{% include 'components/home_offer_banner.html' %}
+
+{% endif %}

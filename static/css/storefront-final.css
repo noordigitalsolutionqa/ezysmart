@@ -1,0 +1,85 @@
+
+/* EZY SMART SHOP — Storefront refinement */
+
+form:has(input[name="q"]) {
+    min-width: 0;
+}
+
+.ezy-search,
+.smart-search,
+.searchbar,
+.search-bar {
+    border-radius: 14px;
+}
+
+.ezy-search input,
+.smart-search input,
+.searchbar input,
+.search-bar input {
+    min-width: 0;
+    font-size: 14px;
+}
+
+.ezy-product-card {
+    position: relative;
+}
+
+.ezy-product-photo {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #F4EFF1;
+}
+
+.ezy-product-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ezy-product-name {
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.ezy-product-price {
+    letter-spacing: -0.4px;
+}
+
+.ezy-bottom-nav {
+    z-index: 100;
+    box-shadow: 0 -3px 18px rgba(0,0,0,.04);
+}
+
+@media (max-width: 767px) {
+
+    .ezy-header-inner {
+        min-height: 56px;
+    }
+
+    .ezy-grid {
+        gap: 10px;
+    }
+
+    .ezy-product-card {
+        border-radius: 12px;
+    }
+
+    .ezy-category-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .ezy-section-heading h2 {
+        font-size: 18px;
+    }
+
+    .ezy-section-heading a {
+        font-size: 12px;
+    }
+
+    .ezy-hero {
+        border-radius: 14px;
+        min-height: 180px;
+    }
+}
+

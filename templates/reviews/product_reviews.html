@@ -1,0 +1,183 @@
+<section class="reviews-section">
+
+<div class="review-section-heading">
+<small>CUSTOMER EXPERIENCE</small>
+<h2>Ratings & Reviews</h2>
+</div>
+
+<div class="rating-overview">
+
+<div class="rating-score">
+
+<strong>{{ summary.average }}</strong>
+
+<div class="rating-stars">★</div>
+
+<p>{{ summary.count }} customer reviews</p>
+
+</div>
+
+<div class="rating-distribution">
+
+{% for row in summary.distribution %}
+
+<div class="rating-row">
+
+<span>{{ row.stars }} ★</span>
+
+<progress
+value="{{ row.percentage }}"
+max="100">
+{{ row.percentage }}%
+</progress>
+
+<span>{{ row.count }}</span>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% if can_review %}
+
+<a class="review-button"
+href="{% url 'reviews:submit' product.slug %}">
+WRITE A REVIEW
+</a>
+
+{% elif not request.user.is_authenticated %}
+
+<p>Sign in to review your delivered purchases.</p>
+
+{% else %}
+
+<p>Verified customers can review this product after delivery.</p>
+
+{% endif %}
+
+<div class="review-list">
+
+{% for review in reviews %}
+
+<article class="customer-review">
+
+<div class="review-header">
+
+<strong>Customer</strong>
+
+{% if review.verified_purchase %}
+
+<span class="verified-badge">
+✓ Verified Purchase
+</span>
+
+{% endif %}
+
+</div>
+
+<div class="review-rating">
+★ {{ review.rating }}/5
+</div>
+
+<h3>{{ review.title }}</h3>
+
+<p>{{ review.comment|linebreaksbr }}</p>
+
+<small>{{ review.created_at|date:"d M Y" }}</small>
+
+{% if review.admin_response %}
+
+<div class="official-response">
+
+<strong>Ezy Smart Shop</strong>
+
+<p>{{ review.admin_response|linebreaksbr }}</p>
+
+</div>
+
+{% endif %}
+
+{% if request.user.is_authenticated %}
+
+<form method="post"
+action="{% url 'reviews:helpful' review.pk %}">
+
+{% csrf_token %}
+
+<button class="helpful-button" type="submit">
+Helpful ({{ review.helpful_count }})
+</button>
+
+</form>
+
+{% else %}
+
+<p>Helpful ({{ review.helpful_count }})</p>
+
+{% endif %}
+
+</article>
+
+{% empty %}
+
+<div class="review-empty">
+
+<h3>No customer reviews yet</h3>
+
+<p>Be the first verified customer to share your experience.</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="questions-section">
+
+<h2>Product Questions & Answers</h2>
+
+{% for question in questions %}
+
+<div class="question-card">
+
+<strong>Q: {{ question.question }}</strong>
+
+<p>A: {{ question.answer|linebreaksbr }}</p>
+
+<small>Answered by Ezy Smart Shop</small>
+
+</div>
+
+{% empty %}
+
+<p>No answered questions yet.</p>
+
+{% endfor %}
+
+{% if request.user.is_authenticated %}
+
+<form method="post"
+action="{% url 'reviews:question' product.slug %}">
+
+{% csrf_token %}
+
+<textarea name="question"
+maxlength="1000"
+rows="3"
+placeholder="Ask a question about this product"
+required></textarea>
+
+<button class="review-button" type="submit">
+SUBMIT QUESTION
+</button>
+
+</form>
+
+{% endif %}
+
+</div>
+
+</section>

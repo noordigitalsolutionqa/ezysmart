@@ -1,0 +1,151 @@
+
+:root {
+    --ezy-safe-bottom: env(safe-area-inset-bottom, 0px);
+    --ezy-safe-top: env(safe-area-inset-top, 0px);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+img,
+video,
+canvas {
+    max-width: 100%;
+}
+
+.ezy-container,
+.ezy-grid,
+.ezy-product-card,
+.luxe-bag-item,
+.luxe-account-panel,
+.luxe-tracking-panel {
+    min-width: 0;
+}
+
+.ezy-product-name,
+.luxe-bag-name,
+.luxe-account-order,
+.luxe-tracking-number {
+    overflow-wrap: anywhere;
+}
+
+@media(max-width:767px) {
+
+    .ezy-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .ezy-grid {
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+    }
+
+    .ezy-header-inner {
+        min-width: 0;
+    }
+
+    .ezy-header-actions {
+        flex-shrink: 0;
+    }
+
+    .ezy-search-field {
+        min-width: 0;
+    }
+
+    .ezy-search-field input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    select,
+    textarea {
+        max-width: 100%;
+        font-size: 16px;
+    }
+
+    .ezy-nav-item {
+        min-width: 0;
+        min-height: 48px;
+    }
+
+    .ezy-nav-item span {
+        white-space: nowrap;
+    }
+
+    .ezy-icon-button {
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    .luxe-bag-quantity button {
+        min-height: 44px;
+    }
+
+    .luxe-account-menu > a {
+        min-height: 48px;
+    }
+
+    .luxe-bag-checkout,
+    .luxe-account-outline,
+    .luxe-account-logout {
+        min-height: 44px;
+    }
+
+    .luxe-bag-sticky {
+        bottom: var(--ezy-purchase-offset,
+            calc(72px + var(--ezy-safe-bottom))
+        );
+    }
+
+    .ezy-assistant-launcher-v2 {
+        bottom: var(--ezy-assistant-offset,
+            calc(90px + var(--ezy-safe-bottom))
+        ) !important;
+    }
+
+    .ezy-assistant-panel-v2 {
+        bottom: var(--ezy-chat-offset,
+            calc(148px + var(--ezy-safe-bottom))
+        ) !important;
+
+        max-height: max(
+            140px,
+            calc(
+                100dvh - var(--ezy-chat-offset,148px) - 16px
+            )
+        ) !important;
+    }
+
+}
+
+@media(max-width:359px) {
+
+    .ezy-grid {
+        gap: 8px;
+    }
+
+    .ezy-brand {
+        font-size: 13px;
+    }
+
+    .ezy-nav-item {
+        font-size: 9px;
+    }
+
+    .luxe-bag-item {
+        grid-template-columns:
+            78px minmax(0,1fr);
+        gap: 8px;
+    }
+
+    .luxe-account-stats span {
+        font-size: 10px;
+    }
+
+}
+

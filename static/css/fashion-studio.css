@@ -1,0 +1,47 @@
+
+.ezy-product-photo {
+    aspect-ratio: 4 / 5;
+    background: #F3EEE8;
+    overflow: hidden;
+}
+
+.ezy-product-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.ezy-product-photo img[src*="luxury-placeholder"] {
+    object-fit: cover;
+}
+
+.ezy-gallery-main img {
+    background: #F3EEE8;
+    object-fit: contain;
+}
+
+.ezy-product-card {
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease;
+}
+
+@media (hover:hover) {
+
+    .ezy-product-card:hover {
+        transform: translateY(-3px);
+        box-shadow:
+            0 8px 24px rgba(0,0,0,.06);
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .ezy-product-card {
+        transition: none;
+    }
+
+}
+

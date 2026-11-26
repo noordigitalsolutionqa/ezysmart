@@ -1,0 +1,98 @@
+{% if homepage_offers %}
+
+<section class="ezy-offer-carousel"
+aria-label="Featured product offers">
+
+<div class="ezy-offer-track"
+id="ezy-offer-track">
+
+{% for offer in homepage_offers %}
+
+<article class="ezy-offer-slide">
+
+<div class="ezy-offer-content">
+
+<span class="ezy-offer-label">
+
+SPECIAL OFFER
+
+</span>
+
+<h2>{{ offer.discount }}% OFF</h2>
+
+<p class="ezy-offer-name">
+
+{{ offer.product.name }}
+
+</p>
+
+<div class="ezy-offer-price">
+
+<strong>₹{{ offer.product.price }}</strong>
+
+<del>₹{{ offer.product.mrp }}</del>
+
+</div>
+
+<p class="ezy-offer-saving">
+
+Save ₹{{ offer.savings }}
+
+</p>
+
+<a href="{% url 'products:detail' offer.product.slug %}"
+class="ezy-offer-shop">
+
+Shop Now →
+
+</a>
+
+</div>
+
+<div class="ezy-offer-photo">
+
+<img src="{{ offer.product.image.url }}"
+alt="{{ offer.product.name }}"
+{% if forloop.first %}
+fetchpriority="high"
+{% else %}
+loading="lazy"
+{% endif %}>
+
+</div>
+
+</article>
+
+{% endfor %}
+
+</div>
+
+<div class="ezy-offer-dots"
+id="ezy-offer-dots"></div>
+
+</section>
+
+{% else %}
+
+<section class="ezy-hero">
+
+<div class="ezy-hero-content">
+
+<small>THE STYLE EDIT</small>
+
+<h1>Effortlessly Chic.</h1>
+
+<p>Your style. Your everyday essentials.</p>
+
+<a href="{% url 'products:list' %}"
+class="ezy-button ezy-button-light">
+
+Shop Now
+
+</a>
+
+</div>
+
+</section>
+
+{% endif %}

@@ -1,0 +1,257 @@
+
+.ezy-campaign {
+    margin: 12px 0 20px;
+    min-width: 0;
+}
+
+.ezy-campaign-track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: 14px;
+}
+
+.ezy-campaign-track::-webkit-scrollbar {
+    display: none;
+}
+
+.ezy-campaign-slide {
+    position: relative;
+    flex: 0 0 100%;
+    min-width: 0;
+    min-height: 320px;
+    box-sizing: border-box;
+    border-radius: 14px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+}
+
+.campaign-signature {
+    background: #EADDD0;
+}
+
+.campaign-ethnic {
+    background: #E9D7CC;
+}
+
+.campaign-modern {
+    background: #E7E2DC;
+}
+
+.campaign-accessories {
+    background: #E7D7BC;
+}
+
+.ezy-campaign-photo {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 56%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -2;
+}
+
+.ezy-campaign-slide.has-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        #EADDD0 0%,
+        #EADDD0 36%,
+        rgba(234,221,208,.9) 43%,
+        rgba(234,221,208,0) 70%
+    );
+    z-index: -1;
+}
+
+.ezy-campaign-copy {
+    width: 70%;
+    padding: 34px;
+    box-sizing: border-box;
+}
+
+.ezy-campaign-slide.has-photo
+.ezy-campaign-copy {
+    width: 57%;
+}
+
+.ezy-campaign-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #6F5843;
+    margin-bottom: 14px;
+}
+
+.ezy-campaign-copy h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -1.2px;
+    color: #171717;
+    margin: 0 0 12px;
+}
+
+.ezy-campaign-copy p {
+    color: #65584C;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 12px;
+}
+
+.ezy-campaign-arabic {
+    display: block;
+    width: fit-content;
+    color: #786047;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.ezy-campaign-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #171717;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ezy-campaign-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    margin-top: 5px;
+}
+
+.ezy-campaign-dot {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.ezy-campaign-dot::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: #D8CCC0;
+    border-radius: 10px;
+}
+
+.ezy-campaign-dot.active::after {
+    width: 20px;
+    background: #171717;
+}
+
+.ezy-campaign-offers {
+    margin: 22px 0;
+}
+
+.ezy-campaign-offer-track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.ezy-campaign-offer {
+    flex: 0 0 240px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFFFFF;
+    border: 1px solid #EBE5DF;
+    border-radius: 10px;
+    padding: 10px;
+    text-decoration: none;
+    color: #171717;
+}
+
+.ezy-campaign-offer img {
+    width: 76px;
+    height: 100px;
+    object-fit: contain;
+    background: #F4EEE8;
+    border-radius: 6px;
+}
+
+.ezy-campaign-offer strong {
+    display: block;
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 7px 0;
+}
+
+.ezy-campaign-discount {
+    display: inline-block;
+    background: #171717;
+    color: #FFFFFF;
+    padding: 4px 7px;
+    border-radius: 4px;
+    font-size: 10px;
+}
+
+@media(max-width:767px) {
+
+    .ezy-campaign-slide {
+        min-height: 220px;
+    }
+
+    .ezy-campaign-copy {
+        padding: 20px;
+        width: 85%;
+    }
+
+    .ezy-campaign-slide.has-photo
+    .ezy-campaign-copy {
+        width: 62%;
+        padding: 17px;
+    }
+
+    .ezy-campaign-copy h2 {
+        font-size: 29px;
+        letter-spacing: -.7px;
+    }
+
+    .ezy-campaign-copy p {
+        font-size: 12px;
+    }
+
+    .ezy-campaign-label {
+        font-size: 9px;
+        letter-spacing: 1.4px;
+    }
+
+    .ezy-campaign-arabic {
+        font-size: 12px;
+    }
+
+    .ezy-campaign-button {
+        padding: 11px 13px;
+        font-size: 11px;
+    }
+
+    .ezy-campaign-offer {
+        flex-basis: 210px;
+    }
+}
+

@@ -1,0 +1,26 @@
+{% extends 'admin/base_site.html' %}
+
+{% block content %}
+
+<h1>WhatsApp Order Notification</h1>
+
+<p>Order: {{ order.order_number }}</p>
+
+<p>Customer: {{ order.full_name }}</p>
+
+<p>Status: {{ order.get_status_display }}</p>
+
+<p>
+Review the prepared message in WhatsApp before sending.
+</p>
+
+<a href="{{ whatsapp_link }}"
+target="_blank"
+rel="noopener noreferrer"
+referrerpolicy="no-referrer">
+
+OPEN WHATSAPP
+
+</a>
+
+{% endblock %}

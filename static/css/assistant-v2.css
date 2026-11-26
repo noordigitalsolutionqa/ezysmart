@@ -1,0 +1,171 @@
+
+:root {
+    --ezy-assistant-black: #171717;
+    --ezy-assistant-gold: #B89B78;
+    --ezy-assistant-cream: #F4EEE8;
+    --ezy-assistant-white: #FFFFFF;
+}
+
+.ezy-assistant-launcher-v2 {
+    position: fixed !important;
+    right: 16px !important;
+    bottom: 24px !important;
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    background: #171717 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #B89B78 !important;
+    box-shadow: 0 5px 20px #00000020;
+    z-index: 110 !important;
+    cursor: pointer;
+}
+
+.ezy-assistant-launcher-v2 svg {
+    width: 23px;
+    height: 23px;
+}
+
+.ezy-assistant-panel-v2 {
+    box-sizing: border-box;
+    max-width: calc(100vw - 24px) !important;
+    width: 370px;
+    max-height: min(620px, 75dvh) !important;
+    background: #FFFFFF;
+    border: 1px solid #E5DCD3;
+    border-radius: 16px !important;
+    box-shadow: 0 12px 50px #00000020;
+    overflow: hidden;
+    z-index: 120 !important;
+}
+
+.ezy-assistant-header-v2 {
+    background: #171717 !important;
+    color: #FFFFFF !important;
+    padding: 16px !important;
+}
+
+.ezy-assistant-header-v2 button {
+    color: #FFFFFF;
+}
+
+.ezy-assistant-messages-v2 {
+    background: #FCFBF9 !important;
+    padding: 14px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    min-height: 0;
+}
+
+.ezy-assistant-panel-v2 input,
+.ezy-assistant-panel-v2 textarea {
+    box-sizing: border-box;
+    min-height: 44px;
+    max-width: 100%;
+    border: 1px solid #DED6CE;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 16px;
+    background: #FFFFFF;
+    color: #171717;
+}
+
+.ezy-assistant-panel-v2 button[type="submit"] {
+    background: #171717;
+    color: #FFFFFF;
+    border: 0;
+    border-radius: 8px;
+    min-height: 44px;
+    padding: 10px 15px;
+}
+
+.ezy-assistant-panel-v2 a {
+    overflow-wrap: anywhere;
+}
+
+.ezy-assistant-shortcuts {
+    padding: 12px;
+    border-bottom: 1px solid #EBE5DF;
+    background: #F4EEE8;
+}
+
+.ezy-assistant-shortcuts strong {
+    display: block;
+    font-size: 11px;
+    color: #65513D;
+    margin-bottom: 8px;
+    letter-spacing: .5px;
+}
+
+.ezy-assistant-shortcut-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ezy-assistant-shortcut-grid button {
+    background: #FFFFFF;
+    color: #171717;
+    border: 1px solid #DED6CE;
+    border-radius: 20px;
+    padding: 8px 11px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.ezy-assistant-shortcut-grid button:hover {
+    background: #EADDD0;
+}
+
+.ezy-assistant-language-note {
+    font-size: 10px;
+    line-height: 1.5;
+    color: #65584C;
+    margin: 10px 0 0;
+}
+
+.ezy-assistant-panel-v2 :focus-visible,
+.ezy-assistant-launcher-v2:focus-visible {
+    outline: 2px solid #B89B78;
+    outline-offset: 3px;
+}
+
+@media(max-width:767px) {
+
+    .ezy-assistant-launcher-v2 {
+        right: 14px !important;
+        bottom: calc(
+            90px + env(safe-area-inset-bottom)
+        ) !important;
+        width: 46px !important;
+        height: 46px !important;
+        min-width: 46px !important;
+    }
+
+    body:has(.luxe-bag-sticky)
+    .ezy-assistant-launcher-v2,
+
+    body:has(.ezy-sticky-purchase)
+    .ezy-assistant-launcher-v2 {
+        bottom: calc(
+            170px + env(safe-area-inset-bottom)
+        ) !important;
+    }
+
+    .ezy-assistant-panel-v2 {
+        position: fixed !important;
+        left: 12px !important;
+        right: 12px !important;
+        bottom: calc(
+            148px + env(safe-area-inset-bottom)
+        ) !important;
+        width: auto !important;
+        max-height: calc(
+            100dvh - 180px
+        ) !important;
+    }
+
+}
+

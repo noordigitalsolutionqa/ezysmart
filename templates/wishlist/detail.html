@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}My Wishlist | Ezy Smart Shop{% endblock %}
+
+{% block content %}
+
+<section class="container">
+
+<div class="eyebrow">Saved For Later</div>
+
+<h1 class="section-title">My Wishlist</h1>
+
+<div class="grid">
+
+{% for item in items %}
+
+<div>
+
+    {% include 'products/card.html' with product=item.product %}
+
+    <form method="post"
+          action="{% url 'wishlist:remove' item.product.pk %}">
+
+        {% csrf_token %}
+
+        <button class="remove-btn" type="submit">
+            Remove from Wishlist
+        </button>
+
+    </form>
+
+</div>
+
+{% empty %}
+
+<p>Your wishlist is empty.</p>
+
+{% endfor %}
+
+</div>
+
+<a class="btn" href="{% url 'products:list' %}">
+    CONTINUE SHOPPING
+</a>
+
+</section>
+
+{% endblock %}

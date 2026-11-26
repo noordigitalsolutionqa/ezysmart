@@ -1,0 +1,32 @@
+{% load static %}
+
+<div class="smart-search">
+
+<form action="{% url 'discovery:search' %}"
+method="get">
+
+<input
+id="smart-search-input"
+type="search"
+name="q"
+placeholder="Search fashion, beauty & more..."
+aria-label="Search products"
+maxlength="150"
+autocomplete="off"
+data-endpoint="{% url 'discovery:autocomplete' %}">
+
+<button type="submit">
+Search
+</button>
+
+</form>
+
+<div
+id="smart-search-results"
+class="smart-search-results"
+hidden>
+</div>
+
+</div>
+
+<script src="{% static 'js/smart-search.js' %}" defer></script>

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="review-form-container">
+
+<div class="review-form-card">
+
+<small>VERIFIED CUSTOMER REVIEW</small>
+
+<h1>Share Your Experience</h1>
+
+<h3>{{ product.name }}</h3>
+
+<p>Your feedback helps other customers shop confidently.</p>
+
+<form method="post">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button class="review-button" type="submit">
+SUBMIT REVIEW
+</button>
+
+</form>
+
+<p>
+Your review will be published after moderation.
+</p>
+
+<a href="{% url 'products:detail' product.slug %}">
+Return to Product
+</a>
+
+</div>
+
+</section>
+
+{% endblock %}

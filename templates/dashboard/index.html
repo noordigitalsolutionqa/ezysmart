@@ -1,0 +1,387 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+
+<div class="page-heading">
+
+<div>
+<div class="eyebrow">BUSINESS OVERVIEW</div>
+<h1>Dashboard</h1>
+<p>Monitor your store's performance and operations.</p>
+</div>
+
+<div class="date-badge">
+{{ today|date:"d F Y" }}
+</div>
+
+</div>
+
+<div class="stats-grid">
+
+<div class="stat-card featured-stat">
+<small>VERIFIED ORDER SALES</small>
+<h2>₹{{ total_revenue|floatformat:2 }}</h2>
+<p>Paid orders, excluding cancelled and returned orders</p>
+</div>
+
+<div class="stat-card">
+<small>SALES TODAY</small>
+<h2>₹{{ daily_sales|floatformat:2 }}</h2>
+<p>Paid orders placed today</p>
+</div>
+
+<div class="stat-card">
+<small>MONTHLY SALES</small>
+<h2>₹{{ monthly_sales|floatformat:2 }}</h2>
+<p>Paid orders placed this month</p>
+</div>
+
+<div class="stat-card">
+<small>TOTAL ORDERS</small>
+<h2>{{ total_orders }}</h2>
+<p>{{ today_orders }} orders today</p>
+</div>
+
+<div class="stat-card">
+<small>CUSTOMERS</small>
+<h2>{{ total_customers }}</h2>
+<p>{{ new_customers }} new this month</p>
+</div>
+
+<div class="stat-card">
+<small>ACTIVE PRODUCTS</small>
+<h2>{{ total_products }}</h2>
+<p>{{ total_categories }} categories</p>
+</div>
+
+<div class="stat-card">
+<small>DELIVERED ORDERS</small>
+<h2>{{ delivered_orders }}</h2>
+<p>Successfully delivered</p>
+</div>
+
+<div class="stat-card">
+<small>PENDING ORDERS</small>
+<h2>{{ pending_orders }}</h2>
+<p>Awaiting processing</p>
+</div>
+
+</div>
+
+<div class="dashboard-grid">
+
+<section class="panel">
+
+<div class="panel-heading">
+
+<div>
+<h2>Sales Performance</h2>
+<p>Paid orders by order date — last 30 days</p>
+</div>
+
+</div>
+
+<canvas id="sales-chart"
+        aria-label="Sales chart"
+        role="img"></canvas>
+
+{{ sales_chart|json_script:"sales-data" }}
+
+</section>
+
+<section class="panel">
+
+<h2>Order Distribution</h2>
+
+{% for status in order_statuses %}
+
+<div class="distribution-row">
+
+<span>{{ status.label }}</span>
+<strong>{{ status.count }}</strong>
+
+</div>
+
+{% endfor %}
+
+</section>
+
+</div>
+
+<h2 class="section-heading">Operational Alerts</h2>
+
+<div class="alerts-grid">
+
+<a class="alert-card warning"
+   href="{% url 'admin:products_product_changelist' %}">
+<small>LOW STOCK</small>
+<strong>{{ low_stock_count }}</strong>
+<span>Review inventory →</span>
+</a>
+
+<a class="alert-card danger"
+   href="{% url 'admin:products_product_changelist' %}">
+<small>OUT OF STOCK</small>
+<strong>{{ out_of_stock_count }}</strong>
+<span>Restock products →</span>
+</a>
+
+<a class="alert-card warning"
+   href="{% url 'admin:payments_paymenttransaction_changelist' %}">
+<small>PAYMENT VERIFICATION</small>
+<strong>{{ pending_payments }}</strong>
+<span>Review payments →</span>
+</a>
+
+<a class="alert-card"
+   href="{% url 'admin:orders_returnrequest_changelist' %}">
+<small>OPEN RETURNS</small>
+<strong>{{ pending_returns }}</strong>
+<span>Manage returns →</span>
+</a>
+
+<a class="alert-card"
+   href="{% url 'admin:payments_refund_changelist' %}">
+<small>PENDING REFUNDS</small>
+<strong>{{ pending_refunds }}</strong>
+<span>Review refunds →</span>
+</a>
+
+</div>
+
+<section class="panel">
+
+<div class="panel-heading">
+
+<div>
+<h2>Recent Orders</h2>
+<p>Latest customer transactions</p>
+</div>
+
+<a class="button"
+   href="{% url 'admin:orders_order_changelist' %}">
+View All
+</a>
+
+</div>
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+<tr>
+<th>Order Number</th>
+<th>Customer</th>
+<th>Amount</th>
+<th>Method</th>
+<th>Payment</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for order in recent_orders %}
+
+<tr>
+
+<td>
+<a href="{% url 'admin:orders_order_change' order.pk %}">
+{{ order.order_number }}
+</a>
+</td>
+
+<td>{{ order.full_name }}</td>
+
+<td>₹{{ order.total }}</td>
+
+<td>{{ order.payment_method|upper }}</td>
+
+<td>
+<span class="badge {{ order.payment_status }}">
+{{ order.get_payment_status_display }}
+</span>
+</td>
+
+<td>
+<span class="badge {{ order.status }}">
+{{ order.get_status_display }}
+</span>
+</td>
+
+<td>{{ order.created_at|date:"d M Y" }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="7">No orders available.</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<div class="dashboard-grid">
+
+<section class="panel">
+
+<h2>Payment Overview</h2>
+
+<div class="finance-row">
+<span>Verified UPI Sales</span>
+<strong>₹{{ upi_revenue|floatformat:2 }}</strong>
+</div>
+
+<div class="finance-row">
+<span>Verified COD Sales</span>
+<strong>₹{{ cod_revenue|floatformat:2 }}</strong>
+</div>
+
+<div class="finance-row">
+<span>Completed Refunds</span>
+<strong>₹{{ completed_refunds|floatformat:2 }}</strong>
+</div>
+
+<div class="finance-row">
+<span>Pending Refunds</span>
+<strong>{{ pending_refunds }}</strong>
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>Best-selling Products</h2>
+
+{% for product in best_sellers %}
+
+<div class="finance-row">
+
+<div>
+<strong>{{ product.product_name }}</strong>
+<p>{{ product.units }} units</p>
+</div>
+
+<strong>₹{{ product.revenue|floatformat:2 }}</strong>
+
+</div>
+
+{% empty %}
+
+<p>No verified product sales yet.</p>
+
+{% endfor %}
+
+</section>
+
+</div>
+
+<section class="panel">
+
+<div class="panel-heading">
+
+<div>
+<h2>Inventory Alerts</h2>
+<p>Products and variants with five or fewer units</p>
+</div>
+
+<a class="button"
+   href="{% url 'admin:products_product_changelist' %}">
+Manage Stock
+</a>
+
+</div>
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+<tr>
+<th>Product</th>
+<th>SKU</th>
+<th>Available Stock</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for product in low_stock_products %}
+
+<tr>
+
+<td>
+<a href="{% url 'admin:products_product_change' product.pk %}">
+{{ product.name }}
+</a>
+</td>
+
+<td>{{ product.sku }}</td>
+<td>{{ product.stock }}</td>
+
+<td>
+{% if product.stock %}
+<span class="badge pending">Low Stock</span>
+{% else %}
+<span class="badge cancelled">Out of Stock</span>
+{% endif %}
+</td>
+
+</tr>
+
+{% endfor %}
+
+{% for variant in low_stock_variants %}
+
+<tr>
+
+<td>
+<a href="{% url 'admin:products_product_change' variant.product.pk %}">
+{{ variant.product.name }}
+</a>
+{{ variant.size }} {{ variant.color }}
+</td>
+
+<td>{{ variant.sku }}</td>
+<td>{{ variant.stock }}</td>
+
+<td>
+{% if variant.stock %}
+<span class="badge pending">Low Stock</span>
+{% else %}
+<span class="badge cancelled">Out of Stock</span>
+{% endif %}
+</td>
+
+</tr>
+
+{% endfor %}
+
+{% if not low_stock_products and not low_stock_variants %}
+
+<tr>
+<td colspan="4">No inventory alerts.</td>
+</tr>
+
+{% endif %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+{% endblock %}

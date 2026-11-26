@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="rewards-container">
+
+<div class="rewards-heading">
+
+<small>EXCLUSIVE CUSTOMER BENEFITS</small>
+
+<h1>EZY REWARDS</h1>
+
+<p>Shop. Earn. Enjoy more.</p>
+
+</div>
+
+{% if enabled %}
+
+<div class="membership-card {{ wallet.membership|lower }}">
+
+<div class="membership-top">
+
+<strong>EZY SMART SHOP</strong>
+
+<span>✦</span>
+
+</div>
+
+<h2>{{ wallet.membership }} Membership</h2>
+
+<small>AVAILABLE REWARD POINTS</small>
+
+<div class="reward-balance">
+{{ wallet.balance }}
+</div>
+
+<p>{{ wallet.reward_rate }}% purchase reward rate</p>
+
+</div>
+
+<div class="reward-stats">
+
+<div class="reward-stat">
+
+<small>LIFETIME POINTS EARNED</small>
+
+<h2>{{ wallet.lifetime_earned }}</h2>
+
+</div>
+
+<div class="reward-stat">
+
+<small>ELIGIBLE PURCHASES</small>
+
+<h2>₹{{ wallet.lifetime_spending }}</h2>
+
+</div>
+
+<div class="reward-stat">
+
+<small>SUCCESSFUL REFERRALS</small>
+
+<h2>{{ referrals }}</h2>
+
+</div>
+
+</div>
+
+<div class="reward-panel">
+
+<h2>Invite Your Friends</h2>
+
+<p>Share your personal referral code.</p>
+
+<div class="referral-code">
+{{ wallet.referral_code }}
+</div>
+
+<p>Rewards become available after an eligible purchase is completed and approved.</p>
+
+</div>
+
+<div class="reward-panel">
+
+<h2>Have a Referral Code?</h2>
+
+<form method="post"
+action="{% url 'loyalty:apply_referral' %}">
+
+{% csrf_token %}
+
+<input type="text"
+name="code"
+maxlength="30"
+placeholder="Enter referral code"
+required>
+
+<button type="submit">APPLY CODE</button>
+
+</form>
+
+</div>
+
+<div class="reward-panel">
+
+<h2>Membership Benefits</h2>
+
+<div class="membership-grid">
+
+<div class="tier silver">
+<h3>Silver</h3>
+<p>1% Rewards</p>
+<small>Starting membership</small>
+</div>
+
+<div class="tier gold">
+<h3>Gold</h3>
+<p>2% Rewards</p>
+<small>₹5,000 eligible spending</small>
+</div>
+
+<div class="tier platinum">
+<h3>Platinum</h3>
+<p>3% Rewards</p>
+<small>₹15,000 eligible spending</small>
+</div>
+
+<div class="tier diamond">
+<h3>Diamond</h3>
+<p>5% Rewards</p>
+<small>₹50,000 eligible spending</small>
+</div>
+
+</div>
+
+</div>
+
+<div class="reward-panel">
+
+<h2>Reward Transaction History</h2>
+
+<div class="reward-table">
+
+<table>
+
+<thead>
+<tr>
+<th>Date</th>
+<th>Description</th>
+<th>Points</th>
+<th>Balance</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for entry in transactions %}
+
+<tr>
+
+<td>{{ entry.created_at|date:"d M Y" }}</td>
+
+<td>{{ entry.description }}</td>
+
+<td>
+{% if entry.points > 0 %}+{% endif %}
+{{ entry.points }}
+</td>
+
+<td>{{ entry.balance_after }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="4">No reward transactions yet.</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<p>Reward points are promotional benefits and cannot be withdrawn as cash. Checkout redemption is not yet available.</p>
+
+{% else %}
+
+<div class="reward-panel">
+
+<h2>Coming Soon</h2>
+
+<p>EZY Rewards is not currently active.</p>
+
+</div>
+
+{% endif %}
+
+</section>
+
+{% endblock %}

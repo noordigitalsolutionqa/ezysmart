@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+width="800" height="1000"
+viewBox="0 0 800 1000">
+
+<defs>
+<linearGradient id="background"
+x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#F7F1EB"/>
+<stop offset="100%" stop-color="#E8D8C9"/>
+</linearGradient>
+</defs>
+
+<rect width="800" height="1000"
+fill="url(#background)"/>
+
+<rect x="45" y="45"
+width="710" height="910"
+rx="8" fill="none"
+stroke="#B89B78" stroke-width="1"/>
+
+<g fill="none"
+stroke="#92785D"
+stroke-width="5"
+stroke-linecap="round"
+stroke-linejoin="round">
+
+<path d="M365 365
+C365 310 435 310 435 355
+C435 380 400 390 400 415"/>
+
+<path d="M400 415
+L230 525
+Q210 550 250 550
+H550
+Q590 550 570 525
+Z"/>
+
+</g>
+
+<text x="400" y="650"
+text-anchor="middle"
+font-family="Georgia,serif"
+font-size="48"
+letter-spacing="8"
+fill="#171717">EZY</text>
+
+<text x="400" y="690"
+text-anchor="middle"
+font-family="Arial,sans-serif"
+font-size="16"
+letter-spacing="5"
+fill="#74604A">SMART SHOP</text>
+
+<text x="400" y="770"
+text-anchor="middle"
+font-family="Arial,sans-serif"
+font-size="17"
+fill="#746E68">Photograph coming soon</text>
+
+</svg>

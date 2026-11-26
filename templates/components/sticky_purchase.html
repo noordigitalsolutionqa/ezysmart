@@ -1,0 +1,27 @@
+<div class="ezy-sticky-purchase">
+
+<a href="{% url 'cart:detail' %}">
+
+{% include 'components/icon.html' with name='bag' %}
+
+View Bag
+
+</a>
+
+<button type="button"
+data-scroll-purchase
+hidden>
+
+{% if has_variants %}
+
+CHOOSE OPTIONS
+
+{% else %}
+
+SELECT QUANTITY
+
+{% endif %}
+
+</button>
+
+</div>

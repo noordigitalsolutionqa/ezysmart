@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Ezy Smart Shop{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/store.css' %}">
+{% include 'pwa/head.html' %}
+
+<link rel="stylesheet"
+href="{% static 'css/premium.css' %}">
+
+
+<link rel="stylesheet"
+href="{% static 'css/product-detail.css' %}">
+
+
+<meta name="ezy-image-fallback"
+content="{% static 'images/product-placeholder.svg' %}">
+
+<link rel="stylesheet"
+href="{% static 'css/home-offers.css' %}">
+
+<link rel="stylesheet"
+href="{% static 'css/visual-categories.css' %}">
+
+<link rel="stylesheet"
+href="{% static 'css/premium-v2.css' %}">
+
+<link rel="stylesheet"
+href="{% static 'css/storefront-final.css' %}">
+
+<link rel="stylesheet"
+href="{% static 'css/fashion-hero.css' %}">
+
+
+
+<link rel="stylesheet"
+href="{% static 'css/dubai-modern.css' %}">
+<link rel="stylesheet" href="{% static 'css/dubai-refinement.css' %}?v=82540071da9d">
+<link rel="stylesheet" href="{% static 'css/fashion-studio.css' %}?v=1903cf34deb7">
+<link rel="stylesheet" href="{% static 'css/luxury-campaigns.css' %}?v=7363c0ef11e8">
+<link rel="stylesheet" href="{% static 'css/luxury-detail.css' %}?v=40787e5b86b2">
+<link rel="stylesheet" href="{% static 'css/premium-wishlist.css' %}?v=42e8a0f0b8ad">
+<link rel="stylesheet" href="{% static 'css/premium-bag.css' %}?v=5c6f77eba964">
+<link rel="stylesheet" href="{% static 'css/luxury-checkout.css' %}?v=ef81527cc115">
+<link rel="stylesheet" href="{% static 'css/premium-account.css' %}?v=76e19b4356b5">
+<link rel="stylesheet" href="{% static 'css/premium-tracking.css' %}?v=8c7cc3e3a183">
+<link rel="stylesheet" href="{% static 'css/assistant-v2.css' %}?v=7bc699ae1d39">
+<link rel="stylesheet" href="{% static 'css/performance.css' %}?v=16cf27d8e673">
+<link rel="stylesheet" href="{% static 'css/mobile-refinement.css' %}?v=4c3362448960">
+</head>
+
+
+
+
+
+
+
+
+
+<body>
+
+<div class="announcement">
+    DISCOVER YOUR EVERYDAY ELEGANCE
+</div>
+
+{% include 'components/premium_header.html' %}
+
+<main>
+{% for message in messages %}
+<div class="site-message">{{ message }}</div>
+{% endfor %}
+
+
+{% include 'discovery/searchbar.html' %}
+{% include 'pwa/install.html' %}
+{% block content %}{% endblock %}
+</main>
+
+<footer>
+    <h2>EZY SMART SHOP</h2>
+    <p>Fashion. Beauty. Lifestyle.</p>
+    <p>Shop Smart. Live Stylish.</p>
+    <p>&copy; {% now "Y" %} Ezy Smart Shop.</p>
+
+<a href="{% url 'image_credits' %}">
+    Image Credits
+</a>
+</footer>
+
+
+
+
+{% if ezy_assistant_enabled %}
+    {% include 'assistant/widget.html' %}
+{% endif %}
+
+{% include 'seo/consent.html' %}
+{% include 'components/bottom_navigation.html' %}
+
+<script src="{% static 'js/premium.js' %}" defer></script>
+
+
+<script src="{% static 'js/product-detail.js' %}"
+defer></script>
+
+
+<script src="{% static 'js/image-repair.js' %}" defer></script>
+
+<script src="{% static 'js/home-offers.js' %}" defer></script>
+<script defer src="{% static 'js/luxury-campaigns.js' %}?v=1843e8ddf20c"></script>
+<script defer src="{% static 'js/luxury-detail.js' %}?v=342251d2f7ff"></script>
+<script defer src="{% static 'js/premium-bag.js' %}?v=bfb617b3b862"></script>
+<script defer src="{% static 'js/luxury-checkout.js' %}?v=ee61566eb168"></script>
+<script defer src="{% static 'js/assistant-v2.js' %}?v=16296a7ee8dd"></script>
+<script defer src="{% static 'js/mobile-layout.js' %}?v=314293099aca"></script>
+
+
+<!-- EZY MOBILE AUDIT START -->
+
+{% if ezy_mobile_audit_enabled %}
+
+<link rel="stylesheet"
+      href="{% static 'css/mobile-audit.css' %}">
+
+<script defer
+        src="{% static 'js/mobile-audit.js' %}">
+</script>
+
+{% endif %}
+
+<!-- EZY MOBILE AUDIT END -->
+
+</body>
+
+
+</html>

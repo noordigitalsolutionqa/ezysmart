@@ -1,0 +1,118 @@
+.ezy-offer-banner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    min-height: 320px;
+    background: linear-gradient(
+        120deg,
+        #FFE4EC,
+        #F5C5D3
+    );
+    border-radius: 24px;
+    overflow: hidden;
+    margin: 18px 0;
+    color: #211E1C;
+}
+
+.ezy-offer-content {
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.ezy-offer-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #A32A50;
+}
+
+.ezy-offer-content h2 {
+    font-size: clamp(22px, 4vw, 38px);
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.ezy-offer-discount {
+    font-size: clamp(30px, 6vw, 60px);
+    font-weight: 900;
+    color: #A91F48;
+    line-height: 1.1;
+}
+
+.ezy-offer-content p {
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+.ezy-offer-pricing {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.ezy-offer-pricing strong {
+    font-size: 22px;
+}
+
+.ezy-offer-pricing del {
+    color: #6D5059;
+    font-size: 13px;
+}
+
+.ezy-offer-button {
+    background: #211E1C;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.ezy-offer-photo {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.ezy-offer-photo img {
+    width: 100%;
+    height: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    border-radius: 18px;
+}
+
+@media(max-width:767px) {
+
+    .ezy-offer-banner {
+        min-height: 230px;
+        border-radius: 18px;
+    }
+
+    .ezy-offer-content {
+        padding: 18px;
+    }
+
+    .ezy-offer-photo {
+        padding: 8px;
+    }
+
+    .ezy-offer-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .ezy-offer-content p {
+        font-size: 12px;
+    }
+
+    .ezy-offer-button {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+}

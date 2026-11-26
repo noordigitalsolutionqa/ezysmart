@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section style="max-width:650px;margin:40px auto;padding:25px">
+
+<h1>Communication Preferences</h1>
+
+<p>Choose which optional messages you want to receive.</p>
+
+<form method="post">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button class="btn" type="submit">
+SAVE PREFERENCES
+</button>
+
+</form>
+
+<p>
+Essential order and payment updates are separate from promotional messages.
+</p>
+
+</section>
+
+{% endblock %}

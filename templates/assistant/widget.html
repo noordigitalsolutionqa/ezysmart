@@ -1,0 +1,111 @@
+{% load static %}
+
+<link rel="stylesheet"
+href="{% static 'css/assistant.css' %}">
+
+<div id="ezy-assistant">
+
+<button
+id="ezy-chat-toggle"
+type="button"
+aria-label="Open shopping assistant"
+aria-expanded="false">
+
+<span>✦</span>
+
+</button>
+
+<section
+id="ezy-chat-window"
+aria-label="EZY shopping assistant"
+hidden>
+
+<header class="ezy-chat-header">
+
+<div class="ezy-ai-avatar">✦</div>
+
+<div>
+
+<strong>EZY AI</strong>
+
+<small>Personal Shopping Assistant</small>
+
+</div>
+
+<button
+id="ezy-chat-close"
+type="button"
+aria-label="Close assistant">
+
+×
+</button>
+
+</header>
+
+<div
+id="ezy-chat-messages"
+role="log"
+aria-live="polite">
+
+<div class="ezy-message bot">
+
+Hello! Welcome to EZY SMART SHOP.
+How can I help you today?
+
+</div>
+
+</div>
+
+<div class="ezy-quick-actions">
+
+<button type="button" data-message="Show products under 500">
+Under ₹500
+</button>
+
+<button type="button" data-message="Show kurtis">
+Kurtis
+</button>
+
+<button type="button" data-message="Track my order">
+Track Order
+</button>
+
+<button type="button" data-message="Cash on delivery">
+Payment
+</button>
+
+</div>
+
+<form
+id="ezy-chat-form"
+data-endpoint="{% url 'assistant:chat' %}">
+
+{% csrf_token %}
+
+<input
+id="ezy-chat-input"
+type="text"
+maxlength="500"
+placeholder="Ask me anything..."
+aria-label="Your message"
+autocomplete="off"
+required>
+
+<button type="submit">➤</button>
+
+</form>
+
+<footer class="ezy-chat-footer">
+
+Automated shopping assistance
+
+</footer>
+
+</section>
+
+</div>
+
+<script
+src="{% static 'js/assistant.js' %}"
+defer>
+</script>

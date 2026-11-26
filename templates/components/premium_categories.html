@@ -1,0 +1,49 @@
+{% if premium_visual_categories %}
+
+<section class="ezy-collection-section">
+
+    <div class="ezy-collection-heading">
+
+        <div>
+            <span class="ezy-collection-eyebrow">
+                FIND YOUR STYLE
+            </span>
+
+            <h2>Shop by Category</h2>
+        </div>
+
+        <a href="{% url 'collection_directory' %}">
+            View All →
+        </a>
+
+    </div>
+
+    <div class="ezy-collection-strip">
+
+        {% for category in premium_visual_categories %}
+
+        <a class="ezy-collection-item"
+           href="{{ category.url }}">
+
+            <div class="ezy-collection-thumbnail
+                        {% if category.has_photo %}has-photo{% endif %}">
+
+                <img src="{{ category.image }}"
+                     alt=""
+                     loading="lazy"
+                     width="160"
+                     height="160">
+
+            </div>
+
+            <strong>{{ category.label }}</strong>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}

@@ -1,0 +1,35 @@
+<section class="discovery-recommendations">
+
+{% if recommendations %}
+
+<h2>{{ heading }}</h2>
+
+<div class="discovery-grid">
+
+{% for product in recommendations %}
+
+{% include 'products/card.html' with product=product %}
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+{% if recent_products %}
+
+<h2>Recently Viewed</h2>
+
+<div class="discovery-grid">
+
+{% for product in recent_products %}
+
+{% include 'products/card.html' with product=product %}
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+</section>
