@@ -17,7 +17,7 @@
 
             <img class="ezy-campaign-photo"
                  src="{{ campaign.image_url }}"
-                 alt="{{ campaign.title }}"
+                 alt="{{ campaign.image_alt|default:campaign.title }}"
                  {% if forloop.first %}
                  fetchpriority="high"
                  {% else %}

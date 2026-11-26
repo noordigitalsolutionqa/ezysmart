@@ -16,6 +16,11 @@ def demo_product_photo(product):
     return static(photo) if photo else ""
 
 
+@register.simple_tag
+def preview_category_photo(photos, slug):
+    return photos.get(slug, {}).get('url', '') if photos else ''
+
+
 @register.simple_tag(takes_context=True)
 def fashion_image(context, product):
 

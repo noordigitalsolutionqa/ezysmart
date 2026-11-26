@@ -2,11 +2,13 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 from django.conf import settings
+from django.templatetags.static import static
 from django.urls import reverse
 
 from PIL import Image
 
-from products.models import Category
+from products.demo_catalogue import PREVIEW_PHOTOS, PREVIEW_PRODUCTS
+from products.models import Category, Product
 
 from core.home_offers import homepage_offers
 
@@ -53,6 +55,20 @@ def campaign_image(filename):
     )
 
 
+def preview_category_photos():
+    products = Product.objects.filter(
+        sku__in=[item['sku'] for item in PREVIEW_PRODUCTS],
+        is_active=True,
+        category__is_active=True,
+    ).order_by('sku').values_list('sku', 'slug', 'category__slug', 'name')
+
+    photos = {}
+    for sku, slug, category, name in products:
+        if asset := PREVIEW_PHOTOS.get((sku, slug)):
+            photos.setdefault(category, {'url': static(asset), 'alt': name})
+    return photos
+
+
 def luxury_campaigns(request):
 
     match = request.resolver_match
@@ -67,6 +83,8 @@ def luxury_campaigns(request):
             is_active=True
         ).values_list("slug", flat=True)
     )
+    preview_photos = preview_category_photos()
+    signature_photo = preview_photos.get('kurtis') or next(iter(preview_photos.values()), {})
 
     definitions = [
 
@@ -128,6 +146,7 @@ def luxury_campaigns(request):
         image = campaign_image(
             item["image"]
         )
+        fallback = preview_photos.get(category, {}) if category else signature_photo
 
         url = shop_url
 
@@ -139,7 +158,8 @@ def luxury_campaigns(request):
 
         campaigns.append({
             **item,
-            "image_url": image,
+            "image_url": image or fallback.get('url', ''),
+            "image_alt": item['title'] if image else fallback.get('alt', ''),
             "url": url
         })
 
@@ -149,5 +169,6 @@ def luxury_campaigns(request):
 
     return {
         "luxury_campaigns": campaigns,
-        "luxury_campaign_offers": offers
+        "luxury_campaign_offers": offers,
+        "home_preview_photos": preview_photos,
     }

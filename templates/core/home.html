@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static fashion_images %}
 
 {% block title %}EZY Smart Shop{% endblock %}
 
@@ -28,6 +28,7 @@ class="ezy-category">
 </a>
 
 {% for category in premium_categories %}
+{% preview_category_photo home_preview_photos category.slug as preview_thumbnail %}
 
 <a href="{% url 'products:list' %}?category={{ category.slug|urlencode }}"
 class="ezy-category">
@@ -37,7 +38,13 @@ class="ezy-category">
 {% if category.image %}
 
 <img src="{{ category.image.url }}"
-alt="{{ category.name }}"
+alt=""
+loading="lazy">
+
+{% elif preview_thumbnail %}
+
+<img src="{{ preview_thumbnail }}"
+alt=""
 loading="lazy">
 
 {% else %}
