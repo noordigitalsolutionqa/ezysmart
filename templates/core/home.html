@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static fashion_images %}
 
-{% block title %}EZY Smart Shop{% endblock %}
+{% block title %}AQSA | Modest Fashion{% endblock %}
 
 {% block content %}
 
@@ -9,7 +9,7 @@
 
 
 
-{% include 'components/luxury_campaigns.html' %}
+<section class="aqsa-hero"><p>THE ART OF MODEST DRESSING</p><h1>Modesty. Redefined.</h1><p>Timeless silhouettes for women, men and children.</p><a href="{% url 'products:list' %}">Explore the collection</a></section><h2>Shop by collection</h2><div class="aqsa-collections">{% for item in aqsa_navigation %}<a href="{% url 'products:list' %}?{{ item.query }}">{{ item.name }}</a>{% endfor %}</div>
 
 <section class="ezy-categories"
 aria-label="Product categories">
