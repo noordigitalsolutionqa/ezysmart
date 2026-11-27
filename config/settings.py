@@ -108,6 +108,7 @@ TEMPLATES = [{
             'django.contrib.messages.context_processors.messages',
             'assistant.context_processors.assistant_status',
             'cart.context_processors.cart_summary',
+            'core.aqsa.navigation',
             'core.development.development_context',
             'core.luxury_campaigns.luxury_campaigns',
             'core.mobile_audit.mobile_audit_context',
