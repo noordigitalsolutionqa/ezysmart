@@ -1,20 +1,24 @@
-from django.shortcuts import render, get_object_or_404
-from django.db.models import Q
-from django.core.paginator import Paginator
 from decimal import Decimal, InvalidOperation
+
+from django.core.paginator import Paginator
+from django.db.models import F, Q
+from django.shortcuts import get_object_or_404, render
+
 from .models import Product, Category
+
+AQSA_SCOPE = Q(category__slug__startswith='aqsa-') | Q(category__parent__slug__startswith='aqsa-')
 
 
 def product_list(request):
     products = Product.objects.filter(
-        is_active=True,
-        category__is_active=True
-    ).select_related('category', 'brand')
+        AQSA_SCOPE, is_active=True, category__is_active=True
+    ).select_related('category', 'brand').distinct()
+    categories = Category.objects.filter(
+        slug__startswith='aqsa-', parent__isnull=True, is_active=True
+    ).order_by('name')
 
-    categories = Category.objects.filter(is_active=True)
-
-    query = request.GET.get('q', '').strip()
-    category = request.GET.get('category', '')
+    query = request.GET.get('q', '').strip()[:120]
+    category = request.GET.get('category', '').strip()
     sort = request.GET.get('sort', '')
     min_price = request.GET.get('min_price', '')
     max_price = request.GET.get('max_price', '')
@@ -26,14 +30,11 @@ def product_list(request):
             Q(category__name__icontains=query) |
             Q(brand__name__icontains=query)
         )
-
     if category:
-        products = products.filter(Q(category__slug=category) | Q(category__parent__slug=category))
-
-    for value, lookup in [
-        (min_price, 'price__gte'),
-        (max_price, 'price__lte')
-    ]:
+        products = products.filter(
+            Q(category__slug=category) | Q(category__parent__slug=category)
+        )
+    for value, lookup in ((min_price, 'price__gte'), (max_price, 'price__lte')):
         if value:
             try:
                 amount = Decimal(value)
@@ -42,66 +43,43 @@ def product_list(request):
             except (InvalidOperation, ValueError):
                 pass
 
+    if request.GET.get('stock') == '1':
+        products = products.filter(Q(stock__gt=0) | Q(variants__stock__gt=0)).distinct()
+
     collection = request.GET.get('collection', '')
     if collection == 'new':
         products = products.filter(is_new_arrival=True)
     elif collection == 'featured':
         products = products.filter(is_featured=True)
     elif collection == 'sale':
-        from django.db.models import F
         products = products.filter(mrp__gt=F('price'))
 
-    sorting = {
-        'price_low': 'price',
-        'price_high': '-price',
-        'newest': '-created_at',
-        'name': 'name',
-    }
-
-    products = products.order_by(
-        sorting.get(sort, '-created_at'), 'pk'
-    )
-
-    paginator = Paginator(products, 24)
-    page = paginator.get_page(request.GET.get('page'))
+    sorts = {'price_low': 'price', 'price_high': '-price', 'newest': '-created_at', 'name': 'name'}
+    products = products.order_by(sorts.get(sort, '-created_at'), 'pk')
+    page = Paginator(products, 24).get_page(request.GET.get('page'))
 
     return render(request, 'products/list.html', {
-        'products': page,
-        'page_obj': page,
-        'categories': categories,
-        'query': query,
-        'selected_category': category,
-        'sort': sort,
-        'min_price': min_price,
-        'max_price': max_price,
+        'products': page, 'page_obj': page, 'categories': categories,
+        'query': query, 'selected_category': category, 'sort': sort,
+        'min_price': min_price, 'max_price': max_price,
     })
 
 
 def product_detail(request, slug):
     product = get_object_or_404(
-        Product.objects.select_related('category', 'brand'),
-        slug=slug,
-        is_active=True,
-        category__is_active=True
+        Product.objects.filter(AQSA_SCOPE).select_related('category', 'brand'),
+        slug=slug, is_active=True, category__is_active=True
     )
-
     related = Product.objects.filter(
-        category=product.category,
-        is_active=True
-    ).exclude(pk=product.pk)[:4]
-
+        AQSA_SCOPE, category=product.category, is_active=True
+    ).exclude(pk=product.pk).distinct()[:4]
+    variants = product.variants.filter(is_active=True)
+    has_variants = variants.exists()
     return render(request, 'products/detail.html', {
-        'product': product,
-        'related_products': related,
-        'variants': product.variants.filter(is_active=True),
-        'has_variants': product.variants.exists(),
+        'product': product, 'related_products': related,
+        'variants': variants, 'has_variants': has_variants,
         'can_purchase': (
-            product.variants.filter(
-                is_active=True,
-                stock__gt=0
-            ).exists()
-            if product.variants.exists()
+            variants.filter(stock__gt=0).exists() if has_variants
             else product.stock > 0
         ),
-
     })

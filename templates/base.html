@@ -1,141 +1,37 @@
 {% load static %}
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}AQSA{% endblock %}</title>
-<link rel="stylesheet" href="{% static 'css/store.css' %}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151515">
+<meta name="description" content="AQSA modest fashion — abayas, hijabs, kaftans, thobes, prayer wear and everyday elegance.">
+<title>{% block title %}AQSA | Modest Fashion{% endblock %}</title>
+<link rel="icon" type="image/svg+xml" href="{% static 'images/aqsa-mark.svg' %}">
 {% include 'pwa/head.html' %}
-
-<link rel="stylesheet"
-href="{% static 'css/premium.css' %}">
-
-
-<link rel="stylesheet"
-href="{% static 'css/product-detail.css' %}">
-
-
-<meta name="ezy-image-fallback"
-content="{% static 'images/product-placeholder.svg' %}">
-
-<link rel="stylesheet"
-href="{% static 'css/home-offers.css' %}">
-
-<link rel="stylesheet"
-href="{% static 'css/visual-categories.css' %}">
-
-<link rel="stylesheet"
-href="{% static 'css/premium-v2.css' %}">
-
-<link rel="stylesheet"
-href="{% static 'css/storefront-final.css' %}">
-
-<link rel="stylesheet"
-href="{% static 'css/fashion-hero.css' %}">
-
-
-
-<link rel="stylesheet"
-href="{% static 'css/dubai-modern.css' %}">
-<link rel="stylesheet" href="{% static 'css/dubai-refinement.css' %}?v=82540071da9d">
-<link rel="stylesheet" href="{% static 'css/fashion-studio.css' %}?v=1903cf34deb7">
-<link rel="stylesheet" href="{% static 'css/luxury-campaigns.css' %}?v=7363c0ef11e8">
-<link rel="stylesheet" href="{% static 'css/luxury-detail.css' %}?v=40787e5b86b2">
-<link rel="stylesheet" href="{% static 'css/premium-wishlist.css' %}?v=42e8a0f0b8ad">
-<link rel="stylesheet" href="{% static 'css/premium-bag.css' %}?v=5c6f77eba964">
-<link rel="stylesheet" href="{% static 'css/luxury-checkout.css' %}?v=ef81527cc115">
-<link rel="stylesheet" href="{% static 'css/premium-account.css' %}?v=76e19b4356b5">
-<link rel="stylesheet" href="{% static 'css/premium-tracking.css' %}?v=8c7cc3e3a183">
-<link rel="stylesheet" href="{% static 'css/assistant-v2.css' %}?v=7bc699ae1d39">
-<link rel="stylesheet" href="{% static 'css/performance.css' %}?v=16cf27d8e673">
-<link rel="stylesheet" href="{% static 'css/mobile-refinement.css' %}?v=4c3362448960">
-<style>
-body{background:#faf7f2;color:#151515}.ezy-header{background:#faf7f2;color:#151515}.ezy-brand{letter-spacing:.16em;color:#151515}.aqsa-nav{display:flex;gap:1.2rem;overflow:auto;padding:14px 20px;justify-content:safe center;border-bottom:1px solid #c5a572;background:#faf7f2}.aqsa-nav a{white-space:nowrap;color:#151515;text-decoration:none;font-size:13px}.aqsa-hero{padding:clamp(40px,9vw,110px) 24px;background:#151515;color:#faf7f2;text-align:center;margin:16px 0 32px}.aqsa-hero h1{font-family:Georgia,serif;font-size:clamp(36px,7vw,80px);font-weight:400;margin:12px 0}.aqsa-hero a{display:inline-block;background:#c5a572;color:#151515;padding:14px 28px;text-decoration:none;margin-top:16px}.aqsa-collections{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:24px 0}.aqsa-collections a{background:#fff;border:1px solid #e5d8c8;padding:28px 12px;text-align:center;color:#151515;text-decoration:none;font-family:Georgia,serif;font-size:20px}
-</style></head>
-
-
-
-
-
-
-
-
-
+<link rel="stylesheet" href="{% static 'css/store.css' %}">
+<link rel="stylesheet" href="{% static 'css/premium.css' %}">
+<link rel="stylesheet" href="{% static 'css/product-detail.css' %}">
+<link rel="stylesheet" href="{% static 'css/aqsa.css' %}">
+</head>
 <body>
-
-<div class="announcement">
-    DISCOVER YOUR EVERYDAY ELEGANCE
-</div>
-
+{% if aqsa_demo_mode %}
+<div class="aqsa-preview" role="status">DESIGN PREVIEW · SAMPLE PRODUCTS · PURCHASING DISABLED · DATA MAY RESET</div>
+{% else %}
+<div class="aqsa-announcement">Timeless modest fashion · Designed for everyday elegance</div>
+{% endif %}
 {% include 'components/premium_header.html' %}
-
-<main>
-{% for message in messages %}
-<div class="site-message">{{ message }}</div>
-{% endfor %}
-
-
-{% include 'discovery/searchbar.html' %}
-{% include 'pwa/install.html' %}
-{% block content %}{% endblock %}
-</main>
-
-<footer>
-    <h2>AQSA</h2>
-    <p>Modest fashion for women, men and children.</p>
-    <p>Modesty. Redefined.</p>
-    <p>&copy; {% now "Y" %} AQSA.</p>
-
-<a href="{% url 'image_credits' %}">
-    Image Credits
-</a>
+{% for message in messages %}<div class="site-message">{{ message }}</div>{% endfor %}
+<main id="main">{% block content %}{% endblock %}</main>
+<footer class="aqsa-footer">
+  <div class="ezy-container aqsa-footer-grid">
+    <div><div class="aqsa-footer-brand">AQSA <span>أقصى</span></div><p>MODEST FASHION</p><p>Modesty. Redefined.</p></div>
+    <div><h3>Explore</h3><a href="{% url 'products:list' %}">All collections</a><a href="{% url 'products:list' %}?category=aqsa-abayas-pardhas">Abayas & Pardhas</a><a href="{% url 'products:list' %}?category=aqsa-hijabs">Hijabs</a></div>
+    <div><h3>Information</h3><a href="{% url 'legal:directory' %}">Policies & information</a><a href="{% url 'accounts:login' %}">My account</a></div>
+  </div>
+  <p class="aqsa-copyright">© {% now "Y" %} AQSA · An Ezy Smart Shop initiative</p>
 </footer>
-
-
-
-
-{% if ezy_assistant_enabled %}
-    {% include 'assistant/widget.html' %}
-{% endif %}
-
-{% include 'seo/consent.html' %}
-{% include 'components/bottom_navigation.html' %}
-
 <script src="{% static 'js/premium.js' %}" defer></script>
-
-
-<script src="{% static 'js/product-detail.js' %}"
-defer></script>
-
-
-<script src="{% static 'js/image-repair.js' %}" defer></script>
-
-<script src="{% static 'js/home-offers.js' %}" defer></script>
-<script defer src="{% static 'js/luxury-campaigns.js' %}?v=1843e8ddf20c"></script>
-<script defer src="{% static 'js/luxury-detail.js' %}?v=342251d2f7ff"></script>
-<script defer src="{% static 'js/premium-bag.js' %}?v=bfb617b3b862"></script>
-<script defer src="{% static 'js/luxury-checkout.js' %}?v=ee61566eb168"></script>
-<script defer src="{% static 'js/assistant-v2.js' %}?v=16296a7ee8dd"></script>
-<script defer src="{% static 'js/mobile-layout.js' %}?v=314293099aca"></script>
-
-
-<!-- EZY MOBILE AUDIT START -->
-
-{% if ezy_mobile_audit_enabled %}
-
-<link rel="stylesheet"
-      href="{% static 'css/mobile-audit.css' %}">
-
-<script defer
-        src="{% static 'js/mobile-audit.js' %}">
-</script>
-
-{% endif %}
-
-<!-- EZY MOBILE AUDIT END -->
-
+<script src="{% static 'js/product-detail.js' %}" defer></script>
 </body>
-
-
 </html>

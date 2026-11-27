@@ -1,64 +1,15 @@
-<header class="ezy-header">
-
-<div class="ezy-container ezy-header-inner">
-
-<a class="ezy-icon-button"
-href="{% url 'products:list' %}"
-aria-label="Browse collections">
-
-{% include 'components/icon.html' with name='grid' %}
-
-</a>
-
-<a href="{% url 'home' %}"
-class="ezy-brand">
-
-<span>AQSA</span>
-
-<small>MODEST FASHION</small>
-
-</a>
-
-<div class="ezy-header-actions">
-
-<a class="ezy-icon-button"
-href="{% url 'cart:detail' %}"
-aria-label="Shopping bag">
-
-{% include 'components/icon.html' with name='bag' %}
-
-{% if cart_count %}
-<span class="ezy-cart-count">
-{{ cart_count }}
-</span>
-{% endif %}
-
-</a>
-
-{% if request.user.is_authenticated %}
-
-<a class="ezy-icon-button"
-href="{% url 'accounts:dashboard' %}"
-aria-label="My account">
-
-{% include 'components/icon.html' with name='user' %}
-
-</a>
-
-{% else %}
-
-<a class="ezy-icon-button"
-href="{% url 'accounts:login' %}"
-aria-label="Sign in">
-
-{% include 'components/icon.html' with name='user' %}
-
-</a>
-
-{% endif %}
-
+{% load static %}
+<header class="ezy-header aqsa-header">
+<div class="ezy-container aqsa-header-row">
+<a class="aqsa-menu-link" href="{% url 'products:list' %}" aria-label="Browse collections">☰ <span>COLLECTIONS</span></a>
+<a class="ezy-brand aqsa-brand" href="{% url 'home' %}"><span>AQSA</span><small>MODEST FASHION</small></a>
+<div class="aqsa-header-actions">
+<a href="{% url 'products:list' %}" aria-label="Search collections">⌕</a>
+<a href="{% if request.user.is_authenticated %}{% url 'accounts:dashboard' %}{% else %}{% url 'accounts:login' %}{% endif %}" aria-label="Account">♙</a>
+<a href="{% url 'cart:detail' %}" aria-label="Bag">♧{% if cart_count %}<sup>{{ cart_count }}</sup>{% endif %}</a>
 </div>
-
 </div>
-
-<nav class="aqsa-nav" aria-label="Collections">{% for item in aqsa_navigation %}<a href="{% url 'products:list' %}?{{ item.query }}">{{ item.name }}</a>{% endfor %}</nav></header>
+<nav class="aqsa-nav ezy-container" aria-label="Shop by collection">
+{% for item in aqsa_navigation %}<a href="{% url 'products:list' %}?{{ item.query }}">{{ item.name }}</a>{% endfor %}
+</nav>
+</header>

@@ -1,15 +1,17 @@
 {
-  "name": "EZY Smart Shop",
-  "short_name": "EZY Smart Shop",
+  "name": "AQSA — Modest Fashion",
+  "short_name": "AQSA",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#FAF7F2",
+  "theme_color": "#151515",
   "icons": [
-    { "src": "/static/pwa/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/static/pwa/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/static/pwa/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/static/images/aqsa-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ]
 }

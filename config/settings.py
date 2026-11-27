@@ -5,70 +5,29 @@ from django.core.exceptions import ImproperlyConfigured
 from .database_production import production_database
 from .performance import configure_performance
 from .security import (
-    ALLOWED_HOSTS,
-    AXES_COOLOFF_TIME,
-    AXES_ENABLE_ACCESS_FAILURE_LOG,
-    AXES_FAILURE_LIMIT,
-    AXES_LOCKOUT_PARAMETERS,
-    AXES_RESET_ON_SUCCESS,
-    BASE_DIR,
-    CSRF_COOKIE_SAMESITE,
-    CSRF_COOKIE_SECURE,
-    CSRF_TRUSTED_ORIGINS,
-    DATA_UPLOAD_MAX_MEMORY_SIZE,
-    DATA_UPLOAD_MAX_NUMBER_FIELDS,
-    DATA_UPLOAD_MAX_NUMBER_FILES,
-    DEBUG,
-    FILE_UPLOAD_MAX_MEMORY_SIZE,
-    PASSWORD_HASHERS,
-    SECRET_KEY,
-    SECURE_CONTENT_TYPE_NOSNIFF,
-    SECURE_CROSS_ORIGIN_OPENER_POLICY,
-    SECURE_HSTS_SECONDS,
-    SECURE_REFERRER_POLICY,
-    SECURE_SSL_REDIRECT,
-    SESSION_COOKIE_AGE,
-    SESSION_COOKIE_HTTPONLY,
-    SESSION_COOKIE_SAMESITE,
-    SESSION_COOKIE_SECURE,
-    SESSION_SAVE_EVERY_REQUEST,
-    X_FRAME_OPTIONS,
+    ALLOWED_HOSTS, AXES_COOLOFF_TIME, AXES_ENABLE_ACCESS_FAILURE_LOG,
+    AXES_FAILURE_LIMIT, AXES_LOCKOUT_PARAMETERS, AXES_RESET_ON_SUCCESS,
+    BASE_DIR, CSRF_COOKIE_SAMESITE, CSRF_COOKIE_SECURE,
+    CSRF_TRUSTED_ORIGINS, DATA_UPLOAD_MAX_MEMORY_SIZE,
+    DATA_UPLOAD_MAX_NUMBER_FIELDS, DATA_UPLOAD_MAX_NUMBER_FILES, DEBUG,
+    FILE_UPLOAD_MAX_MEMORY_SIZE, PASSWORD_HASHERS, SECRET_KEY,
+    SECURE_CONTENT_TYPE_NOSNIFF, SECURE_CROSS_ORIGIN_OPENER_POLICY,
+    SECURE_HSTS_SECONDS, SECURE_REFERRER_POLICY, SECURE_SSL_REDIRECT,
+    SESSION_COOKIE_AGE, SESSION_COOKIE_HTTPONLY, SESSION_COOKIE_SAMESITE,
+    SESSION_COOKIE_SECURE, SESSION_SAVE_EVERY_REQUEST, X_FRAME_OPTIONS,
     env_bool,
 )
 
-
 INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'axes',
-    'django_filters',
-    'rest_framework',
-    'accounting',
-    'accounts',
-    'assistant',
-    'cart',
-    'core',
-    'dashboard',
-    'discovery',
-    'hardening',
-    'inventory',
-    'loyalty',
-    'marketing',
-    'notifications',
-    'orders',
-    'payments',
-    'procurement',
-    'products',
-    'pwa',
-    'reviews',
-    'seo',
-    'shipping',
-    'support',
-    'wishlist',
+    'django.contrib.admin', 'django.contrib.auth',
+    'django.contrib.contenttypes', 'django.contrib.sessions',
+    'django.contrib.messages', 'django.contrib.staticfiles',
+    'axes', 'django_filters', 'rest_framework',
+    'accounting', 'accounts', 'assistant', 'cart', 'core',
+    'dashboard', 'discovery', 'hardening', 'inventory',
+    'loyalty', 'marketing', 'notifications', 'orders',
+    'payments', 'procurement', 'products', 'pwa', 'reviews',
+    'seo', 'shipping', 'support', 'wishlist',
 ]
 
 MIDDLEWARE = [
@@ -84,6 +43,7 @@ MIDDLEWARE = [
     'discovery.middleware.RecentlyViewedMiddleware',
     'seo.middleware.TrafficMiddleware',
     'axes.middleware.AxesMiddleware',
+    'core.aqsa.PreviewNoCheckoutMiddleware',
 ]
 
 if DEBUG:
@@ -110,9 +70,6 @@ TEMPLATES = [{
             'cart.context_processors.cart_summary',
             'core.aqsa.navigation',
             'core.development.development_context',
-            'core.luxury_campaigns.luxury_campaigns',
-            'core.mobile_audit.mobile_audit_context',
-            'core.premium_categories.premium_category_context',
             'marketing.context_processors.promotions',
             'marketing.context_processors.coupon_summary',
             'seo.context_processors.analytics_preferences',
@@ -120,11 +77,17 @@ TEMPLATES = [{
     },
 }]
 
-if DEBUG:
+# Isolated, EPHEMERAL preview only. A commercial AQSA launch must use
+# PostgreSQL with its own persistent database; never reuse the EZY DB.
+AQSA_DEMO_MODE = env_bool('AQSA_DEMO_MODE', False)
+AQSA_PREVIEW_SQLITE = env_bool('AQSA_PREVIEW_SQLITE', False)
+if AQSA_PREVIEW_SQLITE and not AQSA_DEMO_MODE:
+    raise ImproperlyConfigured('AQSA_PREVIEW_SQLITE requires AQSA_DEMO_MODE=yes.')
+if DEBUG or AQSA_PREVIEW_SQLITE:
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
+            'NAME': BASE_DIR / ('aqsa-preview.sqlite3' if AQSA_PREVIEW_SQLITE else 'db.sqlite3'),
         },
     }
 else:
@@ -134,21 +97,16 @@ AUTHENTICATION_BACKENDS = [
     'axes.backends.AxesStandaloneBackend',
     'django.contrib.auth.backends.ModelBackend',
 ]
-
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': f'django.contrib.auth.password_validation.{validator}'}
     for validator in (
-        'UserAttributeSimilarityValidator',
-        'MinimumLengthValidator',
-        'CommonPasswordValidator',
-        'NumericPasswordValidator',
+        'UserAttributeSimilarityValidator', 'MinimumLengthValidator',
+        'CommonPasswordValidator', 'NumericPasswordValidator',
     )
 ]
-
 LOGIN_URL = 'accounts:login'
 LOGIN_REDIRECT_URL = 'accounts:dashboard'
 LOGOUT_REDIRECT_URL = 'home'
-
 LANGUAGE_CODE = 'en-in'
 TIME_ZONE = 'Asia/Kolkata'
 USE_I18N = True
@@ -161,7 +119,9 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
-SITE_URL = os.getenv('DJANGO_SITE_URL', 'http://localhost:8000' if DEBUG else '')
+SITE_URL = os.getenv('DJANGO_SITE_URL') or os.getenv(
+    'RENDER_EXTERNAL_URL', 'http://localhost:8000' if DEBUG else ''
+)
 if not SITE_URL:
     raise ImproperlyConfigured('DJANGO_SITE_URL is required in production.')
 SEO_INDEXING_ENABLED = env_bool('DJANGO_SEO_INDEXING_ENABLED')
@@ -171,6 +131,5 @@ EMAIL_BACKEND = os.getenv(
     'django.core.mail.backends.console.EmailBackend' if DEBUG
     else 'django.core.mail.backends.dummy.EmailBackend',
 )
-DEFAULT_FROM_EMAIL = os.getenv('DJANGO_DEFAULT_FROM_EMAIL', 'webmaster@localhost')
-
+DEFAULT_FROM_EMAIL = os.getenv('DJANGO_DEFAULT_FROM_EMAIL', 'hello@aqsa.example')
 configure_performance(globals())
