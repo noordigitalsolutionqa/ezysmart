@@ -28,7 +28,7 @@ def product_list(request):
         )
 
     if category:
-        products = products.filter(category__slug=category)
+        products = products.filter(Q(category__slug=category) | Q(category__parent__slug=category))
 
     for value, lookup in [
         (min_price, 'price__gte'),
@@ -41,6 +41,15 @@ def product_list(request):
                     products = products.filter(**{lookup: amount})
             except (InvalidOperation, ValueError):
                 pass
+
+    collection = request.GET.get('collection', '')
+    if collection == 'new':
+        products = products.filter(is_new_arrival=True)
+    elif collection == 'featured':
+        products = products.filter(is_featured=True)
+    elif collection == 'sale':
+        from django.db.models import F
+        products = products.filter(mrp__gt=F('price'))
 
     sorting = {
         'price_low': 'price',
