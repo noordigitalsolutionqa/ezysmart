@@ -17,7 +17,7 @@
     <div class="aqsa-editorial-bottom"><span>01 / 03</span><span>MODESTY. REDEFINED.</span></div>
   </div>
   <div class="aqsa-editorial-visual">
-    <img src="{% static 'images/aqsa-editorial-campaign.svg' %}" alt="Stylised fashion illustration of a flowing modest outfit against a warm architectural arch" fetchpriority="high" width="800" height="1000">
+    <div class="aqsa-live-photo aqsa-photo-hero" role="img" aria-label="Editorial stock photograph of modest beige abaya fashion, not an AQSA product photograph"></div>
     <div class="aqsa-editorial-photo-note">A STUDY IN TIMELESS ELEGANCE <span>↗</span></div>
   </div>
 </section>
@@ -37,17 +37,17 @@
   </div>
   <div class="aqsa-editorial-cards">
     <a class="aqsa-editorial-card aqsa-edit-abaya" href="{% url 'products:list' %}?category=aqsa-abayas-pardhas">
-      <img src="{% static 'images/aqsa-edit-abaya.svg' %}" alt="Illustrated flowing abaya design" loading="lazy" width="560" height="680">
+      <div class="aqsa-live-photo aqsa-photo-abaya" role="img" aria-label="An editorial stock photograph of a woman wearing modest fashion; not an AQSA product photograph"></div>
       <span class="aqsa-editorial-card-number">01 / THE SIGNATURE</span>
       <span class="aqsa-editorial-card-bottom"><span><strong>Abayas &amp; Pardhas</strong><small>THE TIMELESS EDIT</small></span><b aria-hidden="true">↗</b></span>
     </a>
     <a class="aqsa-editorial-card aqsa-edit-hijab" href="{% url 'products:list' %}?category=aqsa-hijabs">
-      <img src="{% static 'images/aqsa-edit-hijab.svg' %}" alt="Illustrated modest hijab fashion silhouette" loading="lazy" width="560" height="680">
+      <div class="aqsa-live-photo aqsa-photo-hijab" role="img" aria-label="An editorial stock photograph of hijab fashion; not an AQSA product photograph"></div>
       <span class="aqsa-editorial-card-number">02 / THE EVERYDAY</span>
       <span class="aqsa-editorial-card-bottom"><span><strong>Hijabs</strong><small>THE ESSENTIAL EDIT</small></span><b aria-hidden="true">↗</b></span>
     </a>
     <a class="aqsa-editorial-card aqsa-edit-mens" href="{% url 'products:list' %}?category=aqsa-men">
-      <img src="{% static 'images/aqsa-edit-thobe.svg' %}" alt="Illustrated traditional men's thobe design" loading="lazy" width="560" height="680">
+      <div class="aqsa-live-photo aqsa-photo-thobe" role="img" aria-label="An editorial stock photograph of traditional menswear; not an AQSA product photograph"></div>
       <span class="aqsa-editorial-card-number">03 / THE CLASSIC</span>
       <span class="aqsa-editorial-card-bottom"><span><strong>Men's Collection</strong><small>THE REFINED EDIT</small></span><b aria-hidden="true">↗</b></span>
     </a>
@@ -63,6 +63,18 @@
       {% endfor %}
     </div>
   </div>
+  <div class="aqsa-style-discovery" aria-label="Shop by style">
+    <div class="aqsa-style-kicker">SHOP BY STYLE <span aria-hidden="true">—</span></div>
+    <div class="aqsa-style-links">
+      <a href="{% url 'products:list' %}?category=aqsa-abayas-pardhas-classic-black">Black Abayas <span>↗</span></a>
+      <a href="{% url 'products:list' %}?category=aqsa-abayas-pardhas-front-open">Front Open <span>↗</span></a>
+      <a href="{% url 'products:list' %}?category=aqsa-hijabs-jersey">Jersey Hijabs <span>↗</span></a>
+      <a href="{% url 'products:list' %}?category=aqsa-women-co-ord-sets">Co-ord Sets <span>↗</span></a>
+      <a href="{% url 'products:list' %}?category=aqsa-men-thobes">Thobes <span>↗</span></a>
+      <a href="{% url 'products:list' %}?category=aqsa-hajj-umrah">Hajj &amp; Umrah <span>↗</span></a>
+    </div>
+  </div>
+</div>
 </section>
 
 {% if premium_featured %}

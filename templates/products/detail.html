@@ -10,7 +10,7 @@
 <div class="aqsa-detail-info"><span class="aqsa-kicker">{{ product.category.name }}</span><h1>{{ product.name }}</h1><p class="aqsa-detail-price">₹{{ product.price }}{% if product.mrp > product.price %} <del>₹{{ product.mrp }}</del>{% endif %}</p>
 <p class="aqsa-detail-description">{{ product.short_description|default:product.description }}</p>
 <div class="aqsa-detail-divider"></div>
-{% if aqsa_demo_mode %}<p class="aqsa-note">This is a catalogue design preview. Images and prices are illustrative. Ordering is disabled until stock, pricing, payment and shipping are verified.</p>
+{% if aqsa_demo_mode %}<div class="aqsa-preview-sizing" aria-label="Sample size selector (not active)"><strong>SIZE OPTIONS · ILLUSTRATIVE</strong><div><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span><span>2XL</span></div></div><p class="aqsa-note">This is an aesthetic store demo. The product illustration, price and description are concepts—not verified inventory. Ordering is disabled until actual product photographs, stock, payment and delivery are configured.</p>
 {% elif can_purchase %}
 <form method="post" action="{% url 'cart:add' product.pk %}">{% csrf_token %}
 {% if has_variants %}<label for="aqsa-variant">SIZE / COLOUR</label><select name="variant" id="aqsa-variant" required><option value="">Select an option</option>{% for variant in variants %}<option value="{{ variant.pk }}" {% if not variant.stock %}disabled{% endif %}>{{ variant.size }} {{ variant.color }} — ₹{{ variant.price }}{% if not variant.stock %} (Sold out){% endif %}</option>{% endfor %}</select>{% endif %}

@@ -41,3 +41,14 @@ PREVIEW_PRODUCTS = (
 )
 
 PREVIEW_PHOTOS = {(item['sku'], item['slug']): item['photo'] for item in PREVIEW_PRODUCTS}
+
+
+# AQSA own-stock shop design samples. These assets are original vector
+# illustrations of possible garments, not photography or actual inventory.
+# The real images must be supplied/generated for each verified SKU before sale.
+AQSA_SAMPLE_PHOTOS = {
+    (f'AQSA-SAMPLE-{number:03d}', f'aqsa-sample-{number:03d}'):
+    f'images/aqsa-samples/{number:03d}.svg'
+    for number in range(1, 21)
+}
+PREVIEW_PHOTOS.update(AQSA_SAMPLE_PHOTOS)

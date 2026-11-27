@@ -1,0 +1,35 @@
+/* AQSA photo-led storefront — Pexels editorial demo photography, not product photos. */
+/* Original SVG illustrations remain as offline fallbacks to external editorial imagery. */
+.aqsa-photo-hero{
+  background-image:url('https://images.pexels.com/photos/13791550/pexels-photo-13791550.jpeg?auto=compress&cs=tinysrgb&w=1400'),url('/static/images/aqsa-editorial-campaign.svg');
+  background-size:cover,cover;background-position:center center,center center;
+}
+.aqsa-photo-abaya{
+  background-image:url('https://images.pexels.com/photos/13791549/pexels-photo-13791549.jpeg?auto=compress&cs=tinysrgb&w=900'),url('/static/images/aqsa-edit-abaya.svg');
+  background-size:cover,cover;background-position:center 18%,center center;
+}
+.aqsa-photo-hijab{
+  background-image:url('https://images.pexels.com/photos/7816144/pexels-photo-7816144.jpeg?auto=compress&cs=tinysrgb&w=900'),url('/static/images/aqsa-edit-hijab.svg');
+  background-size:cover,cover;background-position:center 18%,center center;
+}
+.aqsa-photo-thobe{
+  background-image:url('https://images.pexels.com/photos/10080096/pexels-photo-10080096.jpeg?auto=compress&cs=tinysrgb&w=900'),url('/static/images/aqsa-edit-thobe.svg');
+  background-size:cover,cover;background-position:center 22%,center center;
+}
+.aqsa-live-photo{width:100%;height:100%;position:absolute;inset:0;display:block;transition:transform .5s ease}
+.aqsa-editorial-visual:hover .aqsa-live-photo,.aqsa-editorial-card:hover .aqsa-live-photo{transform:scale(1.025)}
+.aqsa-photo-credit{font-size:10px!important;text-align:center;letter-spacing:.04em;margin:10px 16px!important}
+.aqsa-photo-credit a{text-decoration:underline;color:#d5bd94;display:inline}
+.aqsa-style-discovery{margin-top:35px;padding-top:25px;border-top:1px solid #cfc4b2}
+.aqsa-style-kicker{font-size:10px;letter-spacing:.2em;font-weight:700;color:#796855;margin-bottom:18px}
+.aqsa-style-links{display:flex;flex-wrap:wrap;gap:10px}
+.aqsa-style-links a{display:inline-flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 15px;background:#f9f6ef;border:1px solid #d7c8b5;font-size:12px;min-height:44px;color:#312f2a}
+.aqsa-style-links a:hover{background:#201e1b;color:#fff;border-color:#201e1b}
+.aqsa-style-links a span{font-size:16px;color:#987851}
+.aqsa-preview-sizing{margin-bottom:25px}
+.aqsa-preview-sizing strong{font-size:10px;letter-spacing:.13em;color:#7b705e}
+.aqsa-preview-sizing>div{display:flex;flex-wrap:wrap;gap:9px;margin-top:11px}
+.aqsa-preview-sizing>div>span{display:inline-flex;min-width:41px;height:43px;align-items:center;justify-content:center;border:1px solid #d4c9b9;background:#ece5da;color:#756a5d;font-size:12px}
+.aqsa-product-image img{object-fit:cover!important;background:#ddd0c0}
+@media(max-width:740px){.aqsa-photo-hero{background-position:center 25%,center center}.aqsa-style-links{gap:8px}.aqsa-style-links a{font-size:11px;padding:11px;gap:10px}}
+@media(prefers-reduced-motion:reduce){.aqsa-live-photo{transition:none}}
