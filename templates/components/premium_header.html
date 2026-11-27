@@ -13,9 +13,9 @@ aria-label="Browse collections">
 <a href="{% url 'home' %}"
 class="ezy-brand">
 
-<span>EZY</span> SMART SHOP
+<span>AQSA</span>
 
-<small>SHOP SMART. LIVE STYLISH.</small>
+<small>MODEST FASHION</small>
 
 </a>
 
@@ -61,4 +61,4 @@ aria-label="Sign in">
 
 </div>
 
-</header>
+<nav class="aqsa-nav" aria-label="Collections">{% for item in aqsa_navigation %}<a href="{% url 'products:list' %}?{{ item.query }}">{{ item.name }}</a>{% endfor %}</nav></header>
