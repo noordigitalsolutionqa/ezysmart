@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="An editorial illustration of elegant modest fashion">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7c6af"/><stop offset=".48" stop-color="#ad967b"/><stop offset="1" stop-color="#786553"/></linearGradient>
+<linearGradient id="arch" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b7a28b"/><stop offset="1" stop-color="#e2d3bc"/></linearGradient>
+<linearGradient id="coat" x1="0" y1="0" x2="1" y2=".3"><stop stop-color="#211f1f"/><stop offset=".5" stop-color="#514842"/><stop offset="1" stop-color="#282726"/></linearGradient>
+<linearGradient id="hijab" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#e6d5bb"/><stop offset=".55" stop-color="#c1ad90"/><stop offset="1" stop-color="#7f6d58"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#f4ead9" stop-opacity=".9"/><stop offset="1" stop-color="#f4ead9" stop-opacity="0"/></radialGradient>
+<filter id="shade"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<rect width="800" height="1000" fill="url(#wall)"/>
+<path d="M20 1000V422C20 180 162 85 379 85S746 210 746 422V1000Z" fill="#9a856f" stroke="#eadcc7" stroke-width="10"/>
+<path d="M58 1000V432C58 216 186 132 378 132S700 227 700 432V1000Z" fill="url(#arch)"/>
+<path d="M93 1000V461C93 292 188 187 378 187S668 295 668 461V1000Z" fill="#cbbba3" opacity=".65"/>
+<ellipse cx="270" cy="350" rx="270" ry="420" fill="url(#glow)"/>
+<path d="M0 795H800V1000H0Z" fill="#9f896f" opacity=".45"/>
+<ellipse cx="426" cy="931" rx="285" ry="42" fill="#4b3a2b" opacity=".38" filter="url(#shade)"/>
+<!-- figure, deliberately stylized/faceless (not a product photograph) -->
+<path d="M390 208c-49 0-94 41-98 115-4 59 17 97 35 127l-41 48 116 73 114-70-41-52c17-29 36-67 33-123-4-78-51-118-118-118Z" fill="url(#hijab)"/>
+<path d="M391 261c-30 0-50 26-50 59 0 43 24 81 49 81s48-39 48-81c0-33-18-59-47-59Z" fill="#b29a81"/>
+<path d="M367 273c-6 51-26 79-31 96-14-28-27-72-6-100l38-29Z" fill="#e9d7bf"/>
+<path d="M333 316c-19 42-12 98-63 169l-37 55 94 64 76-116-21-55-31-68Z" fill="#e0cbb0" opacity=".9"/>
+<path d="M458 315c27 43 28 105 70 165l32 55-95 59-65-112 22-61 27-60Z" fill="#8d795f" opacity=".9"/>
+<path d="M353 408c-38 41-66 63-92 99l-103 306c-25 67-28 121-35 166 146 27 411 37 598-1-12-67-26-126-58-191l-124-274c-28-43-62-75-96-104l-43 60Z" fill="url(#coat)"/>
+<path d="M347 422c17 55 27 138 34 228 4 129-4 257-27 334" fill="none" stroke="#8b7766" stroke-width="8" opacity=".34"/>
+<path d="M443 420c-12 62-20 146-11 227 14 121 33 255 61 337" fill="none" stroke="#b99d84" stroke-width="8" opacity=".24"/>
+<path d="M285 512c-35 69-71 190-108 347" fill="none" stroke="#897c6e" stroke-width="12" opacity=".33"/>
+<path d="M509 516c52 109 92 222 122 347" fill="none" stroke="#897c6e" stroke-width="12" opacity=".26"/>
+<path d="M390 404c-19 23-39 45-49 79 32 42 52 57 56 57 5 0 32-26 54-61-12-33-30-56-61-75Z" fill="#b5a087"/>
+<path d="M392 428v546" stroke="#bba68d" stroke-width="2" opacity=".35"/>
+<path d="M295 545c-47 63-67 167-101 290" stroke="#171817" stroke-width="27" stroke-linecap="round" opacity=".6"/>
+<path d="M518 545c61 103 79 190 115 290" stroke="#2e2928" stroke-width="27" stroke-linecap="round" opacity=".45"/>
+<text x="55" y="940" font-family="Georgia,serif" font-size="18" fill="#fff5e5" letter-spacing="8">AQSA STUDIO</text>
+</svg>

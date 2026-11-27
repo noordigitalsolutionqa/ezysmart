@@ -1,43 +1,97 @@
 {% extends 'base.html' %}
-{% block title %}AQSA — Modesty. Redefined.{% endblock %}
+{% load static %}
+{% block title %}AQSA — A Modern Expression of Modesty{% endblock %}
 {% block content %}
-<section class="aqsa-hero">
-<div class="aqsa-hero-inner ezy-container">
-<div class="aqsa-hero-copy">
-<span class="aqsa-kicker">THE ART OF MODEST DRESSING</span>
-<p class="aqsa-arabic" lang="ar">أقصى</p>
-<h1>Effortlessly<br><em>modest.</em><br>Distinctively you.</h1>
-<p class="aqsa-hero-sub">Thoughtful pieces for the moments that matter. Discover timeless modest fashion for women, men and children.</p>
-<a class="aqsa-button" href="{% url 'products:list' %}">DISCOVER THE COLLECTION <span aria-hidden="true">↗</span></a>
-</div>
-<div class="aqsa-hero-art" aria-hidden="true"><div class="aqsa-hero-frame"><div class="aqsa-moon"></div><div class="aqsa-gown"></div></div><span>THE AQSA EDIT · 2026</span></div>
-</div>
+<section class="aqsa-editorial-hero" aria-labelledby="aqsa-hero-title">
+  <div class="aqsa-editorial-copy">
+    <div class="aqsa-editorial-kicker"><span class="aqsa-dot"></span> AQSA / THE MODEST EDIT <span>EST. 2026</span></div>
+    <div class="aqsa-editorial-main">
+      <p class="aqsa-edition">THE NEW COLLECTION — ISSUE 01</p>
+      <h1 id="aqsa-hero-title">Grace in<br><em>every</em> detail<span class="aqsa-period">.</span></h1>
+      <p class="aqsa-editorial-description">A considered wardrobe for a life beautifully lived. Discover modest dressing, reimagined for every day.</p>
+      <div class="aqsa-editorial-buttons">
+        <a href="{% url 'products:list' %}" class="aqsa-editorial-button">EXPLORE COLLECTIONS <span aria-hidden="true">↗</span></a>
+        <a href="{% url 'products:list' %}?category=aqsa-abayas-pardhas" class="aqsa-editorial-textlink">DISCOVER ABAYAS <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="aqsa-editorial-bottom"><span>01 / 03</span><span>MODESTY. REDEFINED.</span></div>
+  </div>
+  <div class="aqsa-editorial-visual">
+    <img src="{% static 'images/aqsa-editorial-campaign.svg' %}" alt="Stylised fashion illustration of a flowing modest outfit against a warm architectural arch" fetchpriority="high" width="800" height="1000">
+    <div class="aqsa-editorial-photo-note">A STUDY IN TIMELESS ELEGANCE <span>↗</span></div>
+  </div>
 </section>
-<section class="ezy-container aqsa-home-section">
-<div class="aqsa-section-intro"><span class="aqsa-kicker">CURATED FOR YOU</span><h2>Find your <em>signature look.</em></h2><p>From everyday essentials to occasion-ready silhouettes.</p></div>
-<div class="aqsa-category-grid">
-{% for category in premium_categories %}
-<a class="aqsa-category-card aqsa-category-{{ forloop.counter }}" href="{% url 'products:list' %}?category={{ category.slug|urlencode }}">
-<div class="aqsa-category-decoration" aria-hidden="true"><span>✦</span></div>
-<span class="aqsa-category-index">0{{ forloop.counter }}</span>
-<h3>{{ category.name }}</h3>
-<span class="aqsa-category-arrow" aria-hidden="true">↗</span>
-</a>
-{% endfor %}
+
+<div class="aqsa-values-bar" aria-label="Store highlights">
+  <div class="ezy-container aqsa-values-inner">
+    <span>✦ &nbsp; THOUGHTFULLY CURATED</span>
+    <span>◆ &nbsp; MODEST STYLE FOR EVERYONE</span>
+    <span>✧ &nbsp; EVERYDAY TO OCCASION</span>
+  </div>
 </div>
+
+<section class="ezy-container aqsa-home-section aqsa-editorial-selections" aria-labelledby="aqsa-selections-title">
+  <div class="aqsa-editorial-heading">
+    <div><p class="aqsa-edition">THE AQSA WORLD</p><h2 id="aqsa-selections-title">Discover the <em>edits.</em></h2></div>
+    <p>Explore a wardrobe made for your own kind of beautiful. Understated pieces and refined silhouettes.</p>
+  </div>
+  <div class="aqsa-editorial-cards">
+    <a class="aqsa-editorial-card aqsa-edit-abaya" href="{% url 'products:list' %}?category=aqsa-abayas-pardhas">
+      <img src="{% static 'images/aqsa-edit-abaya.svg' %}" alt="Illustrated flowing abaya design" loading="lazy" width="560" height="680">
+      <span class="aqsa-editorial-card-number">01 / THE SIGNATURE</span>
+      <span class="aqsa-editorial-card-bottom"><span><strong>Abayas &amp; Pardhas</strong><small>THE TIMELESS EDIT</small></span><b aria-hidden="true">↗</b></span>
+    </a>
+    <a class="aqsa-editorial-card aqsa-edit-hijab" href="{% url 'products:list' %}?category=aqsa-hijabs">
+      <img src="{% static 'images/aqsa-edit-hijab.svg' %}" alt="Illustrated modest hijab fashion silhouette" loading="lazy" width="560" height="680">
+      <span class="aqsa-editorial-card-number">02 / THE EVERYDAY</span>
+      <span class="aqsa-editorial-card-bottom"><span><strong>Hijabs</strong><small>THE ESSENTIAL EDIT</small></span><b aria-hidden="true">↗</b></span>
+    </a>
+    <a class="aqsa-editorial-card aqsa-edit-mens" href="{% url 'products:list' %}?category=aqsa-men">
+      <img src="{% static 'images/aqsa-edit-thobe.svg' %}" alt="Illustrated traditional men's thobe design" loading="lazy" width="560" height="680">
+      <span class="aqsa-editorial-card-number">03 / THE CLASSIC</span>
+      <span class="aqsa-editorial-card-bottom"><span><strong>Men's Collection</strong><small>THE REFINED EDIT</small></span><b aria-hidden="true">↗</b></span>
+    </a>
+  </div>
 </section>
-<section class="aqsa-statement"><div class="ezy-container"><span class="aqsa-kicker">A QUIETER KIND OF LUXURY</span><h2>Modesty is not a trend.<br><em>It's an expression.</em></h2><a href="{% url 'products:list' %}?category=aqsa-abayas-pardhas">EXPLORE ABAYAS <span>↗</span></a></div></section>
+
+<section class="aqsa-category-discovery" aria-labelledby="aqsa-category-heading">
+  <div class="ezy-container">
+    <div class="aqsa-section-top"><div><p class="aqsa-edition">YOUR WARDROBE, YOUR WAY</p><h2 id="aqsa-category-heading">Shop all <em>categories.</em></h2></div><a href="{% url 'products:list' %}">SHOP EVERYTHING ↗</a></div>
+    <div class="aqsa-category-chips">
+      {% for category in premium_categories %}
+      <a href="{% url 'products:list' %}?category={{ category.slug|urlencode }}"><span>{{ category.name }}</span><span aria-hidden="true">↗</span></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
 {% if premium_featured %}
-<section class="ezy-container aqsa-home-section">
-<div class="aqsa-section-top"><div><span class="aqsa-kicker">THE SIGNATURE EDIT</span><h2>Featured pieces</h2></div><a href="{% url 'products:list' %}?collection=featured">VIEW ALL ↗</a></div>
-<div class="ezy-grid aqsa-product-grid">{% for product in premium_featured %}{% include 'components/premium_product.html' %}{% endfor %}</div>
+<section class="ezy-container aqsa-home-section aqsa-merch-section" aria-labelledby="aqsa-featured-heading">
+  <div class="aqsa-section-top"><div><p class="aqsa-edition">THE SELECTED PIECES</p><h2 id="aqsa-featured-heading">The signature <em>edit.</em></h2></div><a href="{% url 'products:list' %}?collection=featured">VIEW ALL PIECES ↗</a></div>
+  <div class="ezy-grid aqsa-product-grid">{% for product in premium_featured %}{% include 'components/premium_product.html' %}{% endfor %}</div>
 </section>
 {% endif %}
+
+<section class="aqsa-editorial-manifesto">
+  <div class="ezy-container aqsa-manifesto-content">
+    <p class="aqsa-edition">THE PHILOSOPHY</p>
+    <span class="aqsa-manifesto-ornament" aria-hidden="true">✺</span>
+    <h2>True style does not ask<br>to be <em>noticed.</em><br>It asks to be <em>felt.</em></h2>
+    <p>Pieces that move with you. Elegance that stays with you.</p>
+    <a href="{% url 'products:list' %}?category=aqsa-women">EXPLORE WOMEN'S COLLECTION ↗</a>
+  </div>
+</section>
+
 {% if premium_new_arrivals %}
-<section class="ezy-container aqsa-home-section">
-<div class="aqsa-section-top"><div><span class="aqsa-kicker">JUST ARRIVED</span><h2>New arrivals</h2></div><a href="{% url 'products:list' %}?collection=new">VIEW ALL ↗</a></div>
-<div class="ezy-grid aqsa-product-grid">{% for product in premium_new_arrivals %}{% include 'components/premium_product.html' %}{% endfor %}</div>
+<section class="ezy-container aqsa-home-section aqsa-merch-section" aria-labelledby="aqsa-arrivals-heading">
+  <div class="aqsa-section-top"><div><p class="aqsa-edition">JUST ARRIVED</p><h2 id="aqsa-arrivals-heading">New &amp; <em>noteworthy.</em></h2></div><a href="{% url 'products:list' %}?collection=new">SHOP NEW ARRIVALS ↗</a></div>
+  <div class="ezy-grid aqsa-product-grid">{% for product in premium_new_arrivals %}{% include 'components/premium_product.html' %}{% endfor %}</div>
 </section>
 {% endif %}
-<section class="aqsa-usp"><div class="ezy-container aqsa-usp-grid"><div><span>✧</span><h3>Considered elegance</h3><p>Beautifully selected modest styles.</p></div><div><span>◇</span><h3>Across generations</h3><p>Collections for women, men and kids.</p></div><div><span>✦</span><h3>Made for your moments</h3><p>Daily wear, prayer and special occasions.</p></div></div></section>
+
+<section class="aqsa-usps"><div class="ezy-container aqsa-usps-inner">
+  <div><span aria-hidden="true">✧</span><h3>Made for your moments</h3><p>Styles for daily life, prayer, and occasions.</p></div>
+  <div><span aria-hidden="true">✦</span><h3>Modesty, your way</h3><p>Refined choices for women, men, and kids.</p></div>
+  <div><span aria-hidden="true">◇</span><h3>Considered collections</h3><p>A curated perspective on modern modest fashion.</p></div>
+</div></section>
 {% endblock %}

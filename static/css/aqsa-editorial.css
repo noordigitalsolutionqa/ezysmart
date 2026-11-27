@@ -1,0 +1,83 @@
+/* AQSA / Premium editorial identity 2.0 — overlays existing storefront components */
+:root{--aq-ink:#1b1b18;--aq-cream:#f9f6ef;--aq-parchment:#eee7dc;--aq-gold:#b49a72;--aq-line:#e4dbcf;--aq-serif:Georgia,'Times New Roman',serif}
+body{background:var(--aq-cream)!important;color:var(--aq-ink)!important}
+.aqsa-header.ezy-header{background:var(--aq-cream)!important}
+.aqsa-header-row{min-height:92px}
+.aqsa-brand{font-size:39px!important;line-height:1!important;letter-spacing:.25em!important}
+.aqsa-brand small{margin-top:8px!important;letter-spacing:.4em!important}
+.aqsa-header-actions{gap:22px;align-items:center}
+.aqsa-header-actions>a{width:24px;height:32px;display:inline-flex;align-items:center;justify-content:center}
+.aqsa-header-actions>a svg{width:21px;height:21px}
+.aqsa-menu-link{font-size:11px;font-weight:700}
+.aqsa-nav{max-width:1320px;gap:30px!important;padding-bottom:20px!important;padding-top:20px!important}
+.aqsa-nav a{font-size:10px!important;letter-spacing:.12em!important}
+.aqsa-nav a:hover,.aqsa-header-actions a:hover{color:var(--aq-gold)!important}
+.aqsa-editorial-hero{width:100%;min-height:670px;display:grid;grid-template-columns:52% 48%;background:#e9e3d9}
+.aqsa-editorial-copy{padding:36px clamp(30px,5.8vw,112px) 30px;display:flex;flex-direction:column;min-width:0}
+.aqsa-editorial-kicker{display:flex;gap:10px;align-items:center;font-size:10px;letter-spacing:.18em;font-weight:700;color:#776f63}
+.aqsa-editorial-kicker>span:last-child{margin-left:auto;color:#9e968a;font-weight:400}
+.aqsa-dot{width:6px;height:6px;border-radius:50%;background:#b99a73;display:inline-block}
+.aqsa-editorial-main{margin:auto 0;padding:50px 0}
+.aqsa-edition{font-family:Arial,Helvetica,sans-serif;font-size:10px!important;letter-spacing:.24em!important;color:#a88b60!important;font-weight:700;margin:0 0 22px!important}
+.aqsa-editorial-main h1{font-family:var(--aq-serif);font-size:clamp(64px,6.4vw,106px);line-height:.98;letter-spacing:-.07em;font-weight:400;margin:0;color:var(--aq-ink)}
+.aqsa-editorial-main h1 em{font-weight:400;color:#a78a66}
+.aqsa-period{color:#c5a572}
+.aqsa-editorial-description{max-width:415px;color:#6f6960;font-size:15px;line-height:1.95;margin:32px 0 30px}
+.aqsa-editorial-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+.aqsa-editorial-button{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;background:#1b1b18;color:#fff;padding:19px 23px;letter-spacing:.14em;font-size:10px;font-weight:700;min-height:58px}
+.aqsa-editorial-button:hover{background:#a88b60;color:#fff}
+.aqsa-editorial-button span,.aqsa-editorial-textlink span{font-size:17px}
+.aqsa-editorial-textlink{color:#4d473e;border-bottom:1px solid #a99880;padding-bottom:7px;font-size:10px;letter-spacing:.1em;font-weight:700;display:flex;align-items:center;gap:12px}
+.aqsa-editorial-bottom{display:flex;justify-content:space-between;gap:12px;color:#81796d;font-size:10px;letter-spacing:.14em}
+.aqsa-editorial-visual{background:#c5b49b;position:relative;overflow:hidden;min-height:670px}
+.aqsa-editorial-visual>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.aqsa-editorial-photo-note{position:absolute;left:30px;right:30px;bottom:28px;background:rgba(248,244,236,.91);backdrop-filter:blur(6px);color:#37312a;display:flex;justify-content:space-between;align-items:center;padding:18px 22px;font-size:10px;letter-spacing:.13em;font-weight:700}
+.aqsa-editorial-photo-note span{font-size:19px}
+.aqsa-values-bar{border-bottom:1px solid var(--aq-line);background:var(--aq-cream)}
+.aqsa-values-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:19px!important;padding-bottom:19px!important}
+.aqsa-values-inner span{font-size:10px;letter-spacing:.14em;color:#7b7064}
+.aqsa-editorial-selections{padding-top:105px!important;padding-bottom:105px!important}
+.aqsa-editorial-heading{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:36px}
+.aqsa-editorial-heading>div{flex:1}
+.aqsa-editorial-heading h2,.aqsa-category-discovery h2,.aqsa-merch-section .aqsa-section-top h2{font-family:var(--aq-serif);font-size:clamp(40px,4.8vw,66px);letter-spacing:-.05em;line-height:1.05;margin:0!important;font-weight:400}
+.aqsa-editorial-heading h2 em,.aqsa-category-discovery h2 em,.aqsa-merch-section h2 em{color:#ac9270;font-weight:400}
+.aqsa-editorial-heading>p{max-width:350px;line-height:1.8;color:#8b8176;font-size:14px;margin:0 0 5px}
+.aqsa-editorial-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.aqsa-editorial-card{position:relative;min-width:0;min-height:480px;background:#d8c8b2;overflow:hidden;display:block;isolation:isolate}
+.aqsa-editorial-card img{width:100%;height:100%;inset:0;position:absolute;object-fit:cover;transition:transform .5s ease}
+.aqsa-editorial-card:hover img{transform:scale(1.04)}
+.aqsa-editorial-card:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.16),transparent 35%,transparent 50%,rgba(0,0,0,.65))}
+.aqsa-editorial-card-number{position:absolute;z-index:2;top:22px;left:23px;color:white;font-size:10px;font-weight:700;letter-spacing:.17em}
+.aqsa-editorial-card-bottom{position:absolute;z-index:2;bottom:22px;left:23px;right:23px;display:flex;justify-content:space-between;align-items:end;color:#fff;gap:10px}
+.aqsa-editorial-card-bottom strong{display:block;font-family:var(--aq-serif);font-size:clamp(24px,2.8vw,37px);line-height:1.15;font-weight:400}
+.aqsa-editorial-card-bottom small{display:block;font-size:9px;margin-top:10px;letter-spacing:.2em}
+.aqsa-editorial-card-bottom b{display:grid;place-items:center;border:1px solid rgba(255,255,255,.8);width:40px;height:40px;border-radius:50%;font-size:22px;font-weight:400;flex-shrink:0}
+.aqsa-category-discovery{background:#eee7dc;padding:95px 0 100px}
+.aqsa-category-discovery .aqsa-section-top,.aqsa-merch-section .aqsa-section-top{margin-bottom:36px}
+.aqsa-category-discovery .aqsa-section-top>a,.aqsa-merch-section .aqsa-section-top>a{font-size:11px;color:#756450;letter-spacing:.13em;white-space:nowrap}
+.aqsa-category-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.aqsa-category-chips a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 18px;border:1px solid #d8cbb9;background:rgba(255,255,255,.28);font-family:var(--aq-serif);font-size:17px;transition:background .2s}
+.aqsa-category-chips a:hover{background:var(--aq-cream)}
+.aqsa-category-chips a span:last-child{font-family:Arial,sans-serif;font-size:15px;color:#a38c6e}
+.aqsa-merch-section{padding-top:95px!important;padding-bottom:100px!important}
+.aqsa-merch-section .aqsa-product-card{transition:transform .2s ease}
+.aqsa-merch-section .aqsa-product-card:hover{transform:translateY(-4px)}
+.aqsa-product-image.ezy-product-photo{aspect-ratio:4/5!important}
+.aqsa-editorial-manifesto{background:#20201d;color:#f8f5ed;text-align:center;padding:110px 20px 120px}
+.aqsa-manifesto-content>p.aqsa-edition{color:#c7aa84!important}
+.aqsa-manifesto-ornament{display:block;color:#b79d78;font-size:47px;margin:18px 0 11px}
+.aqsa-manifesto-content h2{font-family:var(--aq-serif);font-size:clamp(42px,5vw,71px);line-height:1.14;letter-spacing:-.05em;font-weight:400;margin:0 auto 20px}
+.aqsa-manifesto-content h2 em{font-weight:400;color:#c8ac85}
+.aqsa-manifesto-content>p:not(.aqsa-edition){color:#a9a49b;font-size:15px;margin:0 0 32px}
+.aqsa-manifesto-content a{color:#f8f5ed;border-bottom:1px solid #c8ac85;padding:0 0 10px;font-size:10px;letter-spacing:.17em}
+.aqsa-usps{background:#e9e1d6;padding:55px 0}
+.aqsa-usps-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;text-align:center}
+.aqsa-usps-inner>div+div{border-left:1px solid #d0c4b4}
+.aqsa-usps-inner>div>span{font-size:24px;color:#a68d69}
+.aqsa-usps-inner h3{font-family:var(--aq-serif);font-size:21px;margin:14px 0 9px}
+.aqsa-usps-inner p{color:#83786d;font-size:12px;line-height:1.7;margin:0}
+@media(min-width:1450px){.aqsa-editorial-copy{padding-left:max(90px,calc((100vw - 1300px)/2))}.aqsa-editorial-hero{min-height:730px}.aqsa-editorial-visual{min-height:730px}}
+@media(max-width:1020px){.aqsa-editorial-hero{grid-template-columns:52% 48%;min-height:585px}.aqsa-editorial-copy{padding:25px 35px}.aqsa-editorial-main h1{font-size:clamp(55px,6vw,85px)}.aqsa-editorial-visual{min-height:585px}.aqsa-editorial-cards{gap:12px}.aqsa-editorial-card{min-height:400px}.aqsa-category-chips{grid-template-columns:repeat(3,1fr)}.aqsa-editorial-heading h2,.aqsa-category-discovery h2{font-size:46px}}
+@media(max-width:740px){.aqsa-header-row{min-height:76px}.aqsa-brand{font-size:32px!important}.aqsa-header-actions{gap:13px}.aqsa-header-actions>a svg{width:19px;height:19px}.aqsa-editorial-hero{grid-template-columns:1fr}.aqsa-editorial-copy{padding:29px 20px 30px}.aqsa-editorial-main{padding:57px 0 45px}.aqsa-editorial-main h1{font-size:clamp(58px,12vw,86px)}.aqsa-editorial-description{font-size:14px;line-height:1.8;margin:25px 0}.aqsa-editorial-bottom{margin-top:5px}.aqsa-editorial-visual{min-height:470px}.aqsa-editorial-visual>img{object-position:center 25%}.aqsa-editorial-photo-note{bottom:16px;left:16px;right:16px}.aqsa-values-inner{justify-content:center;text-align:center}.aqsa-values-inner span{display:none}.aqsa-values-inner span:first-child{display:block}.aqsa-editorial-heading{display:block}.aqsa-editorial-heading>p{margin:20px 0 0}.aqsa-editorial-selections{padding-top:65px!important;padding-bottom:70px!important}.aqsa-editorial-cards{grid-template-columns:1fr 1fr}.aqsa-editorial-card{min-height:330px}.aqsa-editorial-card:last-child{grid-column:1/-1;min-height:350px}.aqsa-editorial-card:last-child img{object-position:center 36%}.aqsa-editorial-card-bottom strong{font-size:25px}.aqsa-category-discovery{padding:70px 0}.aqsa-category-chips{grid-template-columns:repeat(2,minmax(0,1fr))}.aqsa-category-chips a{font-size:15px;padding:16px 12px}.aqsa-merch-section{padding-top:70px!important;padding-bottom:70px!important}.aqsa-editorial-manifesto{padding:80px 15px 88px}.aqsa-usps-inner{grid-template-columns:1fr;gap:28px}.aqsa-usps-inner>div+div{border-left:0;border-top:1px solid #d0c4b4;padding-top:25px}}
+@media(max-width:400px){.aqsa-editorial-main h1{font-size:55px}.aqsa-editorial-buttons{gap:18px}.aqsa-editorial-button{padding:16px 13px;gap:14px}.aqsa-editorial-card{min-height:270px}.aqsa-editorial-card:last-child{min-height:310px}.aqsa-editorial-card-bottom{left:14px;right:14px;bottom:15px}.aqsa-editorial-card-bottom strong{font-size:21px}.aqsa-editorial-card-number{left:14px;font-size:9px}.aqsa-editorial-card-bottom b{width:31px;height:31px;font-size:17px}.aqsa-category-chips{gap:8px}}
+@media(prefers-reduced-motion:reduce){.aqsa-editorial-card img,.aqsa-merch-section .aqsa-product-card{transition:none}}
