@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Ezy Smart Shop{% endblock %}</title>
+<title>{% block title %}AQSA{% endblock %}</title>
 <link rel="stylesheet" href="{% static 'css/store.css' %}">
 {% include 'pwa/head.html' %}
 
@@ -50,7 +50,9 @@ href="{% static 'css/dubai-modern.css' %}">
 <link rel="stylesheet" href="{% static 'css/assistant-v2.css' %}?v=7bc699ae1d39">
 <link rel="stylesheet" href="{% static 'css/performance.css' %}?v=16cf27d8e673">
 <link rel="stylesheet" href="{% static 'css/mobile-refinement.css' %}?v=4c3362448960">
-</head>
+<style>
+body{background:#faf7f2;color:#151515}.ezy-header{background:#faf7f2;color:#151515}.ezy-brand{letter-spacing:.16em;color:#151515}.aqsa-nav{display:flex;gap:1.2rem;overflow:auto;padding:14px 20px;justify-content:safe center;border-bottom:1px solid #c5a572;background:#faf7f2}.aqsa-nav a{white-space:nowrap;color:#151515;text-decoration:none;font-size:13px}.aqsa-hero{padding:clamp(40px,9vw,110px) 24px;background:#151515;color:#faf7f2;text-align:center;margin:16px 0 32px}.aqsa-hero h1{font-family:Georgia,serif;font-size:clamp(36px,7vw,80px);font-weight:400;margin:12px 0}.aqsa-hero a{display:inline-block;background:#c5a572;color:#151515;padding:14px 28px;text-decoration:none;margin-top:16px}.aqsa-collections{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:24px 0}.aqsa-collections a{background:#fff;border:1px solid #e5d8c8;padding:28px 12px;text-align:center;color:#151515;text-decoration:none;font-family:Georgia,serif;font-size:20px}
+</style></head>
 
 
 
@@ -80,10 +82,10 @@ href="{% static 'css/dubai-modern.css' %}">
 </main>
 
 <footer>
-    <h2>EZY SMART SHOP</h2>
-    <p>Fashion. Beauty. Lifestyle.</p>
-    <p>Shop Smart. Live Stylish.</p>
-    <p>&copy; {% now "Y" %} Ezy Smart Shop.</p>
+    <h2>AQSA</h2>
+    <p>Modest fashion for women, men and children.</p>
+    <p>Modesty. Redefined.</p>
+    <p>&copy; {% now "Y" %} AQSA.</p>
 
 <a href="{% url 'image_credits' %}">
     Image Credits
