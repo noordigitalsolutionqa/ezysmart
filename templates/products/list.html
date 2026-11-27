@@ -1,32 +1,34 @@
 {% extends 'base.html' %}
-{% block title %}Shop the Collections | AQSA{% endblock %}
+{% block title %}All Collections | AQSA Modest Fashion{% endblock %}
 {% block content %}
 <div class="ezy-container aqsa-catalog">
-<div class="aqsa-page-heading"><span class="aqsa-kicker">SHOP AQSA</span><h1>Explore the <em>collections.</em></h1><p>Understated elegance for every day and every occasion.</p></div>
-<nav class="aqsa-category-pills" aria-label="Categories">
-<a href="{% url 'products:list' %}" {% if not selected_category %}aria-current="page"{% endif %}>All</a>
-{% for category in categories %}<a href="{% url 'products:list' %}?category={{ category.slug|urlencode }}" {% if selected_category == category.slug %}aria-current="page"{% endif %}>{{ category.name }}</a>{% endfor %}
-</nav>
-<form method="get" action="{% url 'products:list' %}" class="aqsa-filters" role="search">
-{% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
-{% if request.GET.collection %}<input type="hidden" name="collection" value="{{ request.GET.collection }}">{% endif %}
-<label><span>SEARCH</span><input type="search" name="q" value="{{ query }}" placeholder="Abaya, hijab, thobe..."></label>
-<label><span>MIN ₹</span><input type="number" name="min_price" min="0" value="{{ min_price }}" placeholder="0"></label>
-<label><span>MAX ₹</span><input type="number" name="max_price" min="0" value="{{ max_price }}" placeholder="Any"></label>
-<label><span>SORT BY</span><select name="sort"><option value="">Newest</option><option value="price_low" {% if sort == 'price_low' %}selected{% endif %}>Price: low to high</option><option value="price_high" {% if sort == 'price_high' %}selected{% endif %}>Price: high to low</option><option value="name" {% if sort == 'name' %}selected{% endif %}>Name</option></select></label>
-<button type="submit">APPLY ↗</button>
-</form>
-<div class="aqsa-catalog-count">{{ page_obj.paginator.count }} carefully selected items</div>
-<div class="ezy-grid aqsa-product-grid">
-{% for product in products %}{% include 'components/premium_product.html' %}
-{% empty %}<div class="aqsa-empty"><h2>Nothing in this edit yet.</h2><p>Try another collection or explore all pieces.</p><a class="aqsa-button" href="{% url 'products:list' %}">VIEW ALL COLLECTIONS ↗</a></div>{% endfor %}
-</div>
-{% if page_obj.has_other_pages %}
-<nav class="aqsa-pages" aria-label="Pagination">
-{% if page_obj.has_previous %}<a href="?{% for key,value in request.GET.items %}{% if key != 'page' %}{{ key|urlencode }}={{ value|urlencode }}&amp;{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}">← Previous</a>{% endif %}
-<span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
-{% if page_obj.has_next %}<a href="?{% for key,value in request.GET.items %}{% if key != 'page' %}{{ key|urlencode }}={{ value|urlencode }}&amp;{% endif %}{% endfor %}page={{ page_obj.next_page_number }}">Next →</a>{% endif %}
-</nav>
-{% endif %}
+  <div class="aqsa-catalogue-heading">
+    <div><small class="aqsa-catalogue-eyebrow">THE AQSA COLLECTION</small><h1>Explore Products</h1><p>Discover modest style for every moment.</p></div>
+  </div>
+  <nav class="aqsa-category-pills" aria-label="Browse categories">
+    <a href="{% url 'products:list' %}" {% if not selected_category %}aria-current="page"{% endif %}>All</a>
+    {% for category in categories %}<a href="{% url 'products:list' %}?category={{ category.slug|urlencode }}" {% if selected_category == category.slug %}aria-current="page"{% endif %}>{{ category.name }}</a>{% endfor %}
+  </nav>
+  <form class="aqsa-catalogue-filters" action="{% url 'products:list' %}" method="get" role="search">
+    {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
+    {% if request.GET.collection %}<input type="hidden" name="collection" value="{{ request.GET.collection }}">{% endif %}
+    <label class="aqsa-catalogue-search"><span>Find products</span><input type="search" name="q" placeholder="Search the collection..." value="{{ query }}"></label>
+    <label><span>Min price</span><input type="number" min="0" name="min_price" value="{{ min_price }}" placeholder="₹ Min"></label>
+    <label><span>Max price</span><input type="number" min="0" name="max_price" value="{{ max_price }}" placeholder="₹ Max"></label>
+    <label><span>Sort by</span><select name="sort"><option value="">Newest</option><option value="price_low" {% if sort == 'price_low' %}selected{% endif %}>Price: Low to High</option><option value="price_high" {% if sort == 'price_high' %}selected{% endif %}>Price: High to Low</option><option value="name" {% if sort == 'name' %}selected{% endif %}>Name</option></select></label>
+    <button type="submit">Apply</button>
+  </form>
+  <div class="aqsa-results-count">{{ page_obj.paginator.count }} products</div>
+  <div class="ezy-grid">
+    {% for product in products %}{% include 'components/premium_product.html' %}
+    {% empty %}<div class="aqsa-empty"><h2>No products found</h2><p>Try another category or search term.</p><a href="{% url 'products:list' %}">Browse All Products →</a></div>{% endfor %}
+  </div>
+  {% if page_obj.has_other_pages %}
+  <nav class="aqsa-pages" aria-label="Product pages">
+    {% if page_obj.has_previous %}<a href="?{% for key,value in request.GET.items %}{% if key != 'page' %}{{ key|urlencode }}={{ value|urlencode }}&amp;{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}">← Previous</a>{% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="?{% for key,value in request.GET.items %}{% if key != 'page' %}{{ key|urlencode }}={{ value|urlencode }}&amp;{% endif %}{% endfor %}page={{ page_obj.next_page_number }}">Next →</a>{% endif %}
+  </nav>
+  {% endif %}
 </div>
 {% endblock %}

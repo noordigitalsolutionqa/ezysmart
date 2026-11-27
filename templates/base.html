@@ -4,37 +4,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#151515">
-<meta name="description" content="AQSA modest fashion — abayas, hijabs, kaftans, thobes, prayer wear and everyday elegance.">
+<meta name="theme-color" content="#211d1b">
+<meta name="description" content="Explore AQSA modest fashion: abayas, hijabs, kaftans, modest dresses, thobes, prayer wear and accessories.">
 <title>{% block title %}AQSA | Modest Fashion{% endblock %}</title>
 <link rel="icon" type="image/svg+xml" href="{% static 'images/aqsa-mark.svg' %}">
 {% include 'pwa/head.html' %}
 <link rel="stylesheet" href="{% static 'css/store.css' %}">
 <link rel="stylesheet" href="{% static 'css/premium.css' %}">
 <link rel="stylesheet" href="{% static 'css/product-detail.css' %}">
-<link rel="stylesheet" href="{% static 'css/aqsa.css' %}">
-<link rel="stylesheet" href="{% static 'css/aqsa-editorial.css' %}">
-<link rel="stylesheet" href="{% static 'css/aqsa-photography.css' %}">
+<link rel="stylesheet" href="{% static 'css/aqsa-classic.css' %}">
 </head>
 <body>
-{% if aqsa_demo_mode %}
-<div class="aqsa-preview" role="status">DESIGN PREVIEW · SAMPLE PRODUCTS · PURCHASING DISABLED · DATA MAY RESET</div>
-{% else %}
-<div class="aqsa-announcement">Timeless modest fashion · Designed for everyday elegance</div>
-{% endif %}
+<a href="#main" class="aqsa-skip-link">Skip to content</a>
+<div class="aqsa-announcement">DISCOVER YOUR EVERYDAY ELEGANCE</div>
 {% include 'components/premium_header.html' %}
-{% for message in messages %}<div class="site-message">{{ message }}</div>{% endfor %}
-<main id="main">{% block content %}{% endblock %}</main>
+<div class="ezy-container aqsa-search-wrap">
+  <form action="{% url 'products:list' %}" method="get" role="search" class="aqsa-search-form">
+    <label class="aqsa-visually-hidden" for="aqsa-main-search">Search AQSA products</label>
+    <input id="aqsa-main-search" type="search" name="q" maxlength="120" value="{{ request.GET.q|default:'' }}" placeholder="Search abayas, hijabs, kaftans &amp; more">
+    <button type="submit">Search</button>
+  </form>
+</div>
+<main id="main">
+{% for message in messages %}<div class="site-message" role="status">{{ message }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main>
 <footer class="aqsa-footer">
   <div class="ezy-container aqsa-footer-grid">
-    <div><div class="aqsa-footer-brand">AQSA <span>أقصى</span></div><p>MODEST FASHION</p><p>Modesty. Redefined.</p></div>
-    <div><h3>Explore</h3><a href="{% url 'products:list' %}">All collections</a><a href="{% url 'products:list' %}?category=aqsa-abayas-pardhas">Abayas & Pardhas</a><a href="{% url 'products:list' %}?category=aqsa-hijabs">Hijabs</a></div>
-    <div><h3>Information</h3><a href="{% url 'legal:directory' %}">Policies & information</a><a href="{% url 'accounts:login' %}">My account</a></div>
+    <div><h2>AQSA</h2><p>MODEST FASHION</p><p>Modesty. Redefined.</p></div>
+    <div><h3>Explore</h3><a href="{% url 'products:list' %}">All Collections</a><a href="{% url 'products:list' %}?category=aqsa-abayas-pardhas">Abayas &amp; Pardhas</a><a href="{% url 'products:list' %}?category=aqsa-hijabs">Hijabs</a></div>
+    <div><h3>Information</h3><a href="{% url 'legal:directory' %}">Policies</a><a href="{% url 'accounts:login' %}">My Account</a></div>
   </div>
-  <p class="aqsa-copyright">© {% now "Y" %} AQSA · An Ezy Smart Shop initiative{% if aqsa_demo_mode %} · Illustrative products, not available for purchase{% endif %}</p>
-{% if aqsa_demo_mode %}<p class="aqsa-photo-credit">Editorial imagery: <a href="https://www.pexels.com/" rel="noopener noreferrer" target="_blank">Pexels</a> (stock photos, not actual AQSA inventory).</p>{% endif %}
+  <p class="aqsa-footer-copyright">© {% now "Y" %} AQSA · An Ezy Smart Shop initiative.</p>
+  {% if aqsa_demo_mode %}<p class="aqsa-footer-demo">Design preview. Products, pricing and styling photos are illustrative. Ordering disabled.</p>{% endif %}
 </footer>
+{% include 'components/bottom_navigation.html' %}
 <script src="{% static 'js/premium.js' %}" defer></script>
 <script src="{% static 'js/product-detail.js' %}" defer></script>
+<script src="{% static 'js/aqsa-classic.js' %}" defer></script>
 </body>
 </html>

@@ -1,17 +1,20 @@
-{% load static %}
-<header class="ezy-header aqsa-header">
-  <div class="ezy-container aqsa-header-row">
-    <a class="aqsa-menu-link" href="{% url 'products:list' %}" aria-label="Browse all collections">
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h18"/></svg><span>EXPLORE</span>
+<header class="ezy-header aqsa-classic-header">
+<div class="ezy-container ezy-header-inner aqsa-header-inner">
+  <a class="ezy-icon-button aqsa-header-menu" href="{% url 'products:list' %}" aria-label="Browse all collections">{% include 'components/icon.html' with name='grid' %}</a>
+  <a href="{% url 'home' %}" class="ezy-brand aqsa-header-brand" aria-label="AQSA Modest Fashion home">
+    <span>AQSA</span><small>MODEST FASHION</small>
+  </a>
+  <div class="ezy-header-actions aqsa-header-actions">
+    <a class="ezy-icon-button" href="{% url 'cart:detail' %}" aria-label="Shopping bag">
+      {% include 'components/icon.html' with name='bag' %}
+      {% if cart_count %}<span class="ezy-cart-count">{{ cart_count }}</span>{% endif %}
     </a>
-    <a href="{% url 'home' %}" class="ezy-brand aqsa-brand" aria-label="AQSA home"><span>AQSA</span><small>MODEST FASHION</small></a>
-    <div class="aqsa-header-actions">
-      <a href="{% url 'products:list' %}" aria-label="Search the collection"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
-      <a href="{% if request.user.is_authenticated %}{% url 'accounts:dashboard' %}{% else %}{% url 'accounts:login' %}{% endif %}" aria-label="My account"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 2.5-6 7-6s7 2 7 6"/></svg></a>
-      <a href="{% url 'cart:detail' %}" aria-label="Shopping bag"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l1.2 13H3.8L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>{% if cart_count %}<sup>{{ cart_count }}</sup>{% endif %}</a>
-    </div>
+    <a class="ezy-icon-button" href="{% if request.user.is_authenticated %}{% url 'accounts:dashboard' %}{% else %}{% url 'accounts:login' %}{% endif %}" aria-label="{% if request.user.is_authenticated %}My account{% else %}Sign in{% endif %}">
+      {% include 'components/icon.html' with name='user' %}
+    </a>
   </div>
-  <nav class="aqsa-nav ezy-container" aria-label="Shop collections">
-    {% for item in aqsa_navigation %}<a href="{% url 'products:list' %}?{{ item.query }}">{{ item.name }}</a>{% endfor %}
-  </nav>
+</div>
+<nav class="ezy-container aqsa-desktop-nav" aria-label="Shop categories">
+{% for item in aqsa_navigation %}<a href="{% url 'products:list' %}?{{ item.query }}">{{ item.name }}</a>{% endfor %}
+</nav>
 </header>
